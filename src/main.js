@@ -137,7 +137,7 @@ function start() {
       case 'top': return { ...fit(new THREE.Vector3(0, 1, .00001), center, 75, 17), title: 'Nhìn từ trên' }
       case 'side': return { ...fit(new THREE.Vector3(0, 0, 1), center, 74, 17), title: 'Nhìn ngang' }
       case 'bow': return { ...fit(new THREE.Vector3(-.94, .48, .85), new THREE.Vector3(-5, 2.0, .75), 25), title: 'Mũi & chỉ huy' }
-      case 'stern': return { ...fit(new THREE.Vector3(1, .41, .73), new THREE.Vector3(5.7, 1.55, 0), 25), title: 'Đuôi & động cơ' }
+      case 'stern': return { ...fit(new THREE.Vector3(1, .12, .96), new THREE.Vector3(6.4, .9, 0), 25), title: 'Đuôi & động cơ' }
       case 'underside': return { ...fit(new THREE.Vector3(.75, -.76, 1.05), new THREE.Vector3(1, -.05, 0), 36), title: 'Nhìn từ dưới' }
       case 'deck': return {
         target: deck.deckTarget, position: deck.deckPosition, nearLimit: .0015, farLimit: .49, title: 'Sàn bảo trì',
@@ -149,7 +149,7 @@ function start() {
         target: deck.group.position.clone(), position: deck.group.position.clone().add(new THREE.Vector3(.92, .57, 2.35)),
         nearLimit: .35, farLimit: 44, title: 'Sườn tàu',
       }
-      default: return { ...fit(new THREE.Vector3(.22, .28, 1), center, 32), title: 'Toàn cảnh' }
+      default: return { ...fit(new THREE.Vector3(.19, .22, 1), center, 32), title: 'Toàn cảnh' }
     }
   }
 

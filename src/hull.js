@@ -5,11 +5,11 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 // Positions and dimensions are in kilometers. Positive X points toward the stern.
 // Each station gives X, half-beam at the armor belt, and height above and below it.
 const stations = [
-  [-12.49, .25, .13, .10], [-12.24, .85, .34, .28], [-10.85, 1.99, .81, .70],
-  [-6.40, 4.41, 2.48, 1.69], [-3.10, 5.92, 3.84, 2.23], [.50, 7.00, 4.52, 2.55],
-  [2.50, 7.15, 4.54, 2.58], [4.95, 6.97, 4.47, 2.55], [7.70, 6.05, 3.80, 2.27],
-  [9.50, 4.70, 2.94, 1.92], [11.40, 2.89, 1.83, 1.20],
-  [12.16, 1.44, .87, .61], [12.49, .56, .35, .20],
+  [-12.49, .21, .12, .08], [-12.24, .54, .30, .20], [-10.85, 1.24, .83, .53],
+  [-6.40, 3.27, 2.58, 1.26], [-3.10, 4.74, 3.95, 1.69], [.50, 6.28, 4.47, 1.91],
+  [3.20, 7.095, 4.47, 1.97], [4.95, 6.885, 4.39, 1.96], [7.70, 5.96, 3.67, 1.69],
+  [9.50, 4.75, 2.88, 1.40], [11.40, 3.37, 1.78, .91],
+  [12.16, 2.39, 1.07, .52], [12.49, 1.77, .61, .30],
 ]
 
 const TAU = Math.PI * 2
@@ -19,11 +19,11 @@ const RIDGE = Math.PI / 2
 // small rounded transitions at their joins. The belly has a much flatter keel.
 const dorsalSection = [
   [0, 0, 1], [.14, .15, 1], [.30, .28, .963],
-  [.91, .81, .50], [1.19, 1, .27], [RIDGE, 1, 0],
+  [.92, .82, .46], [1.14, 1, .25], [RIDGE, 1, 0],
 ]
 const ventralSection = [
   [0, 0, 1], [.20, .22, .997], [.53, .62, .868],
-  [.94, .90, .63], [1.22, 1, .37], [RIDGE, 1, 0],
+  [.92, .94, .60], [1.13, 1, .36], [RIDGE, 1, 0],
 ]
 
 const axisX = new THREE.Vector3(1, 0, 0)
@@ -73,7 +73,7 @@ export function hullPoint(x, angle) {
   const quarterAngle = Math.atan2(Math.abs(sine), Math.abs(cosine))
   const section = sine >= 0 ? dorsalSection : ventralSection
   const rise = sampleProfile(stations, x, sine >= 0 ? 2 : 3, .38)
-  const beam = sampleProfile(stations, x, 1, .38)
+  const beam = sampleProfile(stations, x, 1, .28)
   const y = Math.sign(sine) * rise * sampleProfile(section, quarterAngle, 1, .048)
   const z = Math.sign(cosine) * beam * sampleProfile(section, quarterAngle, 2, .048)
   return new THREE.Vector3(x, y, z)
@@ -111,13 +111,24 @@ function surfaceMesh(x0, x1, a0, a1, rows, columns, lift = 0, close = false) {
     }
   }
   if (close) {
-    const start = vertices.length / 3
-    const end = start + 1
-    vertices.push(x0, 0, 0, x1, 0, 0)
-    uv.push(0, .5, 1, .5)
-    const tail = rows * (columns + 1)
-    for (let j = 0; j < columns; j++) {
-      indices.push(start, j, j + 1, end, tail + j + 1, tail + j)
+    // Keep planar UVs and normals on the bow and stern plates, separate
+    // from the longitudinal unwrap of the hull.
+    for (const [x, offset, aft] of [[x0, 0, false], [x1, rows * (columns + 1), true]]) {
+      const center = vertices.length / 3
+      const beam = hullPoint(x, 0).z
+      const crown = hullPoint(x, RIDGE).y
+      const keel = hullPoint(x, -RIDGE).y
+      vertices.push(x, 0, 0)
+      uv.push(.5, .48 + .07 * (-keel / (crown - keel)))
+      for (let j = 0; j <= columns; j++) {
+        const [, y, z] = vertices.slice(3 * (offset + j), 3 * (offset + j) + 3)
+        vertices.push(x, y, z)
+        uv.push(.5 + .13 * z / beam, .48 + .07 * (y - keel) / (crown - keel))
+        if (j === columns) continue
+        const rim = center + j + 1
+        if (aft) indices.push(center, rim + 1, rim)
+        else indices.push(center, rim, rim + 1)
+      }
     }
   }
   const geometry = new THREE.BufferGeometry()
@@ -321,6 +332,48 @@ function materialPalette() {
   }
 }
 
+function engineCowling() {
+  // The last profiles turn inward to form a real exhaust recess.
+  const profiles = [
+    [-1.16, .62, .27], [-.80, .89, .39], [-.34, 1.067, .47],
+    [.35, 1.10, .47], [.65, 1.06, .445], [.78, 1.014, .399],
+    [.79, .975, .364], [.74, .920, .324], [.55, .873, .296], [.34, .846, .286],
+  ]
+  const segments = 40
+  const position = []
+  const uvs = []
+  const indices = []
+  for (const [row, [x, halfWidth, halfHeight]] of profiles.entries()) {
+    for (let i = 0; i <= segments; i++) {
+      const angle = i / segments * TAU
+      const y = Math.sin(angle)
+      const z = Math.cos(angle)
+      position.push(x, Math.sign(y) * Math.abs(y) ** .52 * halfHeight,
+        Math.sign(z) * Math.abs(z) ** .56 * halfWidth)
+      uvs.push((x + 1.16) / 1.95, i / segments)
+      if (row === profiles.length - 1 || i === segments) continue
+      const index = row * (segments + 1) + i
+      const next = index + segments + 1
+      indices.push(index, next, index + 1, index + 1, next, next + 1)
+    }
+  }
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3))
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
+  geometry.setIndex(indices)
+  geometry.computeVertexNormals()
+  const normals = geometry.attributes.normal
+  const seam = new THREE.Vector3()
+  for (let row = 0; row < profiles.length; row++) {
+    const first = row * (segments + 1)
+    const last = first + segments
+    seam.fromBufferAttribute(normals, first).add(new THREE.Vector3().fromBufferAttribute(normals, last)).normalize()
+    normals.setXYZ(first, seam.x, seam.y, seam.z)
+    normals.setXYZ(last, seam.x, seam.y, seam.z)
+  }
+  return geometry
+}
+
 function fabrication() {
   const shapes = {
     box: new RoundedBoxGeometry(1, 1, 1, 2, .037),
@@ -329,6 +382,7 @@ function fabrication() {
     collar: new THREE.CylinderGeometry(.43, .5, 1, 18),
     sphere: new THREE.SphereGeometry(.5, 16, 10),
     pipe: new THREE.CylinderGeometry(.5, .5, 1, 10),
+    cowling: engineCowling(),
     nozzle: new THREE.CylinderGeometry(.5, .38, 1, 24, 1, true),
     ring: new THREE.TorusGeometry(.443, .057, 8, 24).rotateX(Math.PI / 2),
   }
@@ -407,8 +461,8 @@ function addCommandBridge(part, m, frame) {
     }
   }
 
-  add('pipe', m.bright, .16, 2.985, -.05, .051, .89, .051)
-  add('sphere', m.warm, .16, 3.445, -.05, .071, .071, .071)
+  add('pipe', m.bright, .16, 3.175, -.05, .051, 1.27, .051)
+  add('sphere', m.warm, .16, 3.825, -.05, .071, .071, .071)
   add('pipe', m.armor, -.55, 2.62, -.35, .039, .61, .039)
   add('sphere', m.white, -.55, 2.93, -.35, .052, .052, .052)
   add('sphere', m.bright, -.57, 2.54, .31, .30, .27, .30)
@@ -492,20 +546,29 @@ function addServiceGallery(part, m, frame, length, height, width, bays) {
   }
 }
 
-function addEngine(part, m, frame, size) {
-  const aim = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2)
-  const mounted = new THREE.Quaternion().setFromAxisAngle(axisX, Math.PI / 2)
-  part(frame, 'box', m.gunmetal, -.30, -.16, 0, 1.77 * size, 1.43 * size, 1.36 * size)
-  part(frame, 'collar', m.casing, .14, .11, 0, size * 1.14, size * 1.42, size * 1.13, aim)
-  part(frame, 'nozzle', m.bright, .78 * size, .11, 0, size * 1.02, size * .53, size * 1.02, aim)
-  part(frame, 'disc', m.black, .96 * size, .11, 0, size * .89, size * .13, size * .89, aim)
-  part(frame, 'ring', m.cyan, 1.035 * size, .11, 0, size * .78, size * .6, size * .78, aim)
-  part(frame, 'disc', m.hot, 1.04 * size, .11, 0, size * .39, size * .029, size * .39, aim)
-  for (let j = 0; j < 8; j++) {
-    const angle = j * TAU / 8
-    const rotation = new THREE.Quaternion().setFromAxisAngle(axisX, angle).multiply(mounted)
-    part(frame, 'box', m.bright, .18 * size, .11 + Math.cos(angle) * .52 * size,
-      Math.sin(angle) * .52 * size, .83 * size, .105 * size, .104 * size, rotation)
+function addEngineCluster(part, m, mount, size, side) {
+  const aft = new THREE.Vector3(1, .025, side * .16).normalize()
+  const lateral = aft.clone().cross(axisY).normalize()
+  const vertical = lateral.clone().cross(aft)
+  const position = mount.position.clone().addScaledVector(mount.normal, .075 * size)
+  const quaternion = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(aft, vertical, lateral))
+  const frame = { position, quaternion }
+  const aim = new THREE.Quaternion().setFromUnitVectors(axisY, axisX)
+  const add = (shape, material, x, y, z, dx, dy, dz, rotation) =>
+    part(frame, shape, material, x * size, y * size, z * size, dx * size, dy * size, dz * size, rotation)
+
+  add('cowling', m.casing, 0, 0, 0, 1, 1, 1)
+  add('box', m.black, .335, 0, 0, .14, .560, 1.68)
+  for (const z of [-.55, 0, .55]) {
+    add('nozzle', m.gunmetal, .53, 0, z, .455, .31, .455, aim)
+    add('ring', m.armor, .664, 0, z, .457, .56, .457, aim)
+    add('disc', m.black, .612, 0, z, .38, .068, .38, aim)
+    add('ring', m.cyan, .665, 0, z, .302, .38, .302, aim)
+    add('disc', m.hot, .648, 0, z, .143, .033, .143, aim)
+  }
+  for (const z of [-.82, .82]) {
+    add('strip', m.armor, .52, .305, z, .23, .037, .10)
+    add('strip', m.warm, .727, -.242, z, .014, .036, .055)
   }
 }
 
@@ -632,9 +695,10 @@ export function createStation() {
       addHangar(part, m, wrap(x, a), size)
     }
 
-    for (const [x, a, size] of [[8.10, .66, .91], [9.24, .28, 1.12], [9.54, -.21, 1.0], [10.18, -.69, .81], [10.22, 1.08, .78]]) {
-      const frame = wrap(x, a)
-      addEngine(part, m, frame, size)
+    for (const [x, angle, size] of [
+      [8.88, .88, .86], [9.78, .17, 1.02], [10.24, -.52, .88], [10.86, 1.03, .72],
+    ]) {
+      addEngineCluster(part, m, wrap(x, angle), size, side)
     }
 
     for (let row = 0; row < 12; row++) {
@@ -671,9 +735,6 @@ export function createStation() {
   addCommandBridge(part, m, hullFrame(-4.12, RIDGE))
   addTower(part, m, hullFrame(1.85, RIDGE), 1.61, .78, 1)
   addFacility(part, m, hullFrame(4.35, -Math.PI / 2), 2.26, 1.41, .50, 1)
-  addEngine(part, m, hullFrame(11.36, Math.PI / 2), .92)
-  addEngine(part, m, hullFrame(11.27, -Math.PI / 2), .85)
-
   addPipeRoutes(station, part, m)
   fabric.addTo(station)
   const panels = mergeGeometries(plateGeometry)
