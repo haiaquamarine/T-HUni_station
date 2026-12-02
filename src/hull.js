@@ -1,0 +1,420 @@
+import * as THREE from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+
+// Positions and dimensions are in kilometers. Positive X points toward the stern.
+const stations = [
+  [-12.49, .08, .08, .04], [-12.26, .74, .49, .23], [-11.4, 1.67, 1.45, .57],
+  [-9.0, 3.48, 3.38, 1.45], [-6.0, 5.22, 5.58, 2.43], [-2.0, 6.72, 7.76, 3.53],
+  [2.5, 7.50, 9.1, 4.45], [5.2, 7.02, 7.95, 4.09], [7.5, 6.05, 6.45, 3.53],
+  [9.4, 4.75, 4.88, 2.68], [11.0, 3.25, 3.27, 1.89], [12.04, 1.65, 1.63, .91],
+  [12.49, .08, .07, .04],
+]
+
+const TAU = Math.PI * 2
+const axisX = new THREE.Vector3(1, 0, 0)
+const axisY = new THREE.Vector3(0, 1, 0)
+
+export function randomSequence(seed) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+}
+
+function radiusAt(x, column) {
+  const i = stations.findIndex((station, index) => index > 0 && station[0] >= x)
+  const right = i === -1 ? stations.length - 1 : i
+  const left = right - 1
+  const a = stations[left]
+  const b = stations[right]
+  const width = b[0] - a[0]
+  const t = THREE.MathUtils.clamp((x - a[0]) / width, 0, 1)
+  const secant = (j) => {
+    const first = stations[j]
+    const second = stations[j + 1]
+    return (second[column] - first[column]) / (second[0] - first[0])
+  }
+  const slope = (j) => {
+    if (j === 0) return secant(0)
+    if (j === stations.length - 1) return secant(j - 1)
+    const previous = secant(j - 1)
+    const next = secant(j)
+    return previous * next > 0 ? 2 * previous * next / (previous + next) : 0
+  }
+  const t2 = t * t
+  const t3 = t2 * t
+  return (2 * t3 - 3 * t2 + 1) * a[column] + (t3 - 2 * t2 + t) * width * slope(left)
+    + (-2 * t3 + 3 * t2) * b[column] + (t3 - t2) * width * slope(right)
+}
+
+export function hullPoint(x, angle) {
+  const cosine = Math.cos(angle)
+  const sine = Math.sin(angle)
+  const y = Math.sign(sine) * Math.pow(Math.abs(sine), .89) * radiusAt(x, sine >= 0 ? 2 : 3)
+  const z = Math.sign(cosine) * Math.pow(Math.abs(cosine), sine >= 0 ? 1.01 : .74) * radiusAt(x, 1)
+  return new THREE.Vector3(x, y, z)
+}
+
+export function hullFrame(x, angle) {
+  const position = hullPoint(x, angle)
+  const fore = hullPoint(x + .005, angle).sub(hullPoint(x - .005, angle)).normalize()
+  const around = hullPoint(x, angle + .005).sub(hullPoint(x, angle - .005)).normalize()
+  const normal = fore.clone().cross(around).normalize()
+  const lateral = fore.clone().cross(normal).normalize()
+  const quaternion = new THREE.Quaternion().setFromRotationMatrix(
+    new THREE.Matrix4().makeBasis(fore, normal, lateral),
+  )
+  return { position, normal, quaternion }
+}
+
+function surfaceMesh(x0, x1, a0, a1, rows, columns, lift = 0, close = false) {
+  const vertices = []
+  const uv = []
+  const indices = []
+  for (let i = 0; i <= rows; i++) {
+    const x = THREE.MathUtils.lerp(x0, x1, i / rows)
+    for (let j = 0; j <= columns; j++) {
+      const angle = THREE.MathUtils.lerp(a0, a1, j / columns)
+      const point = hullPoint(x, angle)
+      if (lift) point.addScaledVector(hullFrame(x, angle).normal, lift)
+      vertices.push(point.x, point.y, point.z)
+      uv.push((x + 12.5) / 25, angle / TAU)
+      if (i < rows && j < columns) {
+        const vertex = i * (columns + 1) + j
+        indices.push(vertex, vertex + columns + 1, vertex + 1)
+        indices.push(vertex + 1, vertex + columns + 1, vertex + columns + 2)
+      }
+    }
+  }
+  if (close) {
+    const start = vertices.length / 3
+    const end = start + 1
+    vertices.push(x0, 0, 0, x1, 0, 0)
+    uv.push(0, .5, 1, .5)
+    const tail = rows * (columns + 1)
+    for (let j = 0; j < columns; j++) {
+      indices.push(start, j, j + 1, end, tail + j + 1, tail + j)
+    }
+  }
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3))
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
+  geometry.setIndex(indices)
+  geometry.computeVertexNormals()
+  if (close) {
+    const normals = geometry.attributes.normal
+    for (let i = 0; i <= rows; i++) {
+      const first = i * (columns + 1)
+      const last = first + columns
+      const normal = new THREE.Vector3().fromBufferAttribute(normals, first)
+        .add(new THREE.Vector3().fromBufferAttribute(normals, last)).normalize()
+      normals.setXYZ(first, normal.x, normal.y, normal.z)
+      normals.setXYZ(last, normal.x, normal.y, normal.z)
+    }
+  }
+  return geometry
+}
+
+function createArmorMaps() {
+  const random = randomSequence(3910)
+  const width = 4096
+  const height = 2048
+  const colorCanvas = document.createElement('canvas')
+  const bumpCanvas = document.createElement('canvas')
+  colorCanvas.width = bumpCanvas.width = width
+  colorCanvas.height = bumpCanvas.height = height
+  const color = colorCanvas.getContext('2d')
+  const bump = bumpCanvas.getContext('2d')
+  color.fillStyle = '#111827'
+  color.fillRect(0, 0, width, height)
+  bump.fillStyle = '#222'
+  bump.fillRect(0, 0, width, height)
+
+  for (let row = 0; row < 48; row++) {
+    const y = row * height / 48
+    const tileHeight = height / 48
+    let x = -96 * random()
+    while (x < width) {
+      const tileWidth = 55 + 115 * random()
+      const tone = Math.floor(68 + 34 * random())
+      const gradient = color.createLinearGradient(x, y, x + tileWidth, y + tileHeight)
+      gradient.addColorStop(0, 'rgb(' + tone + ',' + (tone + 10) + ',' + (tone + 24) + ')')
+      gradient.addColorStop(1, 'rgb(' + (tone - 11) + ',' + (tone - 2) + ',' + (tone + 10) + ')')
+      color.fillStyle = gradient
+      color.fillRect(x + 2, y + 2, tileWidth - 4, tileHeight - 4)
+      color.fillStyle = '#ffffff22'
+      color.fillRect(x + 4, y + 3, tileWidth - 8, 2)
+      bump.fillStyle = '#999'
+      bump.fillRect(x + 2, y + 2, tileWidth - 4, tileHeight - 4)
+      for (let j = 0; j < 12; j++) {
+        color.fillStyle = random() > .52 ? '#b9c9d733' : '#0e142343'
+        color.fillRect(x + 4 + random() * (tileWidth - 12), y + 7 + random() * (tileHeight - 12), 1 + random() * 7, 1)
+      }
+      if (random() < .25) {
+        color.fillStyle = '#303b4a'
+        color.fillRect(x + 8, y + 11, tileWidth * .38, tileHeight * .27)
+        color.fillStyle = '#768594'
+        color.fillRect(x + 10, y + 12, tileWidth * .35, 2)
+      }
+      x += tileWidth
+    }
+  }
+  const map = new THREE.CanvasTexture(colorCanvas)
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas)
+  map.colorSpace = THREE.SRGBColorSpace
+  map.anisotropy = 8
+  bumpMap.anisotropy = 4
+  return { map, bumpMap }
+}
+
+function materialPalette() {
+  const metal = (color, roughness = .54) => new THREE.MeshStandardMaterial({
+    color, metalness: .57, roughness,
+  })
+  const light = (color) => new THREE.MeshBasicMaterial({ color })
+  return {
+    armor: metal(0x596d84), casing: metal(0x435166), bright: metal(0x8298a8),
+    gunmetal: metal(0x303c4e), black: metal(0x111a28, .75), glass: metal(0x203c53, .24),
+    rust: metal(0xab6941, .75), white: light(0xe6f4ff), cyan: light(0x62dcff),
+    warm: light(0xfcb875), red: light(0xf47769), hot: light(0xc4f9ff),
+  }
+}
+
+function fabrication() {
+  const shapes = {
+    box: new RoundedBoxGeometry(1, 1, 1, 2, .075),
+    strip: new THREE.BoxGeometry(1, 1, 1),
+    disc: new THREE.CylinderGeometry(.5, .5, 1, 18),
+    collar: new THREE.CylinderGeometry(.43, .5, 1, 18),
+    sphere: new THREE.SphereGeometry(.5, 16, 10),
+    pipe: new THREE.CylinderGeometry(.5, .5, 1, 10),
+    nozzle: new THREE.CylinderGeometry(.5, .38, 1, 24, 1, true),
+    ring: new THREE.TorusGeometry(.443, .057, 8, 24).rotateX(Math.PI / 2),
+  }
+  const stock = new Map()
+  const assembler = new THREE.Object3D()
+  return {
+    part(frame, shape, material, x, y, z, sx, sy, sz, rotation = null) {
+      const geometry = shapes[shape]
+      const key = geometry.uuid + material.uuid
+      if (!stock.has(key)) stock.set(key, { geometry, material, transforms: [] })
+      assembler.position.set(x, y, z).applyQuaternion(frame.quaternion).add(frame.position)
+      assembler.quaternion.copy(frame.quaternion)
+      if (rotation) assembler.quaternion.multiply(rotation)
+      assembler.scale.set(sx, sy, sz)
+      assembler.updateMatrix()
+      stock.get(key).transforms.push(assembler.matrix.clone())
+    },
+    addTo(group) {
+      for (const { geometry, material, transforms } of stock.values()) {
+        const mesh = new THREE.InstancedMesh(geometry, material, transforms.length)
+        transforms.forEach((transform, index) => mesh.setMatrixAt(index, transform))
+        mesh.instanceMatrix.needsUpdate = true
+        mesh.computeBoundingSphere()
+        group.add(mesh)
+      }
+    },
+  }
+}
+
+function addTower(part, m, frame, size, height, variant) {
+  const add = (shape, material, x, y, z, sx, sy, sz, rotation) =>
+    part(frame, shape, material, x, y, z, sx * size, sy * height, sz * size, rotation)
+  add('box', m.gunmetal, 0, -.03, 0, 1.36, .24, 1.11)
+  add('collar', m.casing, 0, .15 * height, 0, 1.18, .33, .96)
+  add('disc', m.gunmetal, 0, .37 * height, 0, .98, .13, .79)
+  add('disc', m.glass, 0, .56 * height, 0, 1.08, .25, .88)
+  add('collar', m.armor, 0, .79 * height, 0, 1.23, .24, .97)
+  add(variant === 1 ? 'sphere' : 'collar', m.bright, 0, .92 * height, 0, .68, .24, .62)
+  for (let j = 0; j < 24; j++) {
+    const angle = j * TAU / 24
+    const rotation = new THREE.Quaternion().setFromAxisAngle(axisY, -angle)
+    add('strip', j % 5 === 0 ? m.white : m.warm, Math.cos(angle) * size * .545,
+      .59 * height, Math.sin(angle) * size * .448, .017, .035, .049, rotation)
+  }
+  if (variant !== 2) {
+    add('pipe', m.bright, 0, 1.17 * height, 0, .047, .55, .047)
+    add('sphere', m.warm, 0, 1.45 * height, 0, .078, .075, .078)
+  }
+}
+
+function addFacility(part, m, frame, length, width, height, kind) {
+  const add = (shape, mat, x, y, z, sx, sy, sz) => part(frame, shape, mat, x, y, z, sx, sy, sz)
+  add('box', m.gunmetal, 0, -.045, 0, length * 1.2, height * .55, width * 1.34)
+  add('box', m.casing, 0, height * .24, 0, length, height, width)
+  for (let i = 0; i < 3; i++) {
+    const x = (i - 1) * length * .29
+    if (kind === 0) {
+      add('box', m.armor, x, height * .89, 0, length * .26, height * .58, width * .71)
+      add('strip', m.glass, x, height * 1.19, 0, length * .18, .035, width * .57)
+    } else {
+      add('disc', m.bright, x, height * .78, 0, length * .19, height * .43, width * .64)
+      add('disc', m.black, x, height * 1.02, 0, length * .12, .025, width * .48)
+    }
+    for (const side of [-1, 1]) {
+      add('strip', m.black, x, height * .42, side * width * .50, length * .24, .070, .027)
+      add('strip', kind === 0 ? m.warm : m.white, x, height * .42, side * width * .52,
+        length * .13, .028, .028)
+    }
+  }
+}
+
+function addHangar(part, m, frame, size) {
+  const add = (shape, mat, x, y, z, sx, sy, sz) =>
+    part(frame, shape, mat, x * size, y * size, z * size, sx * size, sy * size, sz * size)
+  add('box', m.gunmetal, 0, .08, 0, 2.52, .48, 1.69)
+  add('box', m.black, 0, .34, 0, 2.13, .07, 1.37)
+  for (const side of [-1, 1]) {
+    add('box', m.casing, side * 1.05, .41, 0, .27, .25, 1.63)
+    add('box', m.bright, 0, .38, side * .74, 2.09, .20, .15)
+    add('strip', m.rust, 0, .49, side * .752, 1.85, .028, .05)
+    for (let i = 0; i < 10; i++) {
+      add('strip', m.warm, (i - 4.5) * .185, .407, side * .62, .096, .02, .035)
+    }
+  }
+  for (let i = 0; i < 8; i++) {
+    add('strip', m.armor, -.30 + i * .165, .384, 0, .035, .025, 1.02)
+  }
+  add('strip', m.warm, -.74, .392, 0, .025, .023, .77)
+}
+
+function addEngine(part, m, frame, size) {
+  const aim = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2)
+  const mounted = new THREE.Quaternion().setFromAxisAngle(axisX, Math.PI / 2)
+  part(frame, 'box', m.gunmetal, -.30, -.16, 0, 1.77 * size, 1.43 * size, 1.36 * size)
+  part(frame, 'collar', m.casing, .14, .11, 0, size * 1.14, size * 1.42, size * 1.13, aim)
+  part(frame, 'nozzle', m.bright, .78 * size, .11, 0, size * 1.02, size * .53, size * 1.02, aim)
+  part(frame, 'disc', m.black, .96 * size, .11, 0, size * .89, size * .13, size * .89, aim)
+  part(frame, 'ring', m.cyan, 1.035 * size, .11, 0, size * .78, size * .6, size * .78, aim)
+  part(frame, 'disc', m.hot, 1.04 * size, .11, 0, size * .39, size * .029, size * .39, aim)
+  for (let j = 0; j < 8; j++) {
+    const angle = j * TAU / 8
+    const rotation = new THREE.Quaternion().setFromAxisAngle(axisX, angle).multiply(mounted)
+    part(frame, 'box', m.bright, .18 * size, .11 + Math.cos(angle) * .52 * size,
+      Math.sin(angle) * .52 * size, .83 * size, .105 * size, .104 * size, rotation)
+  }
+}
+
+export function createStation() {
+  const station = new THREE.Group()
+  station.name = 'T-HUni Station'
+  const m = materialPalette()
+  const maps = createArmorMaps()
+  const skin = new THREE.MeshStandardMaterial({
+    ...maps, bumpScale: .052, color: 0xe0edff, roughness: .66, metalness: .49,
+  })
+  const hull = new THREE.Mesh(surfaceMesh(-12.49, 12.49, 0, TAU, 180, 112, 0, true), skin)
+  station.add(hull)
+
+  const armorLayers = [m.armor, m.casing, m.gunmetal]
+  const beltSections = armorLayers.map(() => [])
+  for (const rise of [0, Math.PI]) {
+    for (let i = 0; i < 46; i++) {
+      const left = -11.65 + i * .514
+      const width = i % 7 === 0 ? .028 : .015
+      for (const [offset, layer] of [[-.095, 1], [-.047, 2], [.05, 0]]) {
+        beltSections[layer].push(
+          surfaceMesh(left + width, left + .503, rise + offset, rise + offset + .042, 2, 2, .055),
+        )
+      }
+    }
+  }
+
+  beltSections.forEach((sections, index) => {
+    station.add(new THREE.Mesh(mergeGeometries(sections), armorLayers[index]))
+    sections.forEach((geometry) => geometry.dispose())
+  })
+  const plateGeometry = []
+  const random = randomSequence(150719)
+  for (let row = 0; row < 24; row++) {
+    const angle = (row + .31) / 24 * TAU
+    for (let i = 0; i < 31; i++) {
+      if (random() > .29) continue
+      const left = -11.9 + (i + random() * .3) * .75
+      const angular = .055 + random() * .087
+      plateGeometry.push(surfaceMesh(left, left + .24 + random() * .46, angle, angle + angular, 2, 2, .036))
+    }
+  }
+
+  const fabric = fabrication()
+  const part = fabric.part
+  for (const side of [1, -1]) {
+    const mirror = (angle) => side > 0 ? angle : Math.PI - angle
+    const wrap = (x, angle) => hullFrame(x, mirror(angle))
+
+    // Two lines of infrastructure climb from the observation decks to the broad aft shoulders.
+    for (const [x, a, size, height, kind] of [
+      [-9.62, .76, .70, .37, 1], [-8.02, .77, .85, .46, 2],
+      [-7.03, 1.22, .99, .60, 0], [-6.60, .47, 1.15, .67, 0],
+      [-4.91, .92, 1.44, .78, 1], [-4.16, .40, .93, .58, 2],
+      [-2.94, 1.36, 1.23, .76, 0], [-1.63, .65, 1.55, .72, 0],
+      [.16, 1.10, 1.36, .72, 1], [1.66, .45, .94, .51, 2],
+      [2.98, 1.27, 1.40, .79, 1], [4.45, .61, 1.32, .68, 0],
+      [5.96, 1.03, 1.38, .80, 2], [7.73, 1.22, 1.08, .53, 1],
+      [8.99, .91, .77, .39, 2], [-2.75, -.39, .96, .49, 2],
+      [1.85, -.78, 1.46, .70, 0], [4.81, -.88, 1.24, .57, 2],
+    ]) addTower(part, m, wrap(x + (side < 0 ? .36 : 0), a), size, height, kind)
+
+    for (const [x, a, length, width, height, kind] of [
+      [-9.07, .32, 1.05, .47, .24, 0], [-7.22, .93, 1.32, .74, .31, 0],
+      [-5.56, .33, 1.31, .76, .39, 1], [-3.75, 1.04, 1.18, .73, .32, 0],
+      [-2.94, .28, 1.70, .80, .41, 0], [-.75, 1.28, 1.77, .93, .41, 1],
+      [.23, .42, 1.38, .62, .34, 0], [1.85, .82, 2.18, 1.15, .51, 0],
+      [3.49, .30, 1.80, .63, .34, 0], [4.36, 1.09, 1.88, 1.13, .53, 1],
+      [6.26, .72, 1.46, .74, .39, 0], [7.56, .47, 1.47, .68, .43, 1],
+      [8.72, .68, 1.41, .89, .32, 1], [-4.79, -.43, 1.7, .7, .35, 1],
+      [-.87, -.86, 1.42, 1.13, .53, 0], [.28, -.48, 1.72, .77, .36, 1],
+      [3.80, -.66, 1.81, .88, .48, 0], [6.56, -.96, 1.60, .76, .43, 1],
+    ]) addFacility(part, m, wrap(x + (side < 0 ? .21 : 0), a), length, width, height, kind)
+
+    for (const [x, a, size] of [[4.65, -.08, .76], [6.72, .27, .76], [8.02, -.34, .66], [9.11, .21, .54], [-1.32, -.10, .62]]) {
+      addHangar(part, m, wrap(x, a), size)
+    }
+
+    for (const [x, a, size] of [[8.10, .66, .91], [9.24, .28, 1.12], [9.54, -.21, 1.0], [10.18, -.69, .81], [10.22, 1.08, .78]]) {
+      const frame = wrap(x, a)
+      addEngine(part, m, frame, size)
+    }
+
+    for (let row = 0; row < 12; row++) {
+      const angle = -.92 + row * .195
+      for (let j = 0; j < 85; j++) {
+        const x = -11.20 + j * .263 + random() * .06
+        if (random() > (row > 3 && row < 7 ? .69 : .37)) continue
+        const frame = wrap(x, angle + random() * .022)
+        part(frame, 'strip', m.black, 0, .049, 0, .163, .036, .027)
+        part(frame, 'strip', random() < .79 ? m.warm : m.white, 0, .070, 0,
+          .042 + random() * .075, .015, .013 + random() * .009)
+      }
+    }
+
+    for (let j = 0; j < 54; j++) {
+      const x = -10.5 + 21 * random()
+      const frame = wrap(x, -.94 + 2.35 * random())
+      const width = .12 + random() * .32
+      part(frame, 'box', m.gunmetal, 0, .025, 0, width * 1.55, .13, width)
+      part(frame, 'box', m.bright, 0, .12, 0, width, .12, width * .69)
+      if (j % 3 === 0) {
+        part(frame, 'pipe', m.armor, 0, .25, 0, .035, .28, .035)
+        part(frame, 'sphere', j % 2 ? m.red : m.cyan, 0, .40, 0, .048, .048, .048)
+      }
+    }
+  }
+
+  // The dorsal bridge spans the ridge and makes the bow recognizable in profile.
+  addTower(part, m, hullFrame(-7.55, Math.PI / 2), 1.46, .98, 0)
+  addFacility(part, m, hullFrame(-5.15, Math.PI / 2), 2.07, 1.05, .63, 0)
+  addTower(part, m, hullFrame(1.85, Math.PI / 2), 1.42, .84, 1)
+  addFacility(part, m, hullFrame(4.35, -Math.PI / 2), 2.26, 1.41, .50, 1)
+  addEngine(part, m, hullFrame(11.51, Math.PI / 2), .92)
+  addEngine(part, m, hullFrame(11.27, -Math.PI / 2), .85)
+
+  fabric.addTo(station)
+  const panels = mergeGeometries(plateGeometry)
+  plateGeometry.forEach((geometry) => geometry.dispose())
+  const plateMaterial = skin.clone()
+  plateMaterial.color.setHex(0x9caac2)
+  station.add(new THREE.Mesh(panels, plateMaterial))
+  return station
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1019">
+    <meta name="description" content="Khám phá ngoại thất 3D của tàu định cư T-HUni Station.">
+    <title>T-HUni Station — Ngoại thất 3D</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="identity">
+        <span class="insignia" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><div class="brand">T-HUni <span>Station</span></div><p>Tàu định cư · Mô hình ngoại thất</p></div>
+      </div>
+      <div class="measurements" aria-label="Kích thước thiết kế">
+        <div><span>DÀI</span><strong>25<span> km</span></strong></div>
+        <div><span>RỘNG</span><strong>15<span> km</span></strong></div>
+        <div><span>CAO</span><strong>15<span> km</span></strong></div>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="viewer" id="viewer" aria-label="Khung nhìn mô hình 3D">
+        <div id="canvas-host"></div>
+        <div class="viewport-label"><span class="live-dot"></span><span id="active-view">Toàn cảnh</span></div>
+        <div class="viewport-actions" aria-label="Điều khiển khung nhìn">
+          <button id="zoom-in" aria-label="Phóng to" title="Phóng to">+</button>
+          <button id="zoom-out" aria-label="Thu nhỏ" title="Thu nhỏ">−</button>
+          <button id="fullscreen" aria-label="Toàn màn hình" title="Toàn màn hình"><span class="expand-icon" aria-hidden="true"></span></button>
+        </div>
+        <div class="canvas-bottom">
+          <div class="interaction"><span>Kéo để xoay</span><span>Cuộn để thu phóng</span></div>
+          <div class="distance" aria-label="Khoảng cách camera tới điểm nhìn"><span></span><output id="camera-distance">—</output></div>
+        </div>
+        <p id="status" role="status">Đang dựng ngoại thất…</p>
+      </section>
+      <aside class="sidebar" aria-label="Các góc quan sát">
+        <div class="sidebar-intro">
+          <h1>Góc quan sát</h1>
+          <p>Chọn một góc nhìn, sau đó kéo để khám phá quanh tàu.</p>
+        </div>
+        <div class="views" role="group" aria-label="Góc nhìn ngoại thất">
+          <button data-view="overview" aria-pressed="true"><span class="view-icon overview-icon" aria-hidden="true"></span><span>Toàn cảnh</span></button>
+          <button data-view="top" aria-pressed="false"><span class="view-icon top-icon" aria-hidden="true"></span><span>Nhìn từ trên</span></button>
+          <button data-view="side" aria-pressed="false"><span class="view-icon side-icon" aria-hidden="true"></span><span>Nhìn ngang</span></button>
+          <button data-view="bow" aria-pressed="false"><span class="view-icon bow-icon" aria-hidden="true"></span><span>Mũi &amp; chỉ huy</span></button>
+          <button data-view="stern" aria-pressed="false"><span class="view-icon stern-icon" aria-hidden="true"></span><span>Đuôi &amp; động cơ</span></button>
+          <button data-view="underside" aria-pressed="false"><span class="view-icon underside-icon" aria-hidden="true"></span><span>Nhìn từ dưới</span></button>
+        </div>
+        <div class="close-views">
+          <h2>Sàn bảo trì</h2>
+          <div class="views" role="group" aria-label="Góc nhìn sàn bảo trì">
+            <button data-view="deck" aria-pressed="false"><span class="view-icon deck-icon" aria-hidden="true"></span><span>Tầm người</span></button>
+            <button data-view="face" aria-pressed="false"><span class="view-icon face-icon" aria-hidden="true"></span><span>Cận khuôn mặt</span></button>
+          </div>
+          <button class="tour" id="tour"><span class="play-icon" aria-hidden="true"></span><span>Từ tầm người ra toàn tàu</span></button>
+        </div>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <span>Điểm tham chiếu · người 1,8 m</span>
+      <a href="https://github.com/haiaquamarine/T-HUni_station" rel="noreferrer" target="_blank">Mã nguồn trên GitHub</a>
+    </footer>
+  </body>
+</html>
