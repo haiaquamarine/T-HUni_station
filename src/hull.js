@@ -139,74 +139,191 @@ function surfaceMesh(x0, x1, a0, a1, rows, columns, lift = 0, close = false) {
   return geometry
 }
 
+function drawingSurface(width, height) {
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  return canvas.getContext('2d')
+}
+
+function surfaceTexture(context, color = false) {
+  const texture = new THREE.CanvasTexture(context.canvas)
+  texture.anisotropy = 8
+  if (color) texture.colorSpace = THREE.SRGBColorSpace
+  return texture
+}
+
+function steelTone(value, tint = 0) {
+  const tone = Math.round(value)
+  return 'rgb(' + [tone + tint, tone, tone - tint].join(',') + ')'
+}
+
 function createArmorMaps() {
   const random = randomSequence(3910)
   const width = 4096
   const height = 2048
-  const colorCanvas = document.createElement('canvas')
-  const bumpCanvas = document.createElement('canvas')
-  colorCanvas.width = bumpCanvas.width = width
-  colorCanvas.height = bumpCanvas.height = height
-  const color = colorCanvas.getContext('2d')
-  const bump = bumpCanvas.getContext('2d')
-  color.fillStyle = '#171b21'
+  const color = drawingSurface(width, height)
+  const relief = drawingSurface(width, height)
+  const roughness = drawingSurface(width / 2, height / 2)
+  roughness.scale(.5, .5)
+  color.fillStyle = '#343438'
   color.fillRect(0, 0, width, height)
-  bump.fillStyle = '#222'
-  bump.fillRect(0, 0, width, height)
+  relief.fillStyle = '#262626'
+  relief.fillRect(0, 0, width, height)
+  roughness.fillStyle = '#dbdbdb'
+  roughness.fillRect(0, 0, width, height)
 
-  for (let row = 0; row < 48; row++) {
-    const y = row * height / 48
-    const tileHeight = height / 48
-    let x = -96 * random()
-    while (x < width) {
-      const tileWidth = 55 + 115 * random()
-      const tone = Math.floor(68 + 34 * random())
-      const gradient = color.createLinearGradient(x, y, x + tileWidth, y + tileHeight)
-      gradient.addColorStop(0, 'rgb(' + tone + ',' + (tone + 6) + ',' + (tone + 12) + ')')
-      gradient.addColorStop(1, 'rgb(' + (tone - 11) + ',' + (tone - 5) + ',' + (tone + 3) + ')')
-      color.fillStyle = gradient
-      color.fillRect(x + 2, y + 2, tileWidth - 4, tileHeight - 4)
-      color.fillStyle = '#ffffff22'
-      color.fillRect(x + 4, y + 3, tileWidth - 8, 2)
-      bump.fillStyle = '#999'
-      bump.fillRect(x + 2, y + 2, tileWidth - 4, tileHeight - 4)
-      for (let j = 0; j < 12; j++) {
-        color.fillStyle = random() > .52 ? '#b9c9d733' : '#0e142343'
-        color.fillRect(x + 4 + random() * (tileWidth - 12), y + 7 + random() * (tileHeight - 12), 1 + random() * 7, 1)
+  const rows = 46
+  for (let row = 0; row < rows; row++) {
+    const top = row * height / rows
+    const rowHeight = height / rows
+    let left = -124 * random()
+    while (left < width) {
+      const plateWidth = 43 + (random() ** .79) * 193
+      const replaced = random() < .17
+      const tone = (replaced ? 102 : 132) + 27 * (random() - .36)
+      const tint = Math.floor(random() * 8) - 3
+      const sheen = (replaced ? 168 : 114) + 66 * random()
+      const x = left + 1.2
+      const y = top + 1.2
+      const w = plateWidth - 2.4
+      const h = rowHeight - 2.4
+      const wash = color.createLinearGradient(x, y, x + w * .7, y + h)
+      wash.addColorStop(0, steelTone(tone + 13, tint))
+      wash.addColorStop(.36, steelTone(tone + 3, tint))
+      wash.addColorStop(.80, steelTone(tone - 10, tint))
+      wash.addColorStop(1, steelTone(tone - 24, tint))
+      color.fillStyle = wash
+      color.fillRect(x, y, w, h)
+      relief.fillStyle = '#a4a4a4'
+      relief.fillRect(x, y, w, h)
+      roughness.fillStyle = steelTone(sheen)
+      roughness.fillRect(x, y, w, h)
+      color.fillStyle = steelTone(tone + 27, tint)
+      color.fillRect(x + 1, y + 1, w - 2, 1)
+      color.fillStyle = '#23232966'
+      color.fillRect(x + 1, y + h - 2, w - 2, 1.4)
+
+      // Scuffed edges and brushing run mostly aft, with dark deposits in seams.
+      for (let j = 0; j < 30; j++) {
+        const inset = j % 3 === 0 ? 2 + 7 * random() : 2 + (h - 4) * random()
+        const start = x + 2 + (w - 5) * random()
+        const length = Math.min(x + w - start - 1, 1 + random() ** 2 * w * .45)
+        const bright = j % 4 === 0
+        color.fillStyle = bright ? '#cdcac285' : '#2424283c'
+        color.fillRect(start, y + inset, length, .35 + random() * .70)
+        if (bright) {
+          roughness.fillStyle = '#74747480'
+          roughness.fillRect(start, y + inset, length, .9)
+        }
       }
-      if (random() < .25) {
-        color.fillStyle = '#303b4a'
-        color.fillRect(x + 8, y + 11, tileWidth * .38, tileHeight * .27)
-        color.fillStyle = '#768594'
-        color.fillRect(x + 10, y + 12, tileWidth * .35, 2)
+
+      for (const side of [y + 3.8, y + h - 5]) {
+        for (let bolt = x + 5; bolt < x + w - 3; bolt += 10 + 3 * random()) {
+          color.fillStyle = '#2a2726ac'
+          color.fillRect(bolt, side, 1.85, 1.65)
+          color.fillStyle = '#d9d8c3ae'
+          color.fillRect(bolt + .42, side + .30, .74, .63)
+        }
       }
-      x += tileWidth
+
+      if (random() < .30 && w > 61) {
+        const outline = steelTone(tone - 32, tint)
+        const repairX = x + 8 + random() * w * .39
+        const repairW = w * (.22 + .24 * random())
+        color.fillStyle = outline
+        color.fillRect(repairX, y + 8, repairW, 12)
+        relief.fillStyle = '#bcbcbc'
+        relief.fillRect(repairX + 1, y + 9, repairW - 2, 10)
+        color.fillStyle = steelTone(tone - 14, tint)
+        color.fillRect(repairX + 1, y + 9, repairW - 2, 10)
+        color.fillStyle = steelTone(tone + 21, tint)
+        color.fillRect(repairX + 2, y + 9, repairW - 4, .85)
+      }
+      left += plateWidth
     }
   }
-  const map = new THREE.CanvasTexture(colorCanvas)
-  const bumpMap = new THREE.CanvasTexture(bumpCanvas)
-  map.colorSpace = THREE.SRGBColorSpace
-  map.anisotropy = 8
-  bumpMap.anisotropy = 4
-  return { map, bumpMap }
+
+  return {
+    map: surfaceTexture(color, true),
+    bumpMap: surfaceTexture(relief),
+    roughnessMap: surfaceTexture(roughness),
+  }
+}
+
+function createEquipmentMaps() {
+  const random = randomSequence(224)
+  const size = 512
+  const coating = drawingSurface(size, size)
+  const abrasion = drawingSurface(size, size)
+  const roughness = drawingSurface(size, size)
+  coating.fillStyle = '#d4d4d2'
+  coating.fillRect(0, 0, size, size)
+  abrasion.fillStyle = '#939393'
+  abrasion.fillRect(0, 0, size, size)
+  roughness.fillStyle = '#a8a8a8'
+  roughness.fillRect(0, 0, size, size)
+
+  for (let tile = 0; tile < 8; tile++) {
+    const y = tile * size / 8
+    const wash = coating.createLinearGradient(0, y, size, y + size / 8)
+    const tint = tile % 3 - 1
+    wash.addColorStop(0, steelTone(223 - 27 * random(), tint))
+    wash.addColorStop(.7, steelTone(208 - 17 * random(), tint))
+    wash.addColorStop(1, steelTone(180 - 26 * random(), tint))
+    coating.fillStyle = wash
+    coating.fillRect(0, y + .9, size, size / 8 - 1.7)
+    coating.fillStyle = '#656665bb'
+    coating.fillRect(0, y, size, 1.3)
+    coating.fillStyle = '#eeeecebb'
+    coating.fillRect(0, y + 1.2, size, .9)
+    abrasion.fillStyle = '#555'
+    abrasion.fillRect(0, y, size, 1.3)
+    roughness.fillStyle = steelTone(129 + 74 * random())
+    roughness.fillRect(0, y, size, size / 8)
+  }
+
+  for (let i = 0; i < 520; i++) {
+    const x = random() * size
+    const y = random() * size
+    const width = 2 + random() ** 2 * 66
+    coating.fillStyle = i % 4 === 0 ? '#ffffff76' : '#37353840'
+    coating.fillRect(x, y, width, .45 + random() * .9)
+    if (i % 4 === 0) {
+      roughness.fillStyle = '#76767680'
+      roughness.fillRect(x, y, width, .84)
+    }
+  }
+
+  return {
+    map: surfaceTexture(coating, true),
+    bumpMap: surfaceTexture(abrasion),
+    roughnessMap: surfaceTexture(roughness),
+  }
 }
 
 function materialPalette() {
-  const metal = (color, roughness = .54) => new THREE.MeshStandardMaterial({
-    color, metalness: .57, roughness,
+  const finish = createEquipmentMaps()
+  const metal = (name, color, metalness, roughness = .88) => new THREE.MeshStandardMaterial({
+    ...finish, name, color, metalness, roughness, bumpScale: .008,
   })
   const light = (color) => new THREE.MeshBasicMaterial({ color })
   return {
-    armor: metal(0x59636e), casing: metal(0x434c57), bright: metal(0x858e99),
-    gunmetal: metal(0x303740), black: metal(0x12181f, .75), glass: metal(0x203c53, .24),
-    rust: metal(0xab6941, .75), white: light(0xe6f4ff), cyan: light(0x62dcff),
-    warm: light(0xfcb875), red: light(0xf47769), hot: light(0xc4f9ff),
+    armor: metal('Armored steel', 0x9d9e9c, .86),
+    casing: metal('Oxidized casings', 0x747570, .75, .97),
+    bright: metal('Bare machined steel', 0xc0c2bf, .93, .72),
+    gunmetal: metal('Dark structural steel', 0x515657, .81, .95),
+    black: new THREE.MeshStandardMaterial({ color: 0x17191d, roughness: .88, metalness: .19, name: 'Bay interiors' }),
+    glass: new THREE.MeshStandardMaterial({ color: 0x192a32, roughness: .24, metalness: .62, name: 'Tinted windows' }),
+    rust: metal('Warm accent metal', 0x9f7556, .65, 1),
+    white: light(0xd9e6eb), cyan: light(0x72c7df), warm: light(0xffb56e),
+    red: light(0xf47464), hot: light(0xc0e9f3),
   }
 }
 
 function fabrication() {
   const shapes = {
-    box: new RoundedBoxGeometry(1, 1, 1, 2, .075),
+    box: new RoundedBoxGeometry(1, 1, 1, 2, .037),
     strip: new THREE.BoxGeometry(1, 1, 1),
     disc: new THREE.CylinderGeometry(.5, .5, 1, 18),
     collar: new THREE.CylinderGeometry(.43, .5, 1, 18),
@@ -392,13 +509,44 @@ function addEngine(part, m, frame, size) {
   }
 }
 
+function addPipeRoutes(group, part, m) {
+  const pipes = [[], []]
+  for (const side of [1, -1]) {
+    const routes = [[-8.6, -5.8, .41], [-4.6, -.20, .87], [.85, 4.55, .42], [3.5, 7.1, -.26], [-3.25, 1.4, -.60]]
+    const mirror = (angle) => side === 1 ? angle : Math.PI - angle
+    for (const [start, end, angle] of routes) {
+      for (let pipe = 0; pipe < 3; pipe++) {
+        const around = mirror(angle + pipe * .013)
+        const points = Array.from({ length: 15 }, (_, index) => {
+          const x = THREE.MathUtils.lerp(start, end, index / 14)
+          const frame = hullFrame(x, around)
+          return frame.position.addScaledVector(frame.normal, .082 + .014 * pipe)
+        })
+        const path = new THREE.CatmullRomCurve3(points)
+        const tube = new THREE.TubeGeometry(path, 32, .019 + .004 * pipe, 7, false)
+        pipes[pipe === 1 ? 1 : 0].push(tube)
+      }
+      for (let x = start + .19; x < end; x += .39) {
+        const frame = hullFrame(x, mirror(angle + .013))
+        part(frame, 'box', m.gunmetal, 0, .042, 0, .106, .126, .238)
+        part(frame, 'strip', m.armor, 0, .12, 0, .035, .032, .243)
+      }
+    }
+  }
+  for (const [index, material] of [m.bright, m.casing].entries()) {
+    group.add(new THREE.Mesh(mergeGeometries(pipes[index]), material))
+    pipes[index].forEach((geometry) => geometry.dispose())
+  }
+}
+
 export function createStation() {
   const station = new THREE.Group()
   station.name = 'T-HUni Station'
   const m = materialPalette()
   const maps = createArmorMaps()
   const skin = new THREE.MeshStandardMaterial({
-    ...maps, bumpScale: .049, color: 0xe8edf4, roughness: .66, metalness: .49,
+    ...maps, name: 'Hull plate steel', color: 0xe3e2de,
+    bumpScale: .014, roughness: .96, metalness: .79,
   })
   const hull = new THREE.Mesh(surfaceMesh(-12.49, 12.49, 0, TAU, 184, 160, 0, true), skin)
   station.add(hull)
@@ -526,11 +674,13 @@ export function createStation() {
   addEngine(part, m, hullFrame(11.36, Math.PI / 2), .92)
   addEngine(part, m, hullFrame(11.27, -Math.PI / 2), .85)
 
+  addPipeRoutes(station, part, m)
   fabric.addTo(station)
   const panels = mergeGeometries(plateGeometry)
   plateGeometry.forEach((geometry) => geometry.dispose())
   const plateMaterial = skin.clone()
-  plateMaterial.color.setHex(0x9caac2)
+  plateMaterial.name = 'Replacement hull plates'
+  plateMaterial.color.setHex(0xb8b7b0)
   station.add(new THREE.Mesh(panels, plateMaterial))
   return station
 }

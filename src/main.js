@@ -30,7 +30,11 @@ function start() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7))
   renderer.setClearColor(0x080e1c, 0)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.12
+  renderer.toneMappingExposure = 1.13
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFShadowMap
+  renderer.shadowMap.autoUpdate = false
+  renderer.shadowMap.needsUpdate = true
   host.append(renderer.domElement)
   renderer.domElement.setAttribute('aria-label', 'Ngoại thất của T-HUni Station')
   renderer.domElement.tabIndex = 0
@@ -38,21 +42,36 @@ function start() {
   const scene = new THREE.Scene()
   const room = new RoomEnvironment()
   const pmrem = new THREE.PMREMGenerator(renderer)
-  const reflection = pmrem.fromScene(room, .06)
+  const reflection = pmrem.fromScene(room, .125)
   scene.environment = reflection.texture
-  scene.environmentIntensity = .30
+  scene.environmentIntensity = .44
+  scene.environmentRotation.y = .83
   pmrem.dispose()
   room.dispose()
 
-  const key = new THREE.DirectionalLight(0xeaf1ff, 3.85)
-  key.position.set(-28, 40, 17)
-  const fill = new THREE.DirectionalLight(0x8ca9d9, 1.02)
-  fill.position.set(14, 9, -27)
-  const rim = new THREE.DirectionalLight(0xffcd97, .71)
-  rim.position.set(20, -19, 13)
-  scene.add(key, fill, rim, new THREE.HemisphereLight(0xb4cbeb, 0x48547b, .91))
+  const key = new THREE.DirectionalLight(0xffebd6, 4.85)
+  key.position.set(-28, 31, 16)
+  key.target.position.set(0, 1.7, 0)
+  key.castShadow = true
+  Object.assign(key.shadow.camera, { left: -17, right: 17, top: 14, bottom: -14, near: 12, far: 70 })
+  key.shadow.camera.updateProjectionMatrix()
+  key.shadow.mapSize.set(2048, 2048)
+  key.shadow.bias = -.00016
+  key.shadow.normalBias = .018
+  key.shadow.radius = 2.5
+
+  const fill = new THREE.DirectionalLight(0xb8c6d2, 1.30)
+  fill.position.set(13, 14, 19)
+  const rim = new THREE.DirectionalLight(0xc6dbf1, 1.42)
+  rim.position.set(18, 7, -26)
+  scene.add(key, key.target, fill, rim, new THREE.HemisphereLight(0xb3bdc9, 0x46454c, .46))
 
   const station = createStation()
+  station.traverse((object) => {
+    if (!object.isMesh || !object.material.isMeshStandardMaterial) return
+    object.castShadow = true
+    object.receiveShadow = true
+  })
   scene.add(station, createStars())
   const pulses = createPulses()
   scene.add(...pulses.map(({ line }) => line))
@@ -328,6 +347,7 @@ function start() {
     status.hidden = false
   })
   renderer.domElement.addEventListener('webglcontextrestored', () => {
+    renderer.shadowMap.needsUpdate = true
     status.textContent = warning
     status.hidden = !warning
     frame = requestAnimationFrame(tick)

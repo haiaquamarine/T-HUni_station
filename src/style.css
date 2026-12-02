@@ -79,9 +79,9 @@ button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 32% 21%, #29405b67 0%, transparent 61%),
-    radial-gradient(ellipse at 89% 70%, #152441 0%, transparent 58%),
-    linear-gradient(145deg, #0f1929, #050a13 61%, #0a101b);
+    radial-gradient(ellipse at 21% 19%, #332e2a8c 0%, transparent 62%),
+    radial-gradient(ellipse at 87% 73%, #14182370 0%, transparent 58%),
+    #08090d;
 }
 .viewer:fullscreen { border: 0; border-radius: 0; inline-size: 100%; block-size: 100%; }
 #canvas-host { position: absolute; inset: 0; }
