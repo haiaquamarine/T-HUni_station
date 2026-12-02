@@ -23,6 +23,10 @@
     <main class="workspace">
       <section class="viewer" id="viewer" aria-label="Khung nhìn mô hình 3D">
         <div id="canvas-host"></div>
+        <button class="person-marker" id="person-marker" type="button" hidden>
+          <span class="marker-pin" aria-hidden="true"></span>
+          <span>Người làm mốc</span>
+        </button>
         <div class="viewport-label"><span class="live-dot"></span><span id="active-view">Toàn cảnh</span></div>
         <div class="viewport-actions" aria-label="Điều khiển khung nhìn">
           <button id="zoom-in" aria-label="Phóng to" title="Phóng to">+</button>
@@ -50,6 +54,7 @@
         </div>
         <div class="close-views">
           <h2>Sàn bảo trì</h2>
+          <p class="zoom-hint">Chọn mốc trên tàu, rồi cuộn hoặc tách hai ngón để nhìn gần.</p>
           <div class="views" role="group" aria-label="Góc nhìn sàn bảo trì">
             <button data-view="deck" aria-pressed="false"><span class="view-icon deck-icon" aria-hidden="true"></span><span>Tầm người</span></button>
             <button data-view="face" aria-pressed="false"><span class="view-icon face-icon" aria-hidden="true"></span><span>Cận khuôn mặt</span></button>

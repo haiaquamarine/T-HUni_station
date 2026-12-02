@@ -242,11 +242,10 @@ export function createMaintenancePlatform() {
   const world = (x, y, z) => group.localToWorld(new THREE.Vector3(x, y, z))
   const faceTarget = world(-3.4, 1.69, 4.86)
   const facePosition = world(-3.19, 1.76, 5.57)
-  const deckTarget = world(-2.40, 1.05, 1.78)
   const deckPosition = world(10.1, 9.5, 24.5)
   const localLight = new THREE.DirectionalLight(0xf6e5dd, 2.1)
   localLight.position.copy(world(9, 12, 23))
   localLight.target.position.copy(faceTarget)
 
-  return { group, faceTarget, facePosition, deckTarget, deckPosition, localLight, scannedHead }
+  return { group, faceTarget, facePosition, deckPosition, localLight, scannedHead }
 }

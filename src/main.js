@@ -7,6 +7,7 @@ import './style.css'
 
 const host = document.querySelector('#canvas-host')
 const viewer = document.querySelector('#viewer')
+const personMarker = document.querySelector('#person-marker')
 const status = document.querySelector('#status')
 const viewLabel = document.querySelector('#active-view')
 const distanceLabel = document.querySelector('#camera-distance')
@@ -91,6 +92,10 @@ function start() {
   controls.enablePan = true
   controls.maxDistance = 150
   controls.target.set(0, 1.4, 0)
+  const minimumPersonDistance = .00062
+  const personFront = new THREE.Vector3(0, 0, 1).applyQuaternion(deck.group.quaternion)
+  const markerProjection = new THREE.Vector3()
+  const markerOffset = new THREE.Vector3()
 
   let currentView = 'overview'
   let transition = null
@@ -121,7 +126,7 @@ function start() {
     const radius = distance * Math.max(.92, 1.40 / camera.aspect)
     return {
       target, position: target.clone().addScaledVector(direction.normalize(), radius),
-      nearLimit: distance * .50, farLimit: Math.max(150, radius * 1.4), fov, title: '',
+      nearLimit: Math.min(13, distance * .50), farLimit: Math.max(150, radius * 1.4), fov, title: '',
     }
   }
 
@@ -139,8 +144,14 @@ function start() {
       case 'bow': return { ...fit(new THREE.Vector3(-.94, .48, .85), new THREE.Vector3(-5, 2.0, .75), 25), title: 'Mũi & chỉ huy' }
       case 'stern': return { ...fit(new THREE.Vector3(1, .12, .96), new THREE.Vector3(6.4, .9, 0), 25), title: 'Đuôi & động cơ' }
       case 'underside': return { ...fit(new THREE.Vector3(.75, -.76, 1.05), new THREE.Vector3(1, -.05, 0), 36), title: 'Nhìn từ dưới' }
+      case 'person': return {
+        target: deck.faceTarget, position: camera.position.clone(), nearLimit: minimumPersonDistance,
+        farLimit: Math.max(160, camera.position.distanceTo(deck.faceTarget)), fov: camera.fov,
+        title: 'Người làm mốc',
+      }
       case 'deck': return {
-        target: deck.deckTarget, position: deck.deckPosition, nearLimit: .0015, farLimit: .49, title: 'Sàn bảo trì',
+        target: deck.faceTarget, position: deck.deckPosition, nearLimit: minimumPersonDistance,
+        farLimit: 160, title: 'Sàn bảo trì',
       }
       case 'face': return {
         target: deck.faceTarget, position: deck.facePosition, nearLimit: .000235, farLimit: .025, title: 'Cận khuôn mặt',
@@ -163,6 +174,9 @@ function start() {
     if (name === 'face' && !faceReady) return
     currentView = name
     const shot = preset(name)
+    const personView = shot.target === deck.faceTarget
+    controls.zoomSpeed = personView ? 4.8 : .85
+    controls.enablePan = !personView
     const toFov = shot.fov ?? defaultFov
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === name)))
     viewLabel.textContent = shot.title
@@ -238,6 +252,22 @@ function start() {
     controls.update()
   }
 
+  function focusPerson() {
+    if (currentView !== 'person') select('person', 0)
+  }
+
+  personMarker.addEventListener('click', () => {
+    focusPerson()
+    renderer.domElement.focus({ preventScroll: true })
+  })
+  personMarker.addEventListener('wheel', (event) => {
+    if (!event.deltaY) return
+    event.preventDefault()
+    const scroll = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 120 : 1)
+    if (scroll < 0) focusPerson()
+    changeDistance(Math.exp(THREE.MathUtils.clamp(scroll / 320, -.65, .65)))
+  }, { passive: false })
+
   buttons.forEach((button) => button.addEventListener('click', () => select(button.dataset.view)))
   tourButton.addEventListener('click', runTour)
   controls.addEventListener('start', cancelMotion)
@@ -293,6 +323,32 @@ function start() {
 
   const temp = new THREE.Vector3()
   const q = new THREE.Quaternion()
+  function positionPersonMarker() {
+    if (transition || isTour || ['person', 'deck', 'face'].includes(currentView)) {
+      personMarker.hidden = true
+      return
+    }
+    markerOffset.copy(camera.position).sub(deck.faceTarget)
+    const closeToDeck = markerOffset.lengthSq() < .0064
+    markerOffset.normalize()
+    if (closeToDeck || markerOffset.y < -.08 || markerOffset.dot(personFront) < .24) {
+      personMarker.hidden = true
+      return
+    }
+    camera.updateMatrixWorld()
+    markerProjection.copy(deck.faceTarget).project(camera)
+    const inFrame = Math.abs(markerProjection.x) < .82
+      && Math.abs(markerProjection.y) < .83 && Math.abs(markerProjection.z) < 1
+    personMarker.hidden = !inFrame
+    if (!inFrame) return
+    const left = (markerProjection.x * .5 + .5) * host.clientWidth
+    const top = (-markerProjection.y * .5 + .5) * host.clientHeight
+    const opensLeft = left > host.clientWidth * .66
+    personMarker.classList.toggle('opens-left', opensLeft)
+    const offset = opensLeft ? 'translate(calc(-100% + 15px), -50%)' : 'translate(-15px, -50%)'
+    personMarker.style.transform = 'translate(' + left + 'px,' + top + 'px) ' + offset
+  }
+
   function render(now) {
     if (itinerary[0]?.trigger <= now) {
       const next = itinerary.shift()
@@ -337,6 +393,7 @@ function start() {
       distanceLabel.textContent = text
       previousDistance = text
     }
+    positionPersonMarker()
     renderer.render(scene, camera)
   }
 

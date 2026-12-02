@@ -17,7 +17,8 @@ Bản tĩnh dùng để triển khai được tạo bằng `npm run build` trong
 
 - Kéo để xoay, cuộn hoặc chụm hai ngón để thu phóng.
 - Chọn một góc đặt sẵn để xem phần mũi, đuôi, mặt dưới hoặc sàn bảo trì.
-- Chọn **Cận khuôn mặt** để xem người làm mốc. Chọn **Từ tầm người ra toàn tàu** để theo dõi một hành trình camera.
+- Chọn **Người làm mốc** trên thân tàu, rồi cuộn, tách hai ngón hoặc bấm **+** để tiến dần đến người.
+- Chọn **Cận khuôn mặt** để vào thẳng góc xem gần. Chọn **Từ tầm người ra toàn tàu** để theo dõi một hành trình camera.
 - Khi khung 3D được lấy nét bằng phím Tab, dùng phím mũi tên để xoay và phím cộng/trừ để thu phóng.
 
 ## Mô hình và tài sản

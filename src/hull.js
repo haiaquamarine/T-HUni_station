@@ -5,7 +5,9 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 // Positions and dimensions are in kilometers. Positive X points toward the stern.
 // Each station gives X, half-beam at the armor belt, and height above and below it.
 const stations = [
-  [-12.49, .21, .12, .08], [-12.24, .54, .30, .20], [-10.85, 1.24, .83, .53],
+  [-12.49, .064, .041, .029], [-12.465, .34, .171, .116], [-12.40, .58, .298, .191],
+  [-12.28, .80, .416, .266], [-12.04, 1.02, .526, .345], [-11.64, 1.26, .661, .435],
+  [-10.85, 1.62, .915, .574],
   [-6.40, 3.27, 2.58, 1.26], [-3.10, 4.74, 3.95, 1.69], [.50, 6.28, 4.47, 1.91],
   [3.20, 7.095, 4.47, 1.97], [4.95, 6.885, 4.39, 1.96], [7.70, 5.96, 3.67, 1.69],
   [9.50, 4.75, 2.88, 1.40], [11.40, 3.37, 1.78, .91],
@@ -96,7 +98,10 @@ function surfaceMesh(x0, x1, a0, a1, rows, columns, lift = 0, close = false) {
   const uv = []
   const indices = []
   for (let i = 0; i <= rows; i++) {
-    const x = THREE.MathUtils.lerp(x0, x1, i / rows)
+    // Concentrate samples at the rounded endcaps of the main hull.
+    const t = i / rows
+    const spread = close ? (1 - Math.cos(Math.PI * t)) * .5 : t
+    const x = THREE.MathUtils.lerp(x0, x1, spread)
     for (let j = 0; j <= columns; j++) {
       const angle = THREE.MathUtils.lerp(a0, a1, j / columns)
       const point = hullPoint(x, angle)
