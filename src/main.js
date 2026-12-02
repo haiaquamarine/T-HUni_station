@@ -62,7 +62,8 @@ function start() {
   buttons.find((button) => button.dataset.view === 'face').disabled = true
   const faceButton = buttons.find((button) => button.dataset.view === 'face')
 
-  const camera = new THREE.PerspectiveCamera(37, 1, .01, 400)
+  const defaultFov = 37
+  const camera = new THREE.PerspectiveCamera(defaultFov, 1, .01, 400)
   const controls = new OrbitControls(camera, renderer.domElement)
   controls.enableDamping = true
   controls.dampingFactor = .12
@@ -97,19 +98,25 @@ function start() {
   })
   tourButton.disabled = true
 
-  function fit(direction, target, distance) {
-    const aspectScale = Math.max(.92, 1.40 / camera.aspect)
+  function fit(direction, target, distance, fov = defaultFov) {
+    const radius = distance * Math.max(.92, 1.40 / camera.aspect)
     return {
-      target, position: target.clone().addScaledVector(direction.normalize(), distance * aspectScale),
-      nearLimit: distance * .50, farLimit: 150, title: '',
+      target, position: target.clone().addScaledVector(direction.normalize(), radius),
+      nearLimit: distance * .50, farLimit: Math.max(150, radius * 1.4), fov, title: '',
     }
+  }
+
+  function setFieldOfView(fov) {
+    if (camera.fov === fov) return
+    camera.fov = fov
+    camera.updateProjectionMatrix()
   }
 
   function preset(name) {
     const center = new THREE.Vector3(.37, 1.20, 0)
     switch (name) {
-      case 'top': return { ...fit(new THREE.Vector3(0, 1, .00001), center, 34), title: 'Nhìn từ trên' }
-      case 'side': return { ...fit(new THREE.Vector3(0, 0, 1), center, 33), title: 'Nhìn ngang' }
+      case 'top': return { ...fit(new THREE.Vector3(0, 1, .00001), center, 75, 17), title: 'Nhìn từ trên' }
+      case 'side': return { ...fit(new THREE.Vector3(0, 0, 1), center, 74, 17), title: 'Nhìn ngang' }
       case 'bow': return { ...fit(new THREE.Vector3(-.94, .48, .85), new THREE.Vector3(-5, 2.0, .75), 25), title: 'Mũi & chỉ huy' }
       case 'stern': return { ...fit(new THREE.Vector3(1, .41, .73), new THREE.Vector3(5.7, 1.55, 0), 25), title: 'Đuôi & động cơ' }
       case 'underside': return { ...fit(new THREE.Vector3(.75, -.76, 1.05), new THREE.Vector3(1, -.05, 0), 36), title: 'Nhìn từ dưới' }
@@ -137,11 +144,13 @@ function start() {
     if (name === 'face' && !faceReady) return
     currentView = name
     const shot = preset(name)
+    const toFov = shot.fov ?? defaultFov
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === name)))
     viewLabel.textContent = shot.title
     if (!duration || reducedMotion.matches) {
       controls.target.copy(shot.target)
       camera.position.copy(shot.position)
+      setFieldOfView(toFov)
       limits(shot)
       controls.update()
       transition = null
@@ -149,7 +158,7 @@ function start() {
     }
 
     controls.minDistance = 0
-    controls.maxDistance = 200
+    controls.maxDistance = Math.max(200, controls.maxDistance, shot.farLimit)
     const fromTarget = controls.target.clone()
     const from = camera.position.clone().sub(fromTarget)
     const to = shot.position.clone().sub(shot.target)
@@ -158,7 +167,7 @@ function start() {
     const rotation = new THREE.Quaternion().setFromUnitVectors(from.clone().normalize(), to.clone().normalize())
     transition = {
       shot, fromTarget, fromDirection: from.normalize(), rotation, fromRadius, toRadius,
-      start: performance.now(), duration,
+      fromFov: camera.fov, toFov, start: performance.now(), duration,
     }
   }
 
@@ -272,7 +281,8 @@ function start() {
       else stopTour()
     }
     if (transition) {
-      const { shot, fromTarget, fromDirection, rotation, fromRadius, toRadius, start: began, duration } = transition
+      const { shot, fromTarget, fromDirection, rotation, fromRadius, toRadius,
+        fromFov, toFov, start: began, duration } = transition
       const t = Math.min((now - began) / duration, 1)
       const blend = THREE.MathUtils.smoothstep(t, 0, 1)
       const radius = Math.exp(THREE.MathUtils.lerp(Math.log(fromRadius), Math.log(toRadius), blend))
@@ -280,6 +290,7 @@ function start() {
       temp.copy(fromDirection).applyQuaternion(q).multiplyScalar(radius)
       controls.target.copy(fromTarget).lerp(shot.target, blend)
       camera.position.copy(controls.target).add(temp)
+      setFieldOfView(THREE.MathUtils.lerp(fromFov, toFov, blend))
       if (t >= 1) {
         limits(shot)
         transition = null

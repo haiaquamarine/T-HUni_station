@@ -3,17 +3,29 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 // Positions and dimensions are in kilometers. Positive X points toward the stern.
-// The wide central shoulders converge toward two blunt ends. The waist of
-// the upper shell is shallow enough to read as a continuous fore-to-aft ridge.
+// Each station gives X, half-beam at the armor belt, and height above and below it.
 const stations = [
-  [-12.49, .32, .26, .13], [-12.34, 1.14, .70, .28], [-11.70, 2.10, 1.62, .54],
-  [-10.30, 3.32, 2.88, 1.02], [-8.0, 4.67, 4.13, 1.52], [-5.0, 5.93, 5.09, 1.93],
-  [-1.8, 6.74, 5.60, 2.27], [2.50, 7.07, 5.725, 2.52], [4.5, 6.91, 5.62, 2.47],
-  [6.9, 6.04, 5.15, 2.17], [9.2, 4.66, 4.24, 1.72], [11.0, 3.15, 2.97, 1.15],
-  [12.03, 1.92, 1.72, .70], [12.36, 1.09, .88, .34], [12.49, .28, .22, .11],
+  [-12.49, .25, .13, .10], [-12.24, .85, .34, .28], [-10.85, 1.99, .81, .70],
+  [-6.40, 4.41, 2.48, 1.69], [-3.10, 5.92, 3.84, 2.23], [.50, 7.00, 4.52, 2.55],
+  [2.50, 7.15, 4.54, 2.58], [4.95, 6.97, 4.47, 2.55], [7.70, 6.05, 3.80, 2.27],
+  [9.50, 4.70, 2.94, 1.92], [11.40, 2.89, 1.83, 1.20],
+  [12.16, 1.44, .87, .61], [12.49, .56, .35, .20],
 ]
 
 const TAU = Math.PI * 2
+const RIDGE = Math.PI / 2
+
+// From the sidewall to the ridge, the section has straight armor faces with
+// small rounded transitions at their joins. The belly has a much flatter keel.
+const dorsalSection = [
+  [0, 0, 1], [.14, .15, 1], [.30, .28, .963],
+  [.91, .81, .50], [1.19, 1, .27], [RIDGE, 1, 0],
+]
+const ventralSection = [
+  [0, 0, 1], [.20, .22, .997], [.53, .62, .868],
+  [.94, .90, .63], [1.22, 1, .37], [RIDGE, 1, 0],
+]
+
 const axisX = new THREE.Vector3(1, 0, 0)
 const axisY = new THREE.Vector3(0, 1, 0)
 
@@ -24,37 +36,46 @@ export function randomSequence(seed) {
   }
 }
 
-function radiusAt(x, column) {
-  const i = stations.findIndex((station, index) => index > 0 && station[0] >= x)
-  const right = i === -1 ? stations.length - 1 : i
+function sampleProfile(points, parameter, column, cornerRadius) {
+  if (parameter <= points[0][0]) return points[0][column]
+  const right = points.findIndex(([position]) => position >= parameter)
+  if (right === -1) return points.at(-1)[column]
   const left = right - 1
-  const a = stations[left]
-  const b = stations[right]
-  const width = b[0] - a[0]
-  const t = THREE.MathUtils.clamp((x - a[0]) / width, 0, 1)
-  const secant = (j) => {
-    const first = stations[j]
-    const second = stations[j + 1]
-    return (second[column] - first[column]) / (second[0] - first[0])
+
+  for (const corner of [left, right]) {
+    if (corner === 0 || corner === points.length - 1) continue
+    const before = points[corner - 1]
+    const joint = points[corner]
+    const after = points[corner + 1]
+    const incoming = joint[0] - before[0]
+    const outgoing = after[0] - joint[0]
+    const radius = Math.min(cornerRadius, incoming * .48, outgoing * .48)
+    const offset = parameter - joint[0]
+    if (Math.abs(offset) >= radius) continue
+
+    const entry = THREE.MathUtils.lerp(joint[column], before[column], radius / incoming)
+    const exit = THREE.MathUtils.lerp(joint[column], after[column], radius / outgoing)
+    const t = (offset + radius) / (2 * radius)
+    return THREE.MathUtils.lerp(
+      THREE.MathUtils.lerp(entry, joint[column], t),
+      THREE.MathUtils.lerp(joint[column], exit, t), t,
+    )
   }
-  const slope = (j) => {
-    if (j === 0) return secant(0)
-    if (j === stations.length - 1) return secant(j - 1)
-    const previous = secant(j - 1)
-    const next = secant(j)
-    return previous * next > 0 ? 2 * previous * next / (previous + next) : 0
-  }
-  const t2 = t * t
-  const t3 = t2 * t
-  return (2 * t3 - 3 * t2 + 1) * a[column] + (t3 - 2 * t2 + t) * width * slope(left)
-    + (-2 * t3 + 3 * t2) * b[column] + (t3 - t2) * width * slope(right)
+
+  const start = points[left]
+  const end = points[right]
+  return THREE.MathUtils.lerp(start[column], end[column], (parameter - start[0]) / (end[0] - start[0]))
 }
 
 export function hullPoint(x, angle) {
   const cosine = Math.cos(angle)
   const sine = Math.sin(angle)
-  const y = Math.sign(sine) * Math.pow(Math.abs(sine), sine >= 0 ? .85 : .81) * radiusAt(x, sine >= 0 ? 2 : 3)
-  const z = Math.sign(cosine) * Math.pow(Math.abs(cosine), sine >= 0 ? .88 : .72) * radiusAt(x, 1)
+  const quarterAngle = Math.atan2(Math.abs(sine), Math.abs(cosine))
+  const section = sine >= 0 ? dorsalSection : ventralSection
+  const rise = sampleProfile(stations, x, sine >= 0 ? 2 : 3, .38)
+  const beam = sampleProfile(stations, x, 1, .38)
+  const y = Math.sign(sine) * rise * sampleProfile(section, quarterAngle, 1, .048)
+  const z = Math.sign(cosine) * beam * sampleProfile(section, quarterAngle, 2, .048)
   return new THREE.Vector3(x, y, z)
 }
 
@@ -128,7 +149,7 @@ function createArmorMaps() {
   colorCanvas.height = bumpCanvas.height = height
   const color = colorCanvas.getContext('2d')
   const bump = bumpCanvas.getContext('2d')
-  color.fillStyle = '#111827'
+  color.fillStyle = '#171b21'
   color.fillRect(0, 0, width, height)
   bump.fillStyle = '#222'
   bump.fillRect(0, 0, width, height)
@@ -141,8 +162,8 @@ function createArmorMaps() {
       const tileWidth = 55 + 115 * random()
       const tone = Math.floor(68 + 34 * random())
       const gradient = color.createLinearGradient(x, y, x + tileWidth, y + tileHeight)
-      gradient.addColorStop(0, 'rgb(' + tone + ',' + (tone + 10) + ',' + (tone + 24) + ')')
-      gradient.addColorStop(1, 'rgb(' + (tone - 11) + ',' + (tone - 2) + ',' + (tone + 10) + ')')
+      gradient.addColorStop(0, 'rgb(' + tone + ',' + (tone + 6) + ',' + (tone + 12) + ')')
+      gradient.addColorStop(1, 'rgb(' + (tone - 11) + ',' + (tone - 5) + ',' + (tone + 3) + ')')
       color.fillStyle = gradient
       color.fillRect(x + 2, y + 2, tileWidth - 4, tileHeight - 4)
       color.fillStyle = '#ffffff22'
@@ -176,8 +197,8 @@ function materialPalette() {
   })
   const light = (color) => new THREE.MeshBasicMaterial({ color })
   return {
-    armor: metal(0x596d84), casing: metal(0x435166), bright: metal(0x8298a8),
-    gunmetal: metal(0x303c4e), black: metal(0x111a28, .75), glass: metal(0x203c53, .24),
+    armor: metal(0x59636e), casing: metal(0x434c57), bright: metal(0x858e99),
+    gunmetal: metal(0x303740), black: metal(0x12181f, .75), glass: metal(0x203c53, .24),
     rust: metal(0xab6941, .75), white: light(0xe6f4ff), cyan: light(0x62dcff),
     warm: light(0xfcb875), red: light(0xf47769), hot: light(0xc4f9ff),
   }
@@ -239,6 +260,41 @@ function addTower(part, m, frame, size, height, variant) {
     add('pipe', m.bright, 0, 1.17 * height, 0, .047, .55, .047)
     add('sphere', m.warm, 0, 1.45 * height, 0, .078, .075, .078)
   }
+}
+
+function addCommandBridge(part, m, frame) {
+  // The bridge decks and aerials use the ship's vertical axis.
+  frame.quaternion.identity()
+  const add = (shape, material, x, y, z, sx, sy, sz, rotation) =>
+    part(frame, shape, material, x, y, z, sx, sy, sz, rotation)
+
+  add('box', m.gunmetal, 0, -.30, 0, 2.72, 1.20, 2.05)
+  add('collar', m.casing, 0, .35, 0, 2.56, 1.12, 1.88)
+  add('disc', m.gunmetal, -.03, .89, 0, 2.84, .31, 2.09)
+  add('disc', m.glass, -.06, 1.17, 0, 2.73, .28, 1.99)
+  add('collar', m.armor, -.06, 1.46, 0, 3.01, .37, 2.18)
+  add('collar', m.casing, .04, 1.84, 0, 1.91, .46, 1.48)
+  add('disc', m.glass, .02, 2.09, 0, 1.77, .16, 1.38)
+  add('collar', m.bright, .02, 2.28, 0, 2.03, .24, 1.52)
+  add('box', m.gunmetal, .16, 2.48, -.05, .56, .21, .47)
+
+  for (const [deck, radiusX, radiusZ, centerX, windows] of [
+    [1.17, 1.37, 1.005, -.06, 40], [2.09, .89, .70, .02, 25],
+  ]) {
+    for (let j = 0; j < windows; j++) {
+      if (j % 11 === 0) continue
+      const angle = j * TAU / windows
+      const rotation = new THREE.Quaternion().setFromAxisAngle(axisY, -angle)
+      add('strip', j % 5 === 1 ? m.white : m.warm, centerX + Math.cos(angle) * radiusX, deck,
+        Math.sin(angle) * radiusZ, .027, .037, .079, rotation)
+    }
+  }
+
+  add('pipe', m.bright, .16, 2.985, -.05, .051, .89, .051)
+  add('sphere', m.warm, .16, 3.445, -.05, .071, .071, .071)
+  add('pipe', m.armor, -.55, 2.62, -.35, .039, .61, .039)
+  add('sphere', m.white, -.55, 2.93, -.35, .052, .052, .052)
+  add('sphere', m.bright, -.57, 2.54, .31, .30, .27, .30)
 }
 
 function addFacility(part, m, frame, length, width, height, kind) {
@@ -342,21 +398,28 @@ export function createStation() {
   const m = materialPalette()
   const maps = createArmorMaps()
   const skin = new THREE.MeshStandardMaterial({
-    ...maps, bumpScale: .052, color: 0xe0edff, roughness: .66, metalness: .49,
+    ...maps, bumpScale: .049, color: 0xe8edf4, roughness: .66, metalness: .49,
   })
-  const hull = new THREE.Mesh(surfaceMesh(-12.49, 12.49, 0, TAU, 180, 112, 0, true), skin)
+  const hull = new THREE.Mesh(surfaceMesh(-12.49, 12.49, 0, TAU, 184, 160, 0, true), skin)
   station.add(hull)
 
   const armorLayers = [m.armor, m.casing, m.gunmetal]
   const beltSections = armorLayers.map(() => [])
-  for (const rise of [0, Math.PI]) {
+  for (const side of [1, -1]) {
+    const band = (start, end) => side > 0 ? [start, end] : [Math.PI - end, Math.PI - start]
+    const [beltStart, beltEnd] = band(-.14, .125)
+    beltSections[2].push(surfaceMesh(-12.23, 12.23, beltStart, beltEnd, 156, 12, .035))
+    const [rimStart, rimEnd] = band(.084, .111)
+    beltSections[0].push(surfaceMesh(-12.21, 12.21, rimStart, rimEnd, 156, 3, .069))
     for (let i = 0; i < 46; i++) {
       const left = -11.65 + i * .514
       const width = i % 7 === 0 ? .028 : .015
-      for (const [offset, span, layer] of [[-.17, .032, 2], [-.102, .043, 1], [-.043, .035, 2], [.029, .053, 0], [.15, .025, 1]]) {
-        beltSections[layer].push(
-          surfaceMesh(left + width, left + .503, rise + offset, rise + offset + span, 2, 2, .038),
-        )
+      for (const [offset, span, layer, lift] of [
+        [-.20, .051, 2, .057], [-.126, .035, 1, .076], [-.054, .043, 1, .058],
+        [.019, .038, 0, .054], [.138, .061, 1, .034],
+      ]) {
+        const [angleStart, angleEnd] = band(offset, offset + span)
+        beltSections[layer].push(surfaceMesh(left + width, left + .503, angleStart, angleEnd, 2, 2, lift))
       }
     }
   }
@@ -386,11 +449,11 @@ export function createStation() {
     // Two lines of infrastructure climb from the observation decks to the broad aft shoulders.
     for (const [x, a, size, height, kind] of [
       [-9.62, .76, .70, .37, 1], [-8.02, .77, .85, .46, 2],
-      [-7.03, 1.22, .99, .60, 0], [-6.60, .47, 1.15, .67, 0],
+      [-7.03, 1.20, 1.09, .75, 0], [-6.60, .47, 1.15, .67, 0],
       [-4.91, .92, 1.44, .78, 1], [-4.16, .40, .93, .58, 2],
       [-2.94, 1.36, 1.23, .76, 0], [-1.63, .65, 1.55, .72, 0],
       [.16, 1.10, 1.36, .72, 1], [1.66, .45, .94, .51, 2],
-      [2.98, 1.27, 1.40, .79, 1], [4.45, .61, 1.32, .68, 0],
+      [2.98, 1.34, 1.51, .85, 1], [4.45, .61, 1.32, .68, 0],
       [5.96, 1.03, 1.38, .80, 2], [7.73, 1.22, 1.08, .53, 1],
       [8.99, .91, .77, .39, 2], [-2.75, -.39, .96, .49, 2],
       [1.85, -.78, 1.46, .70, 0], [4.81, -.88, 1.24, .57, 2],
@@ -455,9 +518,10 @@ export function createStation() {
   }
 
   // The dorsal bridge spans the ridge and makes the bow recognizable in profile.
-  addTower(part, m, hullFrame(-7.55, Math.PI / 2), 1.46, .98, 0)
-  addFacility(part, m, hullFrame(-5.15, Math.PI / 2), 2.07, 1.05, .63, 0)
-  addTower(part, m, hullFrame(1.85, Math.PI / 2), 1.42, .84, 1)
+  addTower(part, m, hullFrame(-7.55, RIDGE), 1.58, 1.08, 0)
+  addFacility(part, m, hullFrame(-5.95, RIDGE), 2.07, 1.12, .66, 0)
+  addCommandBridge(part, m, hullFrame(-4.12, RIDGE))
+  addTower(part, m, hullFrame(1.85, RIDGE), 1.61, .78, 1)
   addFacility(part, m, hullFrame(4.35, -Math.PI / 2), 2.26, 1.41, .50, 1)
   addEngine(part, m, hullFrame(11.36, Math.PI / 2), .92)
   addEngine(part, m, hullFrame(11.27, -Math.PI / 2), .85)
