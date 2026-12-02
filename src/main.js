@@ -30,7 +30,7 @@ function start() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7))
   renderer.setClearColor(0x080e1c, 0)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.18
+  renderer.toneMappingExposure = 1.12
   host.append(renderer.domElement)
   renderer.domElement.setAttribute('aria-label', 'Ngoại thất của T-HUni Station')
   renderer.domElement.tabIndex = 0
@@ -40,17 +40,17 @@ function start() {
   const pmrem = new THREE.PMREMGenerator(renderer)
   const reflection = pmrem.fromScene(room, .06)
   scene.environment = reflection.texture
-  scene.environmentIntensity = .37
+  scene.environmentIntensity = .30
   pmrem.dispose()
   room.dispose()
 
-  const key = new THREE.DirectionalLight(0xe2eeff, 3.35)
-  key.position.set(-28, 38, 24)
-  const fill = new THREE.DirectionalLight(0x85a6e5, 1.27)
+  const key = new THREE.DirectionalLight(0xeaf1ff, 3.85)
+  key.position.set(-28, 40, 17)
+  const fill = new THREE.DirectionalLight(0x8ca9d9, 1.02)
   fill.position.set(14, 9, -27)
-  const rim = new THREE.DirectionalLight(0xffcd97, .58)
+  const rim = new THREE.DirectionalLight(0xffcd97, .71)
   rim.position.set(20, -19, 13)
-  scene.add(key, fill, rim, new THREE.HemisphereLight(0xb4cbeb, 0x48547b, 1.04))
+  scene.add(key, fill, rim, new THREE.HemisphereLight(0xb4cbeb, 0x48547b, .91))
 
   const station = createStation()
   scene.add(station, createStars())
@@ -70,7 +70,7 @@ function start() {
   controls.zoomSpeed = .85
   controls.enablePan = true
   controls.maxDistance = 150
-  controls.target.set(0, 1.9, 0)
+  controls.target.set(0, 1.4, 0)
 
   let currentView = 'overview'
   let transition = null
@@ -98,7 +98,7 @@ function start() {
   tourButton.disabled = true
 
   function fit(direction, target, distance) {
-    const aspectScale = Math.max(1, 1.18 / camera.aspect)
+    const aspectScale = Math.max(.92, 1.40 / camera.aspect)
     return {
       target, position: target.clone().addScaledVector(direction.normalize(), distance * aspectScale),
       nearLimit: distance * .50, farLimit: 150, title: '',
@@ -106,12 +106,12 @@ function start() {
   }
 
   function preset(name) {
-    const center = new THREE.Vector3(0, 1.85, 0)
+    const center = new THREE.Vector3(.37, 1.20, 0)
     switch (name) {
-      case 'top': return { ...fit(new THREE.Vector3(0, 1, .00001), center, 38), title: 'Nhìn từ trên' }
-      case 'side': return { ...fit(new THREE.Vector3(0, 0, 1), center, 37), title: 'Nhìn ngang' }
-      case 'bow': return { ...fit(new THREE.Vector3(-.94, .48, .85), new THREE.Vector3(-5, 3.0, .75), 25), title: 'Mũi & chỉ huy' }
-      case 'stern': return { ...fit(new THREE.Vector3(1, .41, .73), new THREE.Vector3(5.7, 2.45, 0), 25), title: 'Đuôi & động cơ' }
+      case 'top': return { ...fit(new THREE.Vector3(0, 1, .00001), center, 34), title: 'Nhìn từ trên' }
+      case 'side': return { ...fit(new THREE.Vector3(0, 0, 1), center, 33), title: 'Nhìn ngang' }
+      case 'bow': return { ...fit(new THREE.Vector3(-.94, .48, .85), new THREE.Vector3(-5, 2.0, .75), 25), title: 'Mũi & chỉ huy' }
+      case 'stern': return { ...fit(new THREE.Vector3(1, .41, .73), new THREE.Vector3(5.7, 1.55, 0), 25), title: 'Đuôi & động cơ' }
       case 'underside': return { ...fit(new THREE.Vector3(.75, -.76, 1.05), new THREE.Vector3(1, -.05, 0), 36), title: 'Nhìn từ dưới' }
       case 'deck': return {
         target: deck.deckTarget, position: deck.deckPosition, nearLimit: .0015, farLimit: .49, title: 'Sàn bảo trì',
@@ -123,7 +123,7 @@ function start() {
         target: deck.group.position.clone(), position: deck.group.position.clone().add(new THREE.Vector3(.92, .57, 2.35)),
         nearLimit: .35, farLimit: 44, title: 'Sườn tàu',
       }
-      default: return { ...fit(new THREE.Vector3(.72, .48, 1), center, 36), title: 'Toàn cảnh' }
+      default: return { ...fit(new THREE.Vector3(.22, .28, 1), center, 32), title: 'Toàn cảnh' }
     }
   }
 

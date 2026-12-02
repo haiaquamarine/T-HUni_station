@@ -3,12 +3,14 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 // Positions and dimensions are in kilometers. Positive X points toward the stern.
+// The wide central shoulders converge toward two blunt ends. The waist of
+// the upper shell is shallow enough to read as a continuous fore-to-aft ridge.
 const stations = [
-  [-12.49, .08, .08, .04], [-12.26, .74, .49, .23], [-11.4, 1.67, 1.45, .57],
-  [-9.0, 3.48, 3.38, 1.45], [-6.0, 5.22, 5.58, 2.43], [-2.0, 6.72, 7.76, 3.53],
-  [2.5, 7.50, 9.1, 4.45], [5.2, 7.02, 7.95, 4.09], [7.5, 6.05, 6.45, 3.53],
-  [9.4, 4.75, 4.88, 2.68], [11.0, 3.25, 3.27, 1.89], [12.04, 1.65, 1.63, .91],
-  [12.49, .08, .07, .04],
+  [-12.49, .32, .26, .13], [-12.34, 1.14, .70, .28], [-11.70, 2.10, 1.62, .54],
+  [-10.30, 3.32, 2.88, 1.02], [-8.0, 4.67, 4.13, 1.52], [-5.0, 5.93, 5.09, 1.93],
+  [-1.8, 6.74, 5.60, 2.27], [2.50, 7.07, 5.725, 2.52], [4.5, 6.91, 5.62, 2.47],
+  [6.9, 6.04, 5.15, 2.17], [9.2, 4.66, 4.24, 1.72], [11.0, 3.15, 2.97, 1.15],
+  [12.03, 1.92, 1.72, .70], [12.36, 1.09, .88, .34], [12.49, .28, .22, .11],
 ]
 
 const TAU = Math.PI * 2
@@ -51,8 +53,8 @@ function radiusAt(x, column) {
 export function hullPoint(x, angle) {
   const cosine = Math.cos(angle)
   const sine = Math.sin(angle)
-  const y = Math.sign(sine) * Math.pow(Math.abs(sine), .89) * radiusAt(x, sine >= 0 ? 2 : 3)
-  const z = Math.sign(cosine) * Math.pow(Math.abs(cosine), sine >= 0 ? 1.01 : .74) * radiusAt(x, 1)
+  const y = Math.sign(sine) * Math.pow(Math.abs(sine), sine >= 0 ? .85 : .81) * radiusAt(x, sine >= 0 ? 2 : 3)
+  const z = Math.sign(cosine) * Math.pow(Math.abs(cosine), sine >= 0 ? .88 : .72) * radiusAt(x, 1)
   return new THREE.Vector3(x, y, z)
 }
 
@@ -279,6 +281,44 @@ function addHangar(part, m, frame, size) {
   add('strip', m.warm, -.74, .392, 0, .025, .023, .77)
 }
 
+function addServiceGallery(part, m, frame, length, height, width, bays) {
+  const add = (shape, material, x, y, z, sx, sy, sz) =>
+    part(frame, shape, material, x, y, z, sx, sy, sz)
+  const spacing = length / bays
+  const hasLargeDoors = bays < 6
+  add('box', m.gunmetal, 0, .05, 0, length * 1.08, height * .85, width * 1.17)
+  add('box', m.black, 0, height * .48, 0, length, height * .38, width)
+  add('box', m.casing, 0, height * .75, -.05 * width, length * 1.02, height * .23, width * .93)
+  add('strip', m.bright, 0, height * .84, width * .35, length * .98, height * .035, width * .35)
+  add('box', m.casing, 0, height * .23, width * .24, length * 1.06, height * .16, width * .68)
+  add('strip', m.rust, 0, height * .27, width * .577, length, height * .032, .013)
+
+  for (let i = 0; i <= bays; i++) {
+    const x = (i - bays / 2) * spacing
+    add('box', m.armor, x, height * .49, width * .50, .049, height * .53, .16)
+    add('strip', m.black, x, height * .57, width * .589, .012, height * .29, .012)
+    if (i === bays) continue
+    const center = x + spacing * .5
+    add('box', m.glass, center, height * .48, width * .50, spacing * .73, height * .31, .045)
+    if (hasLargeDoors) {
+      add('box', m.black, center, height * .47, width * .531, spacing * .65, height * .27, .029)
+      add('strip', m.warm, center, height * .59, width * .55, spacing * .54, .013, .015)
+      add('strip', m.armor, center, height * .44, width * .551, spacing * .44, .010, .015)
+    } else {
+      for (let row = 0; row < 3; row++) {
+        for (let column = 0; column < 5; column++) {
+          const light = (row * 11 + column * 7 + i) % 13
+          if (light < 3) continue
+          add('strip', light < 7 ? m.warm : m.white, center + (column - 2) * spacing * .12,
+            height * (.39 + row * .075), width * .536, spacing * .043, .009, .009)
+        }
+      }
+    }
+    add('box', m.gunmetal, center, height * .87, -.22 * width, spacing * .55, height * .15, width * .29)
+    add('strip', m.bright, center, height * .949, -.22 * width, spacing * .36, height * .018, width * .10)
+  }
+}
+
 function addEngine(part, m, frame, size) {
   const aim = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2)
   const mounted = new THREE.Quaternion().setFromAxisAngle(axisX, Math.PI / 2)
@@ -313,9 +353,9 @@ export function createStation() {
     for (let i = 0; i < 46; i++) {
       const left = -11.65 + i * .514
       const width = i % 7 === 0 ? .028 : .015
-      for (const [offset, layer] of [[-.095, 1], [-.047, 2], [.05, 0]]) {
+      for (const [offset, span, layer] of [[-.17, .032, 2], [-.102, .043, 1], [-.043, .035, 2], [.029, .053, 0], [.15, .025, 1]]) {
         beltSections[layer].push(
-          surfaceMesh(left + width, left + .503, rise + offset, rise + offset + .042, 2, 2, .055),
+          surfaceMesh(left + width, left + .503, rise + offset, rise + offset + span, 2, 2, .038),
         )
       }
     }
@@ -368,6 +408,15 @@ export function createStation() {
       [3.80, -.66, 1.81, .88, .48, 0], [6.56, -.96, 1.60, .76, .43, 1],
     ]) addFacility(part, m, wrap(x + (side < 0 ? .21 : 0), a), length, width, height, kind)
 
+    // Terraces give the flank a continuous set of decks and cargo levels.
+    for (const [x, a, length, height, width, bays] of [
+      [-8.85, .18, 1.92, .26, .44, 6], [-6.30, -.22, 2.47, .31, .55, 8],
+      [-3.55, .12, 2.68, .30, .59, 8], [-.28, .18, 2.73, .37, .63, 9],
+      [2.53, .22, 2.37, .35, .65, 8], [5.37, .19, 2.15, .31, .57, 4],
+      [7.61, -.18, 1.57, .29, .46, 4], [2.65, -.38, 2.91, .42, .75, 5],
+      [-1.46, -.53, 1.98, .25, .55, 6], [5.60, -.62, 2.29, .37, .66, 5],
+    ]) addServiceGallery(part, m, wrap(x, a), length, height, width, bays)
+
     for (const [x, a, size] of [[4.65, -.08, .76], [6.72, .27, .76], [8.02, -.34, .66], [9.11, .21, .54], [-1.32, -.10, .62]]) {
       addHangar(part, m, wrap(x, a), size)
     }
@@ -383,9 +432,12 @@ export function createStation() {
         const x = -11.20 + j * .263 + random() * .06
         if (random() > (row > 3 && row < 7 ? .69 : .37)) continue
         const frame = wrap(x, angle + random() * .022)
-        part(frame, 'strip', m.black, 0, .049, 0, .163, .036, .027)
-        part(frame, 'strip', random() < .79 ? m.warm : m.white, 0, .070, 0,
-          .042 + random() * .075, .015, .013 + random() * .009)
+        part(frame, 'strip', m.black, 0, .030, 0, .154, .029, .025)
+        for (let k = 0; k < 3; k++) {
+          if (random() < .16) continue
+          part(frame, 'strip', random() < .80 ? m.warm : m.white, .051 * (k - 1), .046, 0,
+            .015 + random() * .017, .011, .009 + random() * .006)
+        }
       }
     }
 
@@ -407,7 +459,7 @@ export function createStation() {
   addFacility(part, m, hullFrame(-5.15, Math.PI / 2), 2.07, 1.05, .63, 0)
   addTower(part, m, hullFrame(1.85, Math.PI / 2), 1.42, .84, 1)
   addFacility(part, m, hullFrame(4.35, -Math.PI / 2), 2.26, 1.41, .50, 1)
-  addEngine(part, m, hullFrame(11.51, Math.PI / 2), .92)
+  addEngine(part, m, hullFrame(11.36, Math.PI / 2), .92)
   addEngine(part, m, hullFrame(11.27, -Math.PI / 2), .85)
 
   fabric.addTo(station)

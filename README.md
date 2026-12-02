@@ -1,6 +1,6 @@
 # T-HUni Station
 
-Mô hình web 3D tương tác của tàu định cư T-HUni Station. Phiên bản đầu tập trung vào ngoại thất, cụm động cơ và một sàn bảo trì có người làm mốc tỷ lệ.
+Mô hình web 3D tương tác của tàu định cư T-HUni Station. Phiên bản đầu tập trung vào ngoại thất, cụm động cơ và một sàn bảo trì có người làm mốc tỷ lệ. Kích thước thiết kế của thân tàu là 25 × 15 × 10 km.
 
 ## Chạy trên máy
 
