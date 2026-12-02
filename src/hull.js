@@ -436,8 +436,11 @@ function addTower(part, m, frame, size, height, variant) {
 function addCommandBridge(part, m, frame) {
   // The bridge decks and aerials use the ship's vertical axis.
   frame.quaternion.identity()
+  const footprint = .67
+  const deckHeight = .72
   const add = (shape, material, x, y, z, sx, sy, sz, rotation) =>
-    part(frame, shape, material, x, y, z, sx, sy, sz, rotation)
+    part(frame, shape, material, x * footprint, y * deckHeight, z * footprint,
+      sx * footprint, sy * deckHeight, sz * footprint, rotation)
 
   add('box', m.gunmetal, 0, -.30, 0, 2.72, 1.20, 2.05)
   add('collar', m.casing, 0, .35, 0, 2.56, 1.12, 1.88)
@@ -461,8 +464,12 @@ function addCommandBridge(part, m, frame) {
     }
   }
 
-  add('pipe', m.bright, .16, 3.175, -.05, .051, 1.27, .051)
-  add('sphere', m.warm, .16, 3.825, -.05, .071, .071, .071)
+  const mastFoot = 2.50 * deckHeight
+  const mastTip = 3.825
+  part(frame, 'pipe', m.bright, .16 * footprint, (mastFoot + mastTip) / 2, -.05 * footprint,
+    .029, mastTip - mastFoot, .029)
+  part(frame, 'pipe', m.armor, .16 * footprint, mastFoot + .33, -.05 * footprint, .068, .67, .068)
+  part(frame, 'sphere', m.warm, .16 * footprint, mastTip, -.05 * footprint, .071, .071, .071)
   add('pipe', m.armor, -.55, 2.62, -.35, .039, .61, .039)
   add('sphere', m.white, -.55, 2.93, -.35, .052, .052, .052)
   add('sphere', m.bright, -.57, 2.54, .31, .30, .27, .30)
@@ -543,6 +550,44 @@ function addServiceGallery(part, m, frame, length, height, width, bays) {
     }
     add('box', m.gunmetal, center, height * .87, -.22 * width, spacing * .55, height * .15, width * .29)
     add('strip', m.bright, center, height * .949, -.22 * width, spacing * .36, height * .018, width * .10)
+  }
+}
+
+function addUtilityBlocks(part, m, wrap, side) {
+  const random = randomSequence(side > 0 ? 4945 : 7619)
+  const groups = [
+    [-8.68, .58, 3], [-7.48, .65, 4], [-6.38, .93, 4], [-5.42, 1.08, 5],
+    [-4.29, .56, 5], [-2.53, .88, 6], [-1.07, .94, 5], [.38, .59, 5],
+    [1.24, 1.12, 6], [3.94, .81, 6], [5.69, .55, 5], [7.02, .93, 4],
+    [-5.08, -.54, 4], [-3.68, -.36, 5], [.54, -.78, 5], [3.44, -.59, 5], [6.63, -.51, 4],
+  ]
+
+  for (const [center, angle, count] of groups) {
+    const offset = center + (side < 0 ? .11 : 0)
+    for (let row = 0; row < 2; row++) {
+      for (let column = 0; column < count; column++) {
+        if (random() < .12) continue
+        const x = offset + (column - (count - 1) / 2) * .244 + row * .068 + random() * .038
+        const frame = wrap(x, angle + (row - .5) * .068)
+        const length = .096 + random() * .099
+        const width = .081 + random() * .092
+        const height = .034 + random() * .064
+        const kind = (column + row) % 3
+
+        part(frame, 'box', m.gunmetal, 0, .010, 0, length * 1.18, .051, width * 1.24)
+        part(frame, 'box', kind === 1 ? m.armor : m.casing, 0, height * .57, 0, length, height, width)
+        if (kind === 2) {
+          part(frame, 'disc', m.bright, -.14 * length, height * 1.10, 0, length * .57, .041, width * .72)
+          part(frame, 'disc', m.gunmetal, -.14 * length, height * 1.32, 0, length * .40, .012, width * .48)
+        } else {
+          part(frame, 'strip', m.armor, .07 * length, height * 1.10, 0, length * .73, .019, width * .77)
+          for (let light = 0; light < 3; light++) {
+            part(frame, 'strip', kind === 1 ? m.white : m.warm, (light - 1) * length * .20,
+              height * .76, width * .525, length * .073, .011, .009)
+          }
+        }
+      }
+    }
   }
 }
 
@@ -668,7 +713,7 @@ export function createStation() {
       [5.96, 1.03, 1.38, .80, 2], [7.73, 1.22, 1.08, .53, 1],
       [8.99, .91, .77, .39, 2], [-2.75, -.39, .96, .49, 2],
       [1.85, -.78, 1.46, .70, 0], [4.81, -.88, 1.24, .57, 2],
-    ]) addTower(part, m, wrap(x + (side < 0 ? .36 : 0), a), size, height, kind)
+    ]) addTower(part, m, wrap(x + (side < 0 ? .36 : 0), a), size * .58, height * .53, kind)
 
     for (const [x, a, length, width, height, kind] of [
       [-9.07, .32, 1.05, .47, .24, 0], [-7.22, .93, 1.32, .74, .31, 0],
@@ -680,7 +725,7 @@ export function createStation() {
       [8.72, .68, 1.41, .89, .32, 1], [-4.79, -.43, 1.7, .7, .35, 1],
       [-.87, -.86, 1.42, 1.13, .53, 0], [.28, -.48, 1.72, .77, .36, 1],
       [3.80, -.66, 1.81, .88, .48, 0], [6.56, -.96, 1.60, .76, .43, 1],
-    ]) addFacility(part, m, wrap(x + (side < 0 ? .21 : 0), a), length, width, height, kind)
+    ]) addFacility(part, m, wrap(x + (side < 0 ? .21 : 0), a), length * .61, width * .62, height * .56, kind)
 
     // Terraces give the flank a continuous set of decks and cargo levels.
     for (const [x, a, length, height, width, bays] of [
@@ -689,7 +734,9 @@ export function createStation() {
       [2.53, .22, 2.37, .35, .65, 8], [5.37, .19, 2.15, .31, .57, 4],
       [7.61, -.18, 1.57, .29, .46, 4], [2.65, -.38, 2.91, .42, .75, 5],
       [-1.46, -.53, 1.98, .25, .55, 6], [5.60, -.62, 2.29, .37, .66, 5],
-    ]) addServiceGallery(part, m, wrap(x, a), length, height, width, bays)
+    ]) addServiceGallery(part, m, wrap(x, a), length * .75, height * .58, width * .65, bays)
+
+    addUtilityBlocks(part, m, wrap, side)
 
     for (const [x, a, size] of [[4.65, -.08, .76], [6.72, .27, .76], [8.02, -.34, .66], [9.11, .21, .54], [-1.32, -.10, .62]]) {
       addHangar(part, m, wrap(x, a), size)
@@ -730,11 +777,11 @@ export function createStation() {
   }
 
   // The dorsal bridge spans the ridge and makes the bow recognizable in profile.
-  addTower(part, m, hullFrame(-7.55, RIDGE), 1.58, 1.08, 0)
-  addFacility(part, m, hullFrame(-5.95, RIDGE), 2.07, 1.12, .66, 0)
+  addTower(part, m, hullFrame(-7.55, RIDGE), .92, .61, 0)
+  addFacility(part, m, hullFrame(-5.95, RIDGE), 1.26, .69, .37, 0)
   addCommandBridge(part, m, hullFrame(-4.12, RIDGE))
-  addTower(part, m, hullFrame(1.85, RIDGE), 1.61, .78, 1)
-  addFacility(part, m, hullFrame(4.35, -Math.PI / 2), 2.26, 1.41, .50, 1)
+  addTower(part, m, hullFrame(1.85, RIDGE), .94, .42, 1)
+  addFacility(part, m, hullFrame(4.35, -Math.PI / 2), 1.38, .87, .28, 1)
   addPipeRoutes(station, part, m)
   fabric.addTo(station)
   const panels = mergeGeometries(plateGeometry)
