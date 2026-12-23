@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createRenderer, addLighting, createStars } from './lighting/exterior.js'
 import { createPresets, defaultFov, minimumPersonDistance } from './cinematic/presets.js'
-import { createStation } from './hull.js'
+import { createStation, dockFrame } from './hull.js'
 import { createMaintenancePlatform } from './maintenance.js'
 import { burn } from './propulsion.js'
 import './style.css'
@@ -33,7 +33,8 @@ function start() {
   renderer.domElement.tabIndex = 0
 
   const scene = new THREE.Scene()
-  addLighting(scene, renderer)
+  const lighting = addLighting(scene, renderer)
+  for (const side of [1,-1]) lighting.addBay(dockFrame(side))
 
   const { station, setDrive } = createStation()
   station.traverse((object) => {
@@ -73,6 +74,13 @@ function start() {
   let dirty = true
   let lastTime = 0
   let manualCamera = false
+  const byId = id => document.getElementById(id)
+  function relight() {
+    lighting.apply(byId('light').value, byId('lite').checked, byId('clay').checked, station)
+    dirty = true
+  }
+  for (const id of ['light','lite','clay']) byId(id).onchange = relight
+  relight()
   const orbit = document.querySelector('#orbit')
   const pin = document.querySelector('#pin')
   const throttle = document.querySelector('#power')
@@ -301,7 +309,14 @@ function start() {
       event.preventDefault()
       cancelMotion()
       const [azimuth, elevation] = deltas[event.key]
-      const orbit = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+      const byId = id => document.getElementById(id)
+  function relight() {
+    lighting.apply(byId('light').value, byId('lite').checked, byId('clay').checked, station)
+    dirty = true
+  }
+  for (const id of ['light','lite','clay']) byId(id).onchange = relight
+  relight()
+  const orbit = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
       orbit.theta += azimuth
       orbit.phi = THREE.MathUtils.clamp(orbit.phi + elevation, .001, Math.PI - .001)
       camera.position.setFromSpherical(orbit).add(controls.target)

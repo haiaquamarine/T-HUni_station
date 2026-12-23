@@ -17,7 +17,7 @@
           <path d="m12 37 22-24-2 14 11 4-31 6Z" fill="currentColor" stroke-linejoin="round"/>
           <circle cx="43" cy="14" r="3" fill="currentColor" stroke="none"/>
         </svg>
-        <div><div class="brand">T-HUni <span>Station</span></div><p>Tàu định cư liên sao</p></div>
+        <div><div class="brand">T-HUni <span>Station</span></div><p>Mk.II · Tàu định cư liên sao</p></div>
       </div>
       <div class="measurements" aria-label="Kích thước xấp xỉ, kể cả ăng-ten">
         <div><span>DÀI</span><strong>25<span> km</span></strong></div>
@@ -48,6 +48,23 @@
         <p id="status" role="status">Đang dựng ngoại thất…</p>
       </section>
       <aside class="sidebar" aria-label="Các góc quan sát">
+        <div class="console">
+          <label for="light">Ánh sáng</label>
+          <select id="light">
+            <option value="reference">Tham chiếu C0</option>
+            <option value="cinema" selected>Điện ảnh</option>
+            <option value="deep">Không gian sâu</option>
+            <option value="solar">Gần sao</option>
+            <option value="orbit">Quỹ đạo</option>
+            <option value="industry">Công nghiệp</option>
+            <option value="alarm">Khẩn cấp</option>
+            <option value="inspect">Kiểm tra</option>
+          </select>
+          <div class="tools">
+            <label><input type="checkbox" id="lite"> Máy yếu</label>
+            <label><input type="checkbox" id="clay"> Vỏ xám</label>
+          </div>
+        </div>
         <div class="sidebar-intro">
           <h1>Góc quan sát</h1>
           <p>Kéo để xoay, cuộn hoặc chụm hai ngón để thu phóng.</p>
@@ -82,7 +99,7 @@
     </main>
     <footer class="site-footer">
       <span>Mốc tỷ lệ · người cao 1,8 m</span>
-      <a href="https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-cinematic" rel="noreferrer" target="_blank">Mã nguồn trên GitHub</a>
+      <a href="https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-mkii-cinematic" rel="noreferrer" target="_blank">Mã nguồn trên GitHub</a>
     </footer>
   </body>
 </html>

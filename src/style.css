@@ -327,3 +327,30 @@ canvas:focus-visible { outline-offset: -4px; }
   .views button { min-height: 40px; }
   .drive input { min-height: 24px; }
 }
+
+.console {
+  padding: 6px 4px 16px;
+  margin-bottom: 16px;
+  font-size: .83rem;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.55;
+  min-width: 0;
+}
+.console summary, .console > label:first-child { color: var(--amber); font-weight: 620; cursor: pointer; }
+.console select, .console button, #restore {
+  font: inherit;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid #3c485a;
+  background: #161f2b;
+  color: #d6e6fa;
+}
+.console button:hover, .console button[aria-pressed=true] { border-color: var(--amber); color: var(--amber); }
+.console select, .console input[type=range] { display:block; width: 100%; margin-block: 7px; }
+.console input { accent-color: var(--amber); vertical-align: middle; }
+.console output { display:block; white-space: pre-line; font-variant-numeric: tabular-nums; color: #acd5ef; }
+.tools { display:flex; flex-wrap:wrap; align-items:center; gap: 5px 10px; }
+@media (min-width:761px) {
+  .sidebar { max-height:max(600px, calc(100dvh - 142px)); overflow:auto; scrollbar-width:thin; }
+  .sidebar > * { flex-shrink:0; }
+}

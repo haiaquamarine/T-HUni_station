@@ -1,3 +1,4 @@
+import { modes } from './modes.js'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { randomSequence } from '../core/random.js'
@@ -42,7 +43,47 @@ export function addLighting(scene, renderer) {
   fill.position.set(13, 14, 19)
   const rim = new THREE.DirectionalLight(0xdbeaff, .97)
   rim.position.set(18, 7, -26)
-  scene.add(key, key.target, fill, rim, new THREE.HemisphereLight(0xb3bdc9, 0x989298, .64))
+  const bounce = new THREE.HemisphereLight(0xb3bdc9, 0x989298, .64)
+  scene.add(key, key.target, fill, rim, bounce)
+  const lamps = []
+  const clay = new THREE.MeshStandardMaterial({color:0x989898, roughness:.86})
+  const originals = new Map()
+  let exposure = 1
+  return {
+    addBay(frame) {
+      const lamp = new THREE.PointLight(0xff984a, 0, 1.65)
+      lamp.position.set(0,.05,.74).applyQuaternion(frame.quaternion).add(frame.position)
+      scene.add(lamp)
+      lamps.push(lamp)
+    },
+    expose(scale = 1) { renderer.toneMappingExposure = exposure * scale },
+    apply(id, light, grey, station) {
+      const [xyz, color, , strength, front, edge, sky, env, ev, local] = modes[id]
+      key.position.fromArray(xyz)
+      key.color.setHex(color)
+      key.intensity = strength
+      fill.intensity = front
+      rim.intensity = edge
+      bounce.intensity = sky
+      bounce.groundColor.setHex(id === 'orbit' ? 0x699eff : 0x989298)
+      scene.environmentIntensity = env
+      exposure = ev
+      this.expose()
+      for (const lamp of lamps) {
+        lamp.visible = !light && local > 0
+        lamp.intensity = local
+        lamp.color.setHex(id === 'alarm' ? 0xff2912 : 0xffaf65)
+      }
+      station.traverse(object => {
+        if (object.isSprite) object.visible = !grey && !light
+        if (!object.isMesh) return
+        if (!originals.has(object)) originals.set(object,object.material)
+        object.material = grey ? clay : originals.get(object)
+      })
+      renderer.shadowMap.enabled = !light
+      renderer.shadowMap.needsUpdate = true
+    },
+  }
 }
 
 export function createStars() {
