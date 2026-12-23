@@ -131,10 +131,17 @@ export function createPort() {
   }
 
   // Regional signage is painted only when the apron is inspected.
-  let painted = false
+  let plate
+  function releaseSignage() {
+    if (!plate) return
+    group.remove(plate)
+    plate.material.map.dispose()
+    plate.material.dispose()
+    plate.geometry.dispose()
+    plate = null
+  }
   function signage() {
-    if (painted) return
-    painted = true
+    if (plate) return
     const canvas = document.createElement('canvas')
     canvas.width=1024
     canvas.height=256
@@ -150,7 +157,7 @@ export function createPort() {
     const map = new T.CanvasTexture(canvas)
     map.colorSpace = T.SRGBColorSpace
     map.anisotropy = 4
-    const plate = new T.Mesh(new T.PlaneGeometry(178,44.5),new T.MeshStandardMaterial({map}))
+    plate = new T.Mesh(new T.PlaneGeometry(178,44.5),new T.MeshStandardMaterial({map}))
     plate.position.set(0,398,612)
     group.add(plate)
   }
@@ -167,5 +174,5 @@ export function createPort() {
     m.signal.color.setHex(blocked && seconds<=5 ? 0xff4d29 : p.seal===1 ? 0x7befcd : 0xffac42)
     return p.phase
   }
-  return {group,display,signage}
+  return {group,display,signage,releaseSignage}
 }

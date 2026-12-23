@@ -71,6 +71,14 @@
           <p>24 khung/giây. Chọn cảnh hoặc bước từng khung để giảm chuyển động. Phim dùng kịch bản riêng cho động cơ và sân đỗ. Esc hiện điều khiển.</p>
         </details>
         <div class="console">
+          <label for="quality">Chi tiết mô hình</label>
+          <select id="quality">
+            <option value="auto" selected>Tự động</option>
+            <option value="full">Đầy đủ · C10</option>
+            <option value="balanced">Cân bằng</option>
+            <option value="economy">Tiết kiệm</option>
+          </select>
+          <output id="detail-level" for="quality"></output>
           <label for="light">Ánh sáng</label>
           <select id="light">
             <option value="reference">Tham chiếu C0</option>

@@ -12,6 +12,7 @@
     "capture": "node tests/visual/run.js --capture",
     "test:ui": "node tests/integration/run.js",
     "benchmark": "node tests/performance/run.js",
+    "profile": "node tests/performance/profile.js",
     "check": "npm test && npm run build && npm run test:visual && npm run test:ui"
   },
   "dependencies": {

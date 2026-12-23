@@ -12,6 +12,14 @@ await mkdir(output, { recursive: true })
 await withBrowser(async (open, browser) => {
   const page = await open(960, 540)
   await page.addStyleTag({ content: '#viewer {position:fixed; inset:0; border:0; min-height:0; z-index:10}' })
+  // C10 pixel regression always uses the unmodified geometry. The same
+  // tolerances apply to automatic LOD when explicitly requested.
+  await page.evaluate(mode=>{
+    const quality = document.querySelector('#quality')
+    if (!quality) return
+    quality.value = mode
+    quality.dispatchEvent(new Event('change'))
+  },process.env.QUALITY || 'full')
   await settle(page)
   assert.equal(await page.inputValue('#power'), '42')
   const results = {}

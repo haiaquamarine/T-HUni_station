@@ -1,3 +1,4 @@
+import { createDetail } from './core/detail.js'
 import { createPlayer } from './cinematic/player.js'
 import { createPort, portClock } from './operations/port.js'
 import { plant, powerLimit, readout } from './engineering/plant.js'
@@ -45,6 +46,7 @@ function start() {
     object.castShadow = true
     object.receiveShadow = true
   })
+  const detail = createDetail(station)
   scene.add(station, createStars())
   const deck = createMaintenancePlatform()
   scene.add(deck.group, deck.localLight, deck.localLight.target)
@@ -78,6 +80,11 @@ function start() {
   let lastTime = 0
   let manualCamera = false
   const byId = id => document.getElementById(id)
+  const quality = byId('quality')
+  quality.onchange = () => {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,quality.value==='economy'?1:1.7))
+    dirty = true
+  }
   function relight() {
     lighting.apply(byId('light').value, byId('lite').checked, byId('clay').checked, station)
     dirty = true
@@ -483,6 +490,15 @@ function start() {
     if (samples>1) film.apply(sample,samples)
     const distanceFromDeck = camera.position.distanceTo(deck.group.position)
     if (distanceFromDeck < 6) port.signage()
+    else if (distanceFromDeck > 7 && quality.value!=='full') port.releaseSignage()
+    if (deck.group.visible && distanceFromDeck >= 1.6) {
+      // Keep small decoded sources for the existing synchronous face preset.
+      // A later render uploads them again, without another network request.
+      deck.group.traverse(({material})=>{
+        material?.map?.dispose()
+        material?.normalMap?.dispose()
+      })
+    }
     deck.group.visible = distanceFromDeck < 1.6
     deck.localLight.visible = distanceFromDeck < .11
     const text = radius >= 1
@@ -493,7 +509,12 @@ function start() {
       previousDistance = text
     }
     positionPersonMarker()
+    const shadowPass = renderer.shadowMap.enabled && renderer.shadowMap.needsUpdate
+    const level = detail.update(camera,renderer.domElement.height,radius,quality.value,shadowPass,film.active)
+    const label = quality.value==='full' ? 'Hình học gốc' : 'LOD '+level+' / 6 · 0 là gần nhất'
+    if (byId('detail-level').textContent!==label) byId('detail-level').textContent = label
     renderer.render(scene, camera)
+    if (shadowPass && quality.value!=='full') dirty = true
   }
 
   renderer.domElement.addEventListener('webglcontextlost', (event) => {

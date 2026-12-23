@@ -17,7 +17,7 @@ export async function withBrowser(run) {
     })
     const url = server.resolvedUrls.local[0]
     const errors = []
-    const open = async (width, height, options = {}) => {
+    const open = async (width, height, options = {}, init) => {
       const page = await browser.newPage({
         viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce', ...options,
       })
@@ -25,6 +25,7 @@ export async function withBrowser(run) {
       page.on('pageerror', e => errors.push(e.message))
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
       page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
+      if (init) await page.addInitScript(init)
       await page.goto(url)
       await page.waitForFunction(() => document.querySelector('#status')?.hidden || document.querySelector('#status')?.textContent.includes('Không thể'))
       assert.ok(await page.isHidden('#status'),errors.join(' | '))
