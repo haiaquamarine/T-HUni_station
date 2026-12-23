@@ -111,12 +111,35 @@ await withBrowser(async open => {
 
   const mobile = await open(390, 844, { hasTouch: true, isMobile: true, reducedMotion: 'no-preference' })
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  // Record the initial pose synchronously. A software WebGL frame can outlast
+  // the 1050 ms hold before Playwright's next read reaches the page.
+  await mobile.evaluate(() => {
+    const view = document.querySelector('#active-view')
+    document.querySelector('#tour').addEventListener('click', () => {
+      view.dataset.start = view.textContent
+    }, {once:true})
+    new MutationObserver(() => {
+      view.dataset.history = [view.dataset.history,view.textContent].filter(Boolean).join('|')
+    }).observe(view,{childList:true})
+  })
   await mobile.tap('#tour')
-  assert.equal(await mobile.textContent('#active-view'), 'Cận khuôn mặt')
+  assert.equal(await mobile.getAttribute('#active-view','data-start'), 'Cận khuôn mặt')
   await mobile.waitForFunction(() => !document.querySelector('#tour').classList.contains('is-playing'))
   assert.equal(await mobile.textContent('#active-view'), 'Toàn cảnh')
+  assert.equal(await mobile.getAttribute('#active-view','data-history'),
+    'Cận khuôn mặt|Sàn bảo trì|Khoang tiếp nhận|Toàn cảnh')
+  // Initiate with touch, then invoke the stop button on the next frame.
+  // A second Playwright tap waits for layout stability and can miss the
+  // entire 8-second tour when the renderer is running on the CPU.
+  await mobile.locator('#tour').evaluate(button=>{
+    button.addEventListener('click',()=>requestAnimationFrame(()=>{
+      button.dataset.beforeStop = button.textContent.trim()
+      button.click()
+    }), {once:true})
+  })
   await mobile.tap('#tour')
-  await mobile.tap('#tour')
+  await mobile.waitForSelector('#tour[data-before-stop]', {state:'attached'})
+  assert.equal(await mobile.getAttribute('#tour','data-before-stop'),'Dừng hành trình')
   assert.equal((await mobile.textContent('#tour')).trim(), 'Từ tầm người ra toàn tàu')
   console.log('Mobile: no horizontal overflow, touch tour, completion and stop passed')
 })
