@@ -1,3 +1,5 @@
+import { radiatorBanks, sockets } from './engineering/layout.js'
+export { sockets } from './engineering/layout.js'
 import { randomSequence } from './core/random.js'
 import { drawingSurface, surfaceTexture, createArmorMaps, materialPalette } from './materials/steel.js'
 export { randomSequence } from './core/random.js'
@@ -89,7 +91,6 @@ function loft(column) {
   }
 }
 const beamAt = loft(1), crownAt = loft(2), keelAt = loft(3)
-export const sockets = [[9.11, .48, .97], [11.14, .98, .87], [9.17, -.54, .88], [11.15, -.99, .81]]
 
 export function hullPoint(x, angle, recessed = true) {
   const cosine = Math.cos(angle)
@@ -306,13 +307,17 @@ function addUtilityBlocks(part, m, wrap, side) {
   }
 }
 
-function addEngineCluster(part, m, mount, size, side, halo) {
+export function engineFrame(mount, size, side) {
   const aft = new THREE.Vector3(Math.cos(engineCant), 0, side * Math.sin(engineCant))
   const lateral = aft.clone().cross(axisY).normalize()
   const vertical = lateral.clone().cross(aft)
   const position = mount.position.clone().addScaledVector(mount.normal, -.054 * size)
   const quaternion = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(aft, vertical, lateral))
-  const frame = { position, quaternion }
+  return { position, quaternion, aft }
+}
+
+function addEngineCluster(part, m, mount, size, side, halo) {
+  const frame = engineFrame(mount, size, side)
   const aim = new THREE.Quaternion().setFromUnitVectors(axisY, axisX)
   const add = (shape, material, x, y, z, dx, dy, dz, rotation) =>
     part(frame, shape, material, x * size, y * size, z * size, dx * size, dy * size, dz * size, rotation)
@@ -550,15 +555,7 @@ export function createStation() {
       [-3.92, 1.04, .69], [-2.41, .68, .59, 'relay'], [-.81, 1.04, .84],
       [.49, .41, .51], [3.44, 1.19, .71], [4.82, .58, 1.03], [7.47, .87, .56, 'relay'],
     ]) dome(x, mirror(a), radius, type)
-    for (const [x, a, length, width, bays] of [
-      [-9.61, .36, 1.18, .45, 4], [-6.1, .26, 1.8, .56, 5],
-      [-3.34, .25, 1.78, .51, 5], [-1.6, .47, 1.75, .63, 4],
-      [.55, .76, 2.34, .76, 6], [1.86, .96, 2.77, .64, 6],
-      [2.42, .26, 2.41, .58, 7], [6.44, .27, 1.98, .55, 5],
-      [3.93, 1.45, 2.48, .64, 6], [-4.61, -.43, 2.07, .57, 5],
-      [-1.53, -.35, 2.53, .66, 6], [1.78, -.94, 2.92, .93, 7],
-      [6.15, -.42, 1.75, .5, 5], [5.6, -1.26, 2.53, .77, 5],
-    ]) {
+    for (const [x, a, length, width, bays] of radiatorBanks) {
       shade(x, mirror(a), length * .83, width * 1.39)
       radiator(part, m, wrap(x, a), length, width, bays, random)
     }
@@ -624,4 +621,9 @@ export function createStation() {
     }
   }
   return { station, setDrive }
+}
+
+export function driveMounts() {
+  return [1, -1].flatMap(side => sockets.map(([x, a, size]) =>
+    ({ ...engineFrame(hullFrame(x, side === 1 ? a : Math.PI - a, false), size, side), size })))
 }
