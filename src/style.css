@@ -354,3 +354,6 @@ canvas:focus-visible { outline-offset: -4px; }
   .sidebar { max-height:max(600px, calc(100dvh - 142px)); overflow:auto; scrollbar-width:thin; }
   .sidebar > * { flex-shrink:0; }
 }
+.drive .console input[type=checkbox] { width:auto; margin:0; }
+.drive .console label { justify-content:flex-start; }
+.console p { font-size:.79rem; }

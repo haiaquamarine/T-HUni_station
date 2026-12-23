@@ -1,3 +1,4 @@
+import { createPort, portClock } from './operations/port.js'
 import { plant, readout } from './engineering/plant.js'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -82,6 +83,26 @@ function start() {
   }
   for (const id of ['light','lite','clay']) byId(id).onchange = relight
   relight()
+  const port = createPort()
+  scene.add(port.group)
+  let running = false, clock = 0
+  function updatePort(t) {
+    const blocked = byId('blocked').checked
+    clock = t
+    byId('clock').value = t
+    const phase = port.display(t,blocked)
+    byId('phase').textContent = t.toFixed(1)+' s · '+(blocked && t === 5 ? 'Tuyến bận' : phase)
+    dirty = true
+  }
+  function traffic(play) {
+    running = play
+    byId('traffic').textContent = running ? 'Dừng' : 'Chạy'
+  }
+  byId('traffic').onclick = () => traffic(!running)
+  byId('rewind').onclick = () => { traffic(false); updatePort(0) }
+  byId('clock').oninput = e => { traffic(false); updatePort(e.target.valueAsNumber) }
+  byId('blocked').onchange = () => updatePort(clock)
+  updatePort(0)
   const orbit = document.querySelector('#orbit')
   const pin = document.querySelector('#pin')
   const throttle = document.querySelector('#power')
@@ -338,6 +359,26 @@ function start() {
   }
   for (const id of ['light','lite','clay']) byId(id).onchange = relight
   relight()
+  const port = createPort()
+  scene.add(port.group)
+  let running = false, clock = 0
+  function updatePort(t) {
+    const blocked = byId('blocked').checked
+    clock = t
+    byId('clock').value = t
+    const phase = port.display(t,blocked)
+    byId('phase').textContent = t.toFixed(1)+' s · '+(blocked && t === 5 ? 'Tuyến bận' : phase)
+    dirty = true
+  }
+  function traffic(play) {
+    running = play
+    byId('traffic').textContent = running ? 'Dừng' : 'Chạy'
+  }
+  byId('traffic').onclick = () => traffic(!running)
+  byId('rewind').onclick = () => { traffic(false); updatePort(0) }
+  byId('clock').oninput = e => { traffic(false); updatePort(e.target.valueAsNumber) }
+  byId('blocked').onchange = () => updatePort(clock)
+  updatePort(0)
   const orbit = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
       orbit.theta += azimuth
       orbit.phi = THREE.MathUtils.clamp(orbit.phi + elevation, .001, Math.PI - .001)
@@ -419,6 +460,7 @@ function start() {
       camera.updateProjectionMatrix()
     }
     const distanceFromDeck = camera.position.distanceTo(deck.group.position)
+    if (distanceFromDeck < 6) port.signage()
     deck.group.visible = distanceFromDeck < 1.6
     deck.localLight.visible = distanceFromDeck < .11
     const text = radius >= 1
@@ -446,6 +488,7 @@ function start() {
     frame = requestAnimationFrame(tick)
   })
   function tick(now) {
+    if (running) updatePort(portClock(clock, Math.max(0,(now-lastTime)/1000), byId('blocked').checked))
     if (dynamic.checked) simulate(Math.max(0,(now-lastTime)/1000))
     if (dirty || transition || isTour || controls.autoRotate) {
       dirty = false
