@@ -34,7 +34,7 @@ function bar(group, material, start, end, radius) {
 function makeDeck() {
   const deck = new THREE.Group()
   const slate = steel(0x334353)
-  const edge = steel(0x404f5b)
+  const edge = steel(0x3b4a57)
   const dark = steel(0x151f2a)
   const amber = steel(0xb2783c, .7)
   const lamp = new THREE.MeshBasicMaterial({ color: 0xffc38a })
@@ -85,6 +85,47 @@ function makeDeck() {
       add(deck, 'box', edge, [x + rx, .84, z], [.12, .12, 1.27])
     }
     add(deck, 'box', amber, [x - .49, .46, z + .71], [.53, .15, .028])
+  }
+
+  // Magnetic service walk. The rung clear span is 480 mm. A twin conduit
+  // passes above the lock and terminates in cabinets on either side.
+  for (const s of [-1,1]) {
+    const x = s*7.3
+    add(deck,'round',dark,[x,1.52,-15.13],[1.12,2.95,.61])
+    add(deck,'round',edge,[x,1.52,-14.82],[.96,2.8,.12])
+    for (let i=0;i<8;i++) add(deck,'box',dark,[x,1.75+i*.11,-14.74],[.76,.048,.06])
+    for (const d of [-.28,.28]) {
+      bar(deck,edge,[x+d,2.94,-15],[x+d,3.89,-15],.063)
+      add(deck,'box',amber,[x+d,3.08,-15],[.18,.06,.18])
+      bar(deck,edge,[x+d,1.19,-14.73],[x+d,1.62,-14.73],.026)
+    }
+    for (let i=0;i<24;i++) {
+      const z = i-15
+      add(deck,'box',dark,[s*12,.035,z],[.85,.02,.95])
+      for (let k=0;k<6;k++) add(deck,'box',edge,[s*12,.055,z-.38+.15*k],[.78,.03,.097])
+    }
+  }
+  for (const h of [3.68,3.89]) {
+    bar(deck,edge,[-7.58,h,-15],[7.58,h,-15],.063)
+    for(let x=-7;x<=7;x++) add(deck,'box',dark,[x,h,-15.18],[.09,.21,.44])
+  }
+  for (const x of [4.95,5.49]) {
+    bar(deck,amber,[x,.03,-15.06],[x,4.8,-15.06],.03)
+    for (let j=0;j<5;j++) bar(deck,edge,[x,.22+j*.89,-15.37],[x,.22+j*.89,-15.06],.024)
+  }
+  for (let j=0;j<14;j++) bar(deck,edge,[4.95,.28+j*.28,-15.06],[5.49,.28+j*.28,-15.06],.021)
+  // Anchor shoes, weld beads and fasteners at each rail post.
+  for (let x=-15.2;x<=15.25;x+=3.8) {
+    add(deck,'box',dark,[x,.054,8.58],[.37,.059,.34])
+    for (const sign of [-1,1]) {
+      bar(deck,edge,[x-.17,.038,8.58+sign*.17],[x+.17,.038,8.58+sign*.17],.011)
+      for (const dx of [-.126,.126])
+        add(deck,'tube',edge,[x+dx,.095,8.58+sign*.11],[.046,.029,.046])
+    }
+  }
+  for (const x of [-2,2]) {
+    for(let i=0;i<17;i++) add(deck,'box',amber,[x,.031,-13+i],[.067,.006,.77])
+    for(let i=0;i<5;i++) add(deck,'box',lamp,[x,.04,-13+i*4],[.19,.012,.10])
   }
 
   const canvas = document.createElement('canvas')
@@ -249,5 +290,5 @@ export function createMaintenancePlatform() {
   localLight.position.copy(world(9, 12, 23))
   localLight.target.position.copy(faceTarget)
 
-  return { group, faceTarget, facePosition, deckPosition, localLight, scannedHead }
+  return { group, world, faceTarget, facePosition, deckPosition, localLight, scannedHead }
 }

@@ -40,11 +40,11 @@ export function plant(initial = 0) {
   }
 }
 
-export function readout(state) {
+export function readout(state, running = true) {
   const vector = (v, unit) => v.toArray().map(x=>(x/unit).toFixed(2)).join(' / ')
   return [state.phase + (state.cutoff ? ' · Ngắt nhiệt' : ''),
     (state.power/1e12).toFixed(3)+' TW · '+state.flow.toFixed(0)+' kg/s · '+Math.round(state.temperature)+' K',
     'F xyz (MN)  '+vector(state.force,1e6),
     'M xyz (GN·m)  '+vector(state.torque,1e9),
-    'Δv tích lũy '+(state.velocity*1e6).toFixed(2)+' µm/s'].join('\n')
+    running ? 'Δv tích lũy '+(state.velocity*1e6).toFixed(2)+' µm/s' : 'Xem trước tức thời'].join('\n')
 }

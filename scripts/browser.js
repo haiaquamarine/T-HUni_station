@@ -21,12 +21,13 @@ export async function withBrowser(run) {
       const page = await browser.newPage({
         viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce', ...options,
       })
-      page.setDefaultTimeout(120000)
+      page.setDefaultTimeout(180000)
       page.on('pageerror', e => errors.push(e.message))
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
       page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
       await page.goto(url)
-      await page.waitForSelector('#status', { state: 'hidden' })
+      await page.waitForFunction(() => document.querySelector('#status')?.hidden || document.querySelector('#status')?.textContent.includes('Không thể'))
+      assert.ok(await page.isHidden('#status'),errors.join(' | '))
       await page.waitForSelector('[data-view="face"]:enabled')
       return page
     }

@@ -119,7 +119,7 @@ function start() {
       offline: Number(byId('failure').value), supply, fault,
     })
     setDrive(state.levels)
-    byId('plant').textContent = readout(state)
+    byId('plant').textContent = readout(state, dynamic.checked)
     dirty = true
   }
   for (const id of ['dynamic','failure','shortage','overheat']) byId(id).onchange = () => simulate(0)
@@ -398,34 +398,7 @@ function start() {
       event.preventDefault()
       cancelMotion()
       const [azimuth, elevation] = deltas[event.key]
-      const byId = id => document.getElementById(id)
-  function relight() {
-    lighting.apply(byId('light').value, byId('lite').checked, byId('clay').checked, station)
-    dirty = true
-  }
-  for (const id of ['light','lite','clay']) byId(id).onchange = relight
-  relight()
-  const port = createPort()
-  scene.add(port.group)
-  let running = false, clock = 0
-  function updatePort(t) {
-    const blocked = byId('blocked').checked
-    clock = t
-    byId('clock').value = t
-    const phase = port.display(t,blocked)
-    byId('phase').textContent = t.toFixed(1)+' s · '+(blocked && t === 5 ? 'Tuyến bận' : phase)
-    dirty = true
-  }
-  function traffic(play) {
-    running = play
-    byId('traffic').textContent = running ? 'Dừng' : 'Chạy'
-  }
-  byId('traffic').onclick = () => traffic(!running)
-  byId('rewind').onclick = () => { traffic(false); updatePort(0) }
-  byId('clock').oninput = e => { traffic(false); updatePort(e.target.valueAsNumber) }
-  byId('blocked').onchange = () => updatePort(clock)
-  updatePort(0)
-  const orbit = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+      const orbit = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
       orbit.theta += azimuth
       orbit.phi = THREE.MathUtils.clamp(orbit.phi + elevation, .001, Math.PI - .001)
       camera.position.setFromSpherical(orbit).add(controls.target)
