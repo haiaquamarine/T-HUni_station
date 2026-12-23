@@ -1,6 +1,6 @@
 # Checklist T-HUni Station Mk.II
 
-**23/12/2026 · Đã triển khai C0–C10. C11 và C12 chưa thực hiện.** Nhánh làm việc `feature/thuni-mkii-cinematic` được tách từ `feature/thuni-cinematic` tại [88a5eae](https://github.com/haiaquamarine/T-HUni_station/commit/88a5eae76fa5d774488e177d09a0ba9d2a03f70f).
+**24/12/2026 · Đã triển khai C0–C12. C11 còn chờ đo phần cứng. C12 có bản dựng thử và còn chờ đối chiếu trên máy thứ hai.** Nhánh làm việc `feature/thuni-mkii-cinematic` được tách từ `feature/thuni-cinematic` tại [88a5eae](https://github.com/haiaquamarine/T-HUni_station/commit/88a5eae76fa5d774488e177d09a0ba9d2a03f70f).
 
 [Hướng dẫn C0–C12](CINEMATIC_ROADMAP.md) · [Ảnh và thông số](DESIGN_SPEC.md) · [Chạy lại kiểm thử](TESTING.md) · [Giới hạn và việc còn mở](TECHNICAL_LIMITATIONS.md)
 
@@ -75,10 +75,40 @@ Linux, Node 24, Chromium headless 158 và WebGL 2 qua SwiftShader. [Cách chạy
 - [ ] C6–C7 · Đo VRAM thực, kiểm tra độ lặp và nhấp nháy trên nhiều GPU, so TAA có lịch sử và bloom HDR.
 - [ ] C9–C10 · Kiểm tra mọi vật thể động, thể tích ống kính và độ mượt liên tục trên thiết bị thật.
 
-## Ngoài phạm vi lần này
+## Triển khai C11–C12 · 24/12/2026
 
-- [ ] C11 · LOD, hiệu năng và kiểm tra trên thiết bị đích.
-- [ ] C12 · Xuất tài sản và dựng phim.
+Xuất phát từ [836eaa7](https://github.com/haiaquamarine/T-HUni_station/commit/836eaa7c224f0b5f19bb83fa07bdde33d3b7f741) trên `feature/thuni-mkii-cinematic`. Giữ các mốc C0 và C10. Xem [hướng dẫn thực hành](PRODUCTION.md), [lệnh kiểm thử](TESTING.md) và [phần chưa nghiệm thu](TECHNICAL_LIMITATIONS.md).
+
+### C11 · Chi tiết theo màn hình và hiệu năng
+
+- [x] Tạo [bảy dải LOD](../src/core/detail.js), vùng trễ, lọc theo vùng và bản thể, tái sử dụng bộ đệm, quản lý biển sân và bản đồ cục bộ. Có chế độ Tự động, Đầy đủ, Cân bằng và Tiết kiệm. [Ba kiểm thử mới](../tests/detail.test.js) gồm di chuyển ngược và phục hồi khi cập nhật bóng.
+- [x] [Đo trước](reference/c11/before.json) và [đo sau](reference/c11/after.json) bằng `npm run profile` trên cùng máy Linux với Chromium 158.0.8127.0, SwiftShader, 640 × 360, DPR 1, ánh sáng Điện ảnh. Mỗi bản có 3 lượt độc lập, mỗi trạng thái mỗi lượt ít nhất 30 giây. Sau đó đổi sàn ↔ toàn cảnh 10 vòng.
+- [x] `npm test` đạt 20/20. `npm run build` đạt, còn cảnh báo JS 727,42 kB sau thu gọn, 199,74 kB gzip. `npm run test:visual` đạt [9/9 ảnh đầy đủ](reference/c11/comparison.json) trùng từng pixel C10. Chạy thêm với `QUALITY=auto` đạt [9/9 ảnh tự động](reference/c11/automatic.json). Chênh lệch lớn nhất ở góc trên, 947/518.400 pixel vượt 12 mức màu, MAE 0,0563 trở xuống. Giữ cả hai ngưỡng cũ.
+- [x] `npm run check` đạt trước khi điều chỉnh biển khi tua. Kiểm thử UI bao gồm lực đẩy, xoay, mốc người, zoom, bàn phím, giảm chuyển động, toàn màn hình, ánh sáng, sự cố, sân đỗ, điều khiển phim và hành trình cảm ứng mô phỏng. Sau điều chỉnh, Node, build và bản ngoại tuyến đều đạt. Bộ 9 ảnh tự động cho cùng số đo như trước khi sửa.
+- [x] [So hai chiều trước sửa](reference/c11/reverse-before.json) phát hiện 39 pixel lệch trên biển TH/07 ở khung 4536. Khoảng cách 6,756 km nằm trong vùng trễ nên biển phụ thuộc hướng tua. Đã cố định ngưỡng khi xem phim ở 7 km, giữ nguyên vùng trễ khi xem tự do. Chạy lại `node tests/visual/reverse.js` cho [10/10 cặp ảnh trùng RGB](reference/c11/reverse.json), bao gồm khung 4536. Các mốc của cảnh 8 đi qua LOD 0–5. Dải 6 được kiểm tra bằng Node.
+
+Bảng ghi trung bình của ba lượt, gồm trung bình của ba giá trị p95. Callback là thời gian thực thi hàm cập nhật và gửi lệnh vẽ, có thể gồm chờ driver. Bộ đếm GPU không khả dụng. Khi đứng yên cả hai bản đều không vẽ thêm khung. Thời gian tới khi trang và nút mặt sẵn sàng lần lượt là 11,56 và 11,26 giây.
+
+| Trạng thái | FPS | p95 (ms) | Callback (ms) | Lệnh vẽ/khung | Tam giác/khung |
+|---|---:|---:|---:|---:|---:|
+| C10 bay vòng | 0,59 | 1.936 | 2,78 | 205 | 788.424 |
+| C11 bay vòng | 0,63 | 1.930 | 7,42 | 218 | 607.884 |
+| C10 phim từ giây 155 | 0,79 | 1.686 | 26,55 | 159,52 | 812.301 |
+| C11 phim từ giây 155 | 0,90 | 1.511 | 20,98 | 152,74 | 313.234 |
+
+Khi bay vòng, số tam giác giảm 22,9% nhưng số lệnh vẽ tăng 6,3%. Phim tiến theo đồng hồ nên các lần đo lấy mẫu ở những vị trí hơi khác nhau. Bản đo sau dùng mã C11 trước khi bổ sung tên nhóm, đường dẫn tài sản và sửa việc hiện biển khi tua ở C12. Tác vụ dựng CPU và thử ngoại tuyến chạy đồng thời trong một phần phép đo. Các số FPS chỉ có tính tham khảo.
+
+Ở toàn cảnh sau mỗi vòng, số texture WebGL còn cấp phát luôn là 21 ở C10 và 17 ở C11. JS heap ở toàn cảnh C11 dao động khoảng 27,0–29,2 MiB so với 22,5–23,2 MiB ở C10. Mười vòng chưa đủ để kết luận không rò rỉ bộ nhớ.
+
+- [ ] Đo riêng trên điện thoại, GPU tích hợp và GPU rời, kèm thời gian GPU và VRAM. Kiểm tra chuyển mức liên tục ở nhiều độ phân giải và FOV.
+
+### C12 · Từ mô hình web đến bản phim thử
+
+- [x] `npm run offline` và `npm run test:offline` đạt. Mở tệp HTML trong Chromium tắt mạng, thử đủ bốn chế độ, từ toàn cảnh tới mặt và trở về, không có yêu cầu HTTP hay lỗi trang.
+- [x] `npm run film:export -- --pilot` và `npm run film:export`. [Mẫu GLB](reference/c12/pilot.glb) có [vật chuẩn đúng 1 m](reference/c12/scale.json). Bản đầy đủ [851.642 tam giác](reference/c12/full.json) có sàn, sân và con thoi. Ghi cách đổi trục, tỷ lệ, lớp vật liệu và giấy phép trong hướng dẫn.
+- [x] Chạy các bước `assemble`, `check` của `npm run film:render`. [Mở lại BLEND](reference/c12/verified.json) riêng bằng Blender 4.3.2 với cấu hình gốc. Đủ 20 ảnh nhúng và chín mốc cảnh. Kiểm tra toàn bộ 5.520 khung máy và vị trí con thoi. Sai số FOV dọc tối đa dưới 0,000003°, sai số khoảng lấy nét dưới 2 mm.
+- [x] Chạy `proof`, `noise`, `hero`, `clip`, `encode`, `verify`. [Bản thử](reference/c12/proofs.webp), [ảnh UHD](reference/c12/THUni-4K.webp) và [phim xem thử](reference/c12/preview.mp4) dựng từ Cycles. [Xác minh](reference/c12/media.json) PNG 16 bit, EXR 17 kênh, 72 ảnh liên tục và giải mã H.264 960 × 540, 24 hình/giây, 3 giây. Tệp sản xuất lớn nằm ở `artifacts/c12/` khi tái dựng, Git chỉ lưu mã, mẫu và bằng chứng gọn.
+- [ ] Xác nhận BLEND trên một máy sạch khác, kiểm tra nhiễu chuyển động, quầng và vật liệu cận cảnh. Chưa nghiệm thu phần cứng C11. Chưa dựng toàn bộ 230 giây hay 8K.
 
 ## Mẫu ghi tiến độ cho lần sau
 

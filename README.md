@@ -1,6 +1,6 @@
 # T-HUni Station · Mk.II Cinematic
 
-**Đã triển khai C1–C10 trên nền C0.** Xem [cách dùng Mk.II](docs/MKII.md) để thử tám chế độ sáng, mô phỏng động cơ, sân đỗ và chín cảnh phim. [Các giới hạn nghiệm thu](docs/TECHNICAL_LIMITATIONS.md) được theo dõi riêng. C11 và C12 chưa triển khai.
+**Đã triển khai C0–C12, còn chờ nghiệm thu hiệu năng trên thiết bị thật.** Xem [cách dùng Mk.II](docs/MKII.md) để thử tám chế độ sáng, mô phỏng động cơ, sân đỗ và chín cảnh phim. [Các giới hạn nghiệm thu](docs/TECHNICAL_LIMITATIONS.md) được theo dõi riêng. [Hướng dẫn C11–C12](docs/PRODUCTION.md) giải thích bốn lựa chọn chi tiết, cách tạo HTML chạy ngoại tuyến, xuất GLB, mở Blender và dựng ảnh hoặc phim. Xem [ảnh Cycles UHD](docs/reference/c12/THUni-4K.webp) và [phim thử 3 giây](docs/reference/c12/preview.mp4).
 
 [Hướng dẫn C0–C12](docs/CINEMATIC_ROADMAP.md) · [Checklist và kết quả](docs/PROGRESS.md) · [9 góc Mk.II](docs/reference/c10) · [Mốc gốc C0](docs/DESIGN_SPEC.md) · [Chạy kiểm thử](docs/TESTING.md) · [Giới hạn](docs/TECHNICAL_LIMITATIONS.md)
 
@@ -20,6 +20,8 @@ npm run dev
 ```
 
 Mở địa chỉ Vite in trong terminal. Mặc định là [localhost:5173](http://localhost:5173). Nếu môi trường giới hạn việc liệt kê giao diện mạng, dùng `npm run dev -- --host 127.0.0.1`.
+
+Chạy `npm run offline` để tạo `artifacts/c12/THUni-Offline.html`. Mở trực tiếp tệp này bằng trình duyệt WebGL 2. Trong **Chi tiết mô hình**, chọn **Tự động** khi khám phá hoặc **Đầy đủ · C10** khi cần hình học gốc.
 
 ## Khám phá mô hình
 

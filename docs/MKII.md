@@ -1,6 +1,6 @@
 # T-HUni Mk.II · Chạy thử C1–C10
 
-[Tiến độ](PROGRESS.md) · [Sơ đồ và ngân sách kỹ thuật](ENGINEERING.md) · [Kiểm thử](TESTING.md) · [Vấn đề mở](TECHNICAL_LIMITATIONS.md)
+[Chọn mức chi tiết, web độc lập và Blender C11–C12](PRODUCTION.md) · [Tiến độ](PROGRESS.md) · [Sơ đồ và ngân sách kỹ thuật](ENGINEERING.md) · [Kiểm thử](TESTING.md) · [Vấn đề mở](TECHNICAL_LIMITATIONS.md)
 
 ![Bốn góc của cùng mô hình WebGL](reference/c10/views.webp)
 

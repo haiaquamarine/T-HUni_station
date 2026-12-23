@@ -2,7 +2,7 @@
 
 [Tiến độ](PROGRESS.md) · [Mốc thiết kế C0](DESIGN_SPEC.md) · [Kiểm thử](TESTING.md) · [Vấn đề mở](TECHNICAL_LIMITATIONS.md)
 
-Mục tiêu cuối là một tàu định cư dài khoảng 25 km có ngoại thất đủ thuyết phục từ toàn cảnh đến cận cảnh, dùng chung thiết kế cho trình xem web và quy trình dựng phim. Đã có [bản chạy thử C1–C10](MKII.md). Phân biệt [các bước đã triển khai](PROGRESS.md) với tiêu chí nghiệm thu và [giới hạn còn mở](TECHNICAL_LIMITATIONS.md). C11 và C12 vẫn là kế hoạch.
+Mục tiêu cuối là một tàu định cư dài khoảng 25 km có ngoại thất đủ thuyết phục từ toàn cảnh đến cận cảnh, dùng chung thiết kế cho trình xem web và quy trình dựng phim. Đã có [bản chạy thử C1–C10](MKII.md). Phân biệt [các bước đã triển khai](PROGRESS.md) với tiêu chí nghiệm thu và [giới hạn còn mở](TECHNICAL_LIMITATIONS.md). Xem [cách sử dụng và tái dựng C11–C12](PRODUCTION.md). Bản dựng thử C12 dùng mô hình đầy đủ trong khi C11 còn chờ đo trên thiết bị đích.
 
 ## Cách tiếp tục trong một phiên mới
 

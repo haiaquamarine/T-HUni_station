@@ -27,7 +27,7 @@ Trên Linux hoặc macOS, dùng `export CHROMIUM_PATH=/duong/dan/toi/chromium`. 
 
 | Lệnh | Nội dung | Đầu ra |
 |---|---|---|
-| `npm test` | 17 phép thử gồm hình học, thư viện, động cơ, quy trình bến và đường camera. Chạy được khi không có trình duyệt. | Kết quả Node trên terminal |
+| `npm test` | 20 phép thử gồm hình học, thư viện, động cơ, quy trình bến, đường camera và mức chi tiết. Chạy được khi không có trình duyệt. | Kết quả Node trên terminal |
 | `npm run build` | Đóng gói bằng Vite | `dist/` |
 | `npm run test:visual` | Xuất lại 9 ảnh, so với mốc C10 bằng pngjs, báo lỗi nếu có góc trượt | `artifacts/visual/*.png`, `results.json` |
 | `npm run test:ui` | Trình xem 1200 × 800 và màn hình cảm ứng giả lập 390 × 844 | Kết quả trên terminal |
@@ -36,6 +36,34 @@ Trên Linux hoặc macOS, dùng `export CHROMIUM_PATH=/duong/dan/toi/chromium`. 
 | `npm run capture` | Chụp 9 ảnh mới riêng, không so và không cập nhật bộ chuẩn | `artifacts/candidate/` |
 
 Các lệnh trình duyệt chạy bản tĩnh đã build gần nhất. Khi chạy riêng, build lại trước. Công cụ tự mở Vite preview trên 127.0.0.1, mặc định cổng 4183, rồi đóng máy chủ khi xong. Nếu không nạp được khuôn mặt, kiểm tra các tệp dưới `public/assets`, trạng thái WebGL 2 và console trước khi so ảnh. Không đưa thư mục `artifacts/` vào Git.
+
+## C11–C12
+
+Sau `npm run check`, chạy thêm các lệnh dưới đây ở thư mục gốc. Biến môi trường trong ví dụ dùng cú pháp shell Linux. Xem [quy trình dựng, thông số và giấy phép](PRODUCTION.md) trước khi xuất GLB và dùng Blender.
+
+```sh
+QUALITY=auto RENDER_DIR=artifacts/c11/visual npm run test:visual
+node tests/visual/reverse.js
+npm run offline
+npm run test:offline
+npm run film:export
+npm run film:render
+```
+
+- Bộ mặc định so ảnh ở **Đầy đủ · C10**, còn kiểm thử UI dùng chế độ tự động mặc định. Lệnh đầu so thêm tự động trên cùng 9 PNG và cùng ngưỡng. Lệnh thứ hai tua cảnh 8 tại 10 mốc theo hai chiều, so nhãn LOD và ảnh cùng khung. Xem `artifacts/c11/reverse/results.json`. So với mốc C10, tỷ lệ pixel lệch trên 12 mức màu phải dưới hoặc bằng 0,5% và MAE tối đa 0,5. So hai chiều trên cùng máy yêu cầu RGB trùng tuyệt đối.
+- Mở HTML bằng đường dẫn tệp khi Chromium ngoại tuyến. Kiểm tra bốn chế độ chi tiết, góc mặt và hành trình về toàn cảnh, lỗi trang và mọi yêu cầu HTTP. Xem kết quả riêng của [bộ kiểm tra bản nhập](reference/c12/verified.json) và [định dạng đầu ra](reference/c12/media.json).
+- Nếu chỉ thay đổi khâu dựng, có thể chạy lại `npm run film:render -- check` hoặc `npm run film:render -- verify` sau khi tạo đủ đầu vào. Cần toàn bộ thư mục sinh bởi quy trình, gồm ảnh kiểm tra và nhật ký.
+
+### Đo C11 trên cùng máy
+
+Tạo hai bản build từ [C10](https://github.com/haiaquamarine/T-HUni_station/commit/836eaa7c224f0b5f19bb83fa07bdde33d3b7f741) và [C11](https://github.com/haiaquamarine/T-HUni_station/commit/2dd5fb19d5702ac5f09c7f2b190c16c36b3e34a8) ở hai thư mục riêng bằng `npm ci` và `npm run build` trong mỗi bản. Giữ cố định Chromium, chế độ nguồn, độ phân giải, ánh sáng và nhiệt độ. Tắt các tải khác. Dùng cùng bộ đo ở nhánh hiện tại với đường dẫn thực tế đến từng dist.
+
+```sh
+VIEWER_DIST=../c10/dist PROFILE=artifacts/c11/before.json npm run profile
+VIEWER_DIST=../c11/dist PROFILE=artifacts/c11/after.json npm run profile
+```
+
+Mỗi cấu hình mở ba trang mới lần lượt ở 640 × 360, DPR 1. Mỗi trang đo khi đứng yên, bay vòng và phát từ giây 155, mỗi trạng thái bỏ hai nhịp đầu và đo ít nhất 30 giây. Sau trang thứ ba, chạy 10 vòng sàn ↔ toàn cảnh. Dữ liệu có thời gian đến khi nút mặt sẵn sàng, JS heap, số texture WebGL còn cấp phát, số lệnh vẽ, tam giác, thời gian callback, GPU khi có bộ đếm, FPS và p95. Khi đứng yên không có lệnh vẽ thì p95 để trống. Không suy ra VRAM từ JS heap. Xem [số đo và sai số](PROGRESS.md).
 
 ## C1–C10
 
