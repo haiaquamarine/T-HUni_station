@@ -83,6 +83,7 @@ export function createPort() {
     return g
   }
   const shuttle = vessel(160,ground,780,60,m.ivory)
+  shuttle.name = 'Tender'
   vessel(-148,ground,861,21,m.rescue)
   vessel(-448,-136,1360,160,m.ash,true)
 
@@ -115,6 +116,7 @@ export function createPort() {
     part(truck,m.titanium,s*1.8,3.6,-5+j*1.25,.14,3.2,.15)
 
   const bot = assembly(28,ground,890)
+  Object.entries({crane,collar,gate,truck,bot}).forEach(([id,node])=>{ node.name=id })
   part(bot,m.stripe,0,1,0,1.7,2,2,round)
   part(bot,m.steel,0,2.2,0,.45,1,.45)
   part(bot,m.ivory,0,2.6,0,1.4,.8,.85,round)

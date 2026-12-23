@@ -632,6 +632,9 @@ export function createStation() {
     }
     for (const [x, a, size] of sockets) {
       const bank = { cyan:m.cyan.clone(), hot:m.hot.clone(), temper:m.temper.clone() }
+      bank.cyan.name = 'DriveRing_'+banks.length
+      bank.hot.name = 'DriveCore_'+banks.length
+      bank.temper.name = 'DriveLiner_'+banks.length
       banks.push(bank)
       addEngineCluster(part, { ...m, ...bank }, hullFrame(x, mirror(a), false), size, side, halo)
       shade(x, mirror(a), 1.85, 1.64)

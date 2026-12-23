@@ -13,6 +13,10 @@
     "test:ui": "node tests/integration/run.js",
     "benchmark": "node tests/performance/run.js",
     "profile": "node tests/performance/profile.js",
+    "offline": "node scripts/film/offline.js",
+    "test:offline": "node tests/integration/offline.js",
+    "film:export": "node scripts/film/export.js",
+    "film:render": "node scripts/film/produce.js",
     "check": "npm test && npm run build && npm run test:visual && npm run test:ui"
   },
   "dependencies": {

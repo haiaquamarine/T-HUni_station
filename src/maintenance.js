@@ -1,3 +1,4 @@
+import { assetURL } from './core/assets.js'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -242,12 +243,11 @@ function makeAstronaut() {
     add(helmet, 'box', blueLight, [side * .185, -.014, .079], [.013, .030, .008])
   }
 
-  const assetRoot = import.meta.env.BASE_URL + 'assets/'
   const loader = new THREE.TextureLoader()
   const scannedHead = Promise.all([
-    new GLTFLoader().loadAsync(assetRoot + 'LeePerrySmith.glb'),
-    loader.loadAsync(assetRoot + 'LeePerrySmith-color.jpg'),
-    loader.loadAsync(assetRoot + 'LeePerrySmith-normal.jpg'),
+    new GLTFLoader().loadAsync(assetURL('LeePerrySmith.glb')),
+    loader.loadAsync(assetURL('LeePerrySmith-color.jpg')),
+    loader.loadAsync(assetURL('LeePerrySmith-normal.jpg')),
   ]).then(([gltf, color, normal]) => {
     const face = gltf.scene.getObjectByName('LeePerrySmith')
     color.colorSpace = THREE.SRGBColorSpace
