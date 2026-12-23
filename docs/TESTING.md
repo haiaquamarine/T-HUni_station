@@ -1,4 +1,4 @@
-# Kiểm thử và tái tạo mốc C0
+# Kiểm thử Mk.II và tái tạo mốc C0
 
 [Ảnh và đặc tả](DESIGN_SPEC.md) · [Kết quả](PROGRESS.md) · [Giới hạn](TECHNICAL_LIMITATIONS.md)
 
@@ -27,15 +27,22 @@ Trên Linux hoặc macOS, dùng `export CHROMIUM_PATH=/duong/dan/toi/chromium`. 
 
 | Lệnh | Nội dung | Đầu ra |
 |---|---|---|
-| `npm test` | 3 phép thử cũ và 4 phép thử C0. Chạy được khi không có trình duyệt. | Kết quả Node trên terminal |
+| `npm test` | 17 phép thử gồm hình học, thư viện, động cơ, quy trình bến và đường camera. Chạy được khi không có trình duyệt. | Kết quả Node trên terminal |
 | `npm run build` | Đóng gói bằng Vite | `dist/` |
-| `npm run test:visual` | Xuất lại 9 ảnh, so với mốc bằng pngjs, báo lỗi nếu có góc trượt | `artifacts/visual/*.png`, `results.json` |
+| `npm run test:visual` | Xuất lại 9 ảnh, so với mốc C10 bằng pngjs, báo lỗi nếu có góc trượt | `artifacts/visual/*.png`, `results.json` |
 | `npm run test:ui` | Trình xem 1200 × 800 và màn hình cảm ứng giả lập 390 × 844 | Kết quả trên terminal |
-| `npm run check` | Chạy liên tiếp 4 lệnh trên, dừng ở lỗi đầu tiên | Dùng để nghiệm thu thay đổi C0 |
+| `npm run check` | Chạy liên tiếp 4 lệnh trên, dừng ở lỗi đầu tiên | Kiểm tra bản hiện tại |
 | `npm run benchmark` | Đo khi bật Bay quanh tàu ở 2 kích thước canvas | `artifacts/benchmark.json` |
 | `npm run capture` | Chụp 9 ảnh mới riêng, không so và không cập nhật bộ chuẩn | `artifacts/candidate/` |
 
 Các lệnh trình duyệt chạy bản tĩnh đã build gần nhất. Khi chạy riêng, build lại trước. Công cụ tự mở Vite preview trên 127.0.0.1, mặc định cổng 4183, rồi đóng máy chủ khi xong. Nếu không nạp được khuôn mặt, kiểm tra các tệp dưới `public/assets`, trạng thái WebGL 2 và console trước khi so ảnh. Không đưa thư mục `artifacts/` vào Git.
+
+## C1–C10
+
+- `node scripts/audit-flight.js` tạo `artifacts/flight.json`. So với [báo cáo đã lưu](reference/c10/flight.json). Dò giao của đoạn nối hai vị trí liên tiếp với tam giác hai mặt của ngoại thất tĩnh. Bỏ qua điểm cắt giữa cảnh và kiểm tra riêng khoảng cách tâm con thoi. Script báo lỗi nếu cắt lưới hoặc cách tâm dưới 35 m, hoặc khi một trong 120 tia song song ngay ngoài miệng vòi gặp ngoại thất trong 6 km. Không tính bề rộng camera, đồ rời, người và sàn cận cảnh.
+- Sau build, `node tests/visual/film.js` xuất 27 PNG 640 × 360 ở đầu, giữa và khung cuối trước lần cắt của mỗi cảnh. Xem `artifacts/storyboard` theo tên tăng dần. Có thể đặt `SCENES=5,6,8` để chụp lại riêng các cảnh sát sân. Kiểm tra lại sàn và mặt, đường chân trời, trục nhìn, khoảng cắt và màu. `node tests/visual/rigs.js` lưu 8 đèn, bản xám, bản nhẹ, ảnh nét, ảnh tích lũy và ảnh phục hồi trong `artifacts/lighting`.
+- `npm run test:visual -- --c0` so với mốc lịch sử và sẽ trả mã lỗi trên ngoại thất mới. [Chênh lệch C0 → C10](reference/c10/change-from-c0.json) ghi các trường pass theo ngưỡng cũ. Tất cả góc thay đổi ánh sáng. Top và side thay đường bao, overview và bow đổi kiến trúc, stern đổi hốc và vật liệu vòi, underside đổi dải giáp, flank thêm hoạt động, deck và face đổi nền, đèn và vị trí theo tâm khoang. Bộ C0 được giữ nguyên.
+- `npm run test:ui` kiểm tra thêm cô lập cụm, thiếu điện, ngắt nhiệt, chọn trạng thái sân, chế độ máy yếu và vỏ xám, bước từng khung, tỷ lệ 2,39, ẩn/hiện, dừng và ngắt phim. Thử thủ công cả 21:9 và màn hình dọc, giữ thanh công suất ở 42% khi kiểm tra mốc. Trên máy dựng bằng CPU nên chạy từng lệnh riêng để tránh tranh chấp tài nguyên.
 
 ## Tái tạo ảnh từ đúng bản nguồn
 
@@ -52,7 +59,7 @@ Trong PowerShell, thay dòng cuối bằng `$env:VIEWER_DIST = "../thuni-source-
 
 ## Tiêu chí so sánh
 
-- Ảnh được lấy bằng nút PNG sau khi chọn đúng góc và đợi hai nhịp khung hình. Chế độ giảm chuyển động loại bỏ sai lệch do nội suy. Kích thước cố định 960 × 540 và lực đẩy mặc định 42%. Mỗi góc dùng cùng tỷ lệ khung, thứ tự và điểm đích của [cameras.json](reference/c0/cameras.json).
+- Ảnh được lấy bằng nút PNG sau khi chọn đúng góc và đợi hai nhịp khung hình. Chế độ giảm chuyển động loại bỏ sai lệch do nội suy. Kích thước cố định 960 × 540 và lực đẩy mặc định 42%. Mỗi góc dùng cùng tỷ lệ khung, thứ tự và điểm đích của [cameras.json](reference/c1/cameras.json).
 - Trên từng pixel, tính chênh lệch tuyệt đối lớn nhất trong ba kênh RGB. Đếm pixel nếu chênh lệch lớn hơn 12 trên thang 255. Đạt khi tỷ lệ này không quá 0,5% **và** sai số tuyệt đối trung bình của tất cả kênh RGB không quá 0,5 trên thang 255. Không so alpha vì trình xem xuất nền đặc. Đây là ngưỡng do dự án chọn cho C0.
 - Các ảnh trượt vẫn được giữ để xem bằng mắt. Trước khi kết luận, kiểm tra trình duyệt, GPU, DPR, độ phân giải, trạng thái tải, lực đẩy và nguồn build. Không tự nới ngưỡng để cho qua. Một thay đổi nhỏ có thể khuất trong tỷ lệ toàn ảnh nên vẫn kiểm tra riêng khu vực vừa sửa.
 - Bài kiểm thử hình học dùng SHA-256 làm dấu kiểm tra các mảng đỉnh, pháp tuyến, UV, chỉ số và ma trận bản thể theo thứ tự duyệt. Nó nhạy với cách sắp xếp bộ đệm. Nếu khác, đối chiếu hộp bao, kiểm tra API và mảng đã đổi. Không suy ra lỗi mỹ thuật chỉ từ dấu kiểm tra.

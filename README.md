@@ -1,12 +1,12 @@
 # T-HUni Station · Mk.II Cinematic
 
-**C0 đã hoàn thành. C1 chưa bắt đầu.** Nhánh này giữ nguyên hình ảnh và chức năng của [phiên bản gốc](https://github.com/haiaquamarine/T-HUni_station/tree/88a5eae76fa5d774488e177d09a0ba9d2a03f70f). C0 tách các mô-đun và bổ sung bộ đo, ảnh chuẩn cùng kiểm thử hồi quy.
+**Đã triển khai C1–C10 trên nền C0.** Xem [cách dùng Mk.II](docs/MKII.md) để thử tám chế độ sáng, mô phỏng động cơ, sân đỗ và chín cảnh phim. [Các giới hạn nghiệm thu](docs/TECHNICAL_LIMITATIONS.md) được theo dõi riêng. C11 và C12 chưa triển khai.
 
-[Hướng dẫn C0–C12](docs/CINEMATIC_ROADMAP.md) · [Checklist và kết quả](docs/PROGRESS.md) · [9 góc chuẩn](docs/DESIGN_SPEC.md) · [Chạy kiểm thử](docs/TESTING.md) · [Giới hạn](docs/TECHNICAL_LIMITATIONS.md)
+[Hướng dẫn C0–C12](docs/CINEMATIC_ROADMAP.md) · [Checklist và kết quả](docs/PROGRESS.md) · [9 góc Mk.II](docs/reference/c10) · [Mốc gốc C0](docs/DESIGN_SPEC.md) · [Chạy kiểm thử](docs/TESTING.md) · [Giới hạn](docs/TECHNICAL_LIMITATIONS.md)
 
 Tàu định cư liên sao 3D tương tác, dựng bằng Three.js. Bốn khung bên dưới được xuất từ cùng một mô hình WebGL bằng các góc **Nhìn từ trên**, **Nhìn ngang**, **Toàn cảnh** và **Nhìn từ dưới**.
 
-![T-HUni với mũi thuôn, vòm chỉ huy phía trước, khoang hàng bên hông và các động cơ ở đuôi](docs/T-HUni.webp)
+![T-HUni với mũi thuôn, vòm chỉ huy phía trước, khoang hàng bên hông và các động cơ ở đuôi](docs/reference/c10/views.webp)
 
 ## Chạy trên máy
 

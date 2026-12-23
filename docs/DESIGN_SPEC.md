@@ -1,6 +1,6 @@
 # T-HUni Mk.II · Đặc tả nền C0
 
-**Trạng thái ngày 23/12/2026** · Mốc kỹ thuật của [bản nguồn 88a5eae](https://github.com/haiaquamarine/T-HUni_station/commit/88a5eae76fa5d774488e177d09a0ba9d2a03f70f). C0 chỉ tổ chức lại mã, đo đạc và bổ sung kiểm thử. Các hình và thông số ở đây mô tả bản đang chạy. Mọi đề xuất chỉnh dáng nằm trong [lộ trình](CINEMATIC_ROADMAP.md).
+**Trạng thái ngày 23/12/2026** · Mốc kỹ thuật của [bản nguồn 88a5eae](https://github.com/haiaquamarine/T-HUni_station/commit/88a5eae76fa5d774488e177d09a0ba9d2a03f70f). C0 chỉ tổ chức lại mã, đo đạc và bổ sung kiểm thử. Các hình và thông số ở đây mô tả bản C0. Thông số mới nằm trong [hồ sơ C1–C10](MKII.md). Mọi đề xuất chỉnh dáng nằm trong [lộ trình](CINEMATIC_ROADMAP.md).
 
 ## Mốc hình ảnh
 

@@ -1,0 +1,21 @@
+{
+  "browser": "158.0.8127.0",
+  "switchSettleExportMs": {
+    "reference": 17108,
+    "cinema": 9489,
+    "deep": 9411,
+    "solar": 11352,
+    "orbit": 12682,
+    "industry": 14506,
+    "alarm": 15864,
+    "inspect": 10038,
+    "clay": 7625,
+    "lite": 13442
+  },
+  "lens": {
+    "different": 55504,
+    "ratio": 0.24090277777777777,
+    "mae": 7.5905164930555555,
+    "pass": false
+  }
+}

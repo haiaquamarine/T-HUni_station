@@ -1,6 +1,21 @@
-# Vấn đề còn mở sau C0
+# Vấn đề còn mở sau C10
 
 [Tiến độ](PROGRESS.md) · [Cách chạy và kiểm tra thủ công](TESTING.md) · [Lộ trình](CINEMATIC_ROADMAP.md)
+
+## Rà soát Mk.II · C1–C10
+
+| Mã | Cách tái hiện và phạm vi đã xử lý | Việc chưa xác nhận |
+|---|---|---|
+| VIS-01 · C1, C3 | Bật Vỏ xám, chuyển Nhìn ngang → Đuôi. Chân vòm đã hạ, hốc đã lùi, đường nối và pháp tuyến có kiểm thử. | Vỏ bọc động cơ còn nhô lớn ở vài góc. Chưa rà soát hết 360° mọi khoảng hở đế và giao cắt giữa chi tiết phụ. |
+| VIS-02 · C3–C6 | Xem cảnh Đô thị, hạ góc sáng và cuộn sát tấm giáp. Đã phân vùng, đổi mái, bổ sung đường ống và vân. | Lưới tấm còn lặp ở lưng, độ dày chi tiết chưa đều. Chưa truy hết kết nối cửa và đường ống, chưa chứng minh mọi lớp không nhấp nháy trên nhiều GPU. Các cấu hình tham số có thể dùng chung hình khối. |
+| MAT-01 · C6 | Thử nén ô độ dốc cho kết quả trong MKII.md. Biển sân là trường hợp tải theo khu. | Chưa phân phối KTX2 trong ứng dụng, chưa so sai lệch hình sau giải mã hay đo bộ nhớ GPU thực. |
+| VIS-03 · C7 | Chuyển chế độ sáng ở góc khoang, đuôi và quỹ đạo. Có đèn cục bộ, màu hắt và bóng chính tĩnh. | Phản xạ vẫn dựa vào RoomEnvironment. Sprite có thể xuyên viền. Chưa có bóng động đầy đủ của xe, TAA có lịch sử hay bloom HDR toàn cảnh. Ảnh 8 mẫu tích lũy sau tone mapping có thể để lại vệt ở cạnh tương phản cao. |
+| SIM-01 · C2, C8 | 100%, đủ cụm cho mô-men Z +8,413 GN·m. Tắt cụm 1 thấy mất cân bằng ngang. | Thiếu điều khiển khép kín bù mô-men, quán tính quay, khớp đổi hướng, kiểm tra dòng phụt, dữ liệu khối lượng chi tiết, thiết kế nguồn và kết cấu thật. Cân bằng nhiệt một nút và vòng sinh tồn là giả định. |
+| SCALE-01 · C9 | Chọn giây 32 hoặc đi từ sàn tới toàn cảnh. Có ray, bến ngoài và khóa cửa theo pha. | Hình chuyển hàng minh họa xe qua lại. Chưa mô phỏng áp suất, tải cần cẩu hoặc va chạm giữa toàn bộ đồ rời. Tàu hàng và cứu sinh đứng tại mốc. Người mẫu chưa thể hiện đủ dây an toàn. Sàn cận vẫn có ngưỡng hiện 1,6 km của C0. |
+| CAM-01 · C10 | Dò đoạn bay và xem ba khung mỗi cảnh. Lùi từ người, chuyển sang phim hoặc đổi góc để hủy. | Dò tâm camera chưa bao quát thể tích ống kính và mọi vật chuyển động. Chưa kiểm tra từng pixel liên tục hay bảo đảm phát đủ 24 FPS trên thiết bị thật. Khi máy chậm có thể nhảy khung. |
+| PERF-01/02, QA-01/02 | Giữ nguyên ngưỡng cảnh báo gói và so ảnh. | Cảnh báo kích thước gói còn tồn tại. Chưa kiểm tra GPU và di động thật, Safari, Firefox, khôi phục WebGL hay thiếu tài sản. C11 và C12 chưa thực hiện. |
+
+## Nhật ký gốc C0
 
 Các mục dưới đây được ghi để phiên sau có thể tái hiện và theo dõi. C0 giữ nguyên hiện trạng mỹ thuật.
 
