@@ -12,12 +12,12 @@ import { compare } from './visual/compare.js'
 
 const fixture = file => readFileSync(new URL('../docs/reference/c0/' + file, import.meta.url))
 
-test('exterior buffers, counts and envelope match the pre-C0 assembly', () => {
-  assert.deepEqual(measureStation(createStation), JSON.parse(fixture('station.json')))
+test('exterior buffers, counts and envelope match the Mk.II assembly', () => {
+  assert.deepEqual(measureStation(createStation), JSON.parse(fixture('../c1/station.json')))
 })
 
-test('nine camera poses match C0, with a complete set of nonempty reference images', () => {
-  assert.deepEqual(cameraSettings(), JSON.parse(fixture('cameras.json')))
+test('nine camera poses match Mk.II, with a complete set of nonempty reference images', () => {
+  assert.deepEqual(cameraSettings(), JSON.parse(fixture('../c1/cameras.json')))
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   const ids = [...html.matchAll(/data-view="([^"]+)"/g)].map(match => match[1])
   assert.deepEqual(ids.sort(), [...views].sort())

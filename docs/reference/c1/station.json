@@ -1,0 +1,17 @@
+{
+  "dimensionsKmXYZ": [
+    25.068,
+    7.480283,
+    15.000419
+  ],
+  "triangles": 695914,
+  "instances": 22013,
+  "batches": 51,
+  "sprites": 43,
+  "geometries": 19,
+  "materials": 60,
+  "textures": 8,
+  "geometryBufferBytes": 5491444,
+  "texturePixels": 21774336,
+  "geometrySha256": "13553b4eb5bd993a4de6d2cd5d5605961b82b7593328b60ed735097b7a44be51"
+}

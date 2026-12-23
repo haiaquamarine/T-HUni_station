@@ -11,12 +11,12 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 // Each station gives X, half-beam at the armor belt, and height above and below it.
 const stations = [
   [-12.49, .27, .12, .11], [-12.42, .55, .21, .19],
-  [-12.15, .98, .36, .32], [-11.40, 1.64, .61, .53],
-  [-9.50, 2.84, 1.13, .99], [-7, 4.00, 1.92, 1.41],
-  [-4.5, 5.06, 2.64, 1.70], [-1, 6.18, 3.12, 1.89],
-  [2.75, 7.02, 3.24, 1.98], [4.7, 7.32, 3.17, 1.97],
-  [5.95, 7.24, 3.04, 1.87], [7.62, 6.56, 2.76, 1.69],
-  [9.45, 5.17, 2.22, 1.43], [11.18, 3.38, 1.52, 1.10],
+  [-12.15, .86, .305, .26], [-11.40, 1.39, .53, .46],
+  [-9.50, 2.55, 1.05, .92], [-7, 3.94, 1.88, 1.35],
+  [-4.5, 5.08, 2.57, 1.63], [-1, 6.25, 2.97, 1.86],
+  [2.75, 7.02, 3.07, 1.98], [4.7, 7.32, 3.05, 1.97],
+  [5.95, 7.29, 2.96, 1.88], [7.62, 6.66, 2.66, 1.72],
+  [9.45, 5.32, 2.13, 1.45], [11.18, 3.47, 1.47, 1.08],
   [12.1, 2.01, .93, .78], [12.44, .94, .51, .48], [12.49, .58, .34, .33],
 ]
 
@@ -68,22 +68,55 @@ function sampleProfile(points, parameter, column, cornerRadius) {
   return THREE.MathUtils.lerp(start[column], end[column], (parameter - start[0]) / (end[0] - start[0]))
 }
 
-export function hullPoint(x, angle) {
+// Monotone cubic Hermite interpolation. Zero tangents at extrema keep
+// the beam inside the station envelope, including around the aft shoulders.
+function loft(column) {
+  const slopes = stations.slice(1).map(([x, ...values], i) =>
+    (values[column - 1] - stations[i][column]) / (x - stations[i][0]))
+  const tangent = stations.map((_, i) => {
+    const a = slopes[i - 1], b = slopes[i]
+    if (i === 0) return b
+    if (i === slopes.length) return a
+    return a * b <= 0 ? 0 : 2 * a * b / (a + b)
+  })
+  return x => {
+    const i = stations.findIndex(row => row[0] > x)
+    if (i <= 0) return stations[i === 0 ? 0 : stations.length - 1][column]
+    const left = stations[i - 1], right = stations[i]
+    const h = right[0] - left[0], t = (x - left[0]) / h
+    return THREE.MathUtils.lerp(left[column], right[column], t * t * (3 - 2 * t))
+      + h * t * (1 - t) * ((1 - t) * tangent[i - 1] - t * tangent[i])
+  }
+}
+const beamAt = loft(1), crownAt = loft(2), keelAt = loft(3)
+export const sockets = [[9.11, .48, .97], [11.14, .98, .87], [9.17, -.54, .88], [11.15, -.99, .81]]
+
+export function hullPoint(x, angle, recessed = true) {
   const cosine = Math.cos(angle)
   const sine = Math.sin(angle)
   const quarterAngle = Math.atan2(Math.abs(sine), Math.abs(cosine))
   const section = sine >= 0 ? dorsalSection : ventralSection
-  const rise = sampleProfile(stations, x, sine >= 0 ? 2 : 3, .91)
-  const beam = .945 * sampleProfile(stations, x, 1, .88)
+  const rise = sine >= 0 ? crownAt(x) : keelAt(x)
+  const beam = .934 * beamAt(x)
   const y = Math.sign(sine) * rise * sampleProfile(section, quarterAngle, 1, .048)
   const z = Math.sign(cosine) * beam * sampleProfile(section, quarterAngle, 2, .09)
-  return new THREE.Vector3(x, y, z)
+  // Recess the continuous pressure shell below the engines. Use the same
+  // displacement for every armor layer, across both sides of the angular seam.
+  let inset = 0
+  if (recessed && x > 7.7) {
+    for (const [sx, sa, scale] of sockets) {
+      const u = (x - sx - .32) / (1.45 * scale)
+      const v = (Math.sign(sine) * quarterAngle - sa) / (sx < 10 ? .41 : .55)
+      inset += .21 * (1 - THREE.MathUtils.smoothstep(u * u + v * v, .15, 1))
+    }
+  }
+  return new THREE.Vector3(x, y * (1 - inset), z * (1 - inset))
 }
 
-export function hullFrame(x, angle) {
-  const position = hullPoint(x, angle)
-  const fore = hullPoint(x + .005, angle).sub(hullPoint(x - .005, angle)).normalize()
-  const around = hullPoint(x, angle + .005).sub(hullPoint(x, angle - .005)).normalize()
+export function hullFrame(x, angle, recessed = true) {
+  const position = hullPoint(x, angle, recessed)
+  const fore = hullPoint(x + .005, angle, recessed).sub(hullPoint(x - .005, angle, recessed)).normalize()
+  const around = hullPoint(x, angle + .005, recessed).sub(hullPoint(x, angle - .005, recessed)).normalize()
   const normal = fore.clone().cross(around).normalize()
   const lateral = fore.clone().cross(normal).normalize()
   const quaternion = new THREE.Quaternion().setFromRotationMatrix(
@@ -277,7 +310,7 @@ function addEngineCluster(part, m, mount, size, side, halo) {
   const aft = new THREE.Vector3(Math.cos(engineCant), 0, side * Math.sin(engineCant))
   const lateral = aft.clone().cross(axisY).normalize()
   const vertical = lateral.clone().cross(aft)
-  const position = mount.position.clone().addScaledVector(mount.normal, .167 * size)
+  const position = mount.position.clone().addScaledVector(mount.normal, -.054 * size)
   const quaternion = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(aft, vertical, lateral))
   const frame = { position, quaternion }
   const aim = new THREE.Quaternion().setFromUnitVectors(axisY, axisX)
@@ -285,6 +318,8 @@ function addEngineCluster(part, m, mount, size, side, halo) {
     part(frame, shape, material, x * size, y * size, z * size, dx * size, dy * size, dz * size, rotation)
 
   add('cowling', m.gunmetal, 0, 0, 0, 1, 1, 1)
+  add('cowling', m.casing, -.44, 0, 0, 1.22, 1.23, 1.14)
+  add('cowling', m.armor, -.87, 0, 0, 1.4, 1.28, 1.19)
   // Ribbed thermal shroud and axial feed lines around each exhaust plenum.
   for (const sign of [-1, 1]) {
     for (let i = -3; i <= 3; i++) {
@@ -497,7 +532,8 @@ export function createStation() {
     const f = hullFrame(x, a)
     // Level the observation decks, embedding their downhill foundations.
     f.quaternion.slerp(new THREE.Quaternion(), .75)
-    f.position.y -= .061 * radius
+    f.position.y -= (type === 'bridge' ? .062 : .134) * radius
+    part(f, 'collar', m.casing, 0, -.21 * radius, 0, 2.64 * radius, .42 * radius, 2.64 * radius)
     shade(x, a, radius * 1.81, radius * 1.77)
     habitat(part, m, f, radius, type, random, halo)
   }
@@ -557,8 +593,8 @@ export function createStation() {
       cargoWell(part, m, f, size, halo)
       shade(x, mirror(a), 2.24 * size, 1.04 * size)
     }
-    for (const [x, a, size] of [[9.11, .48, .97], [11.14, .98, .87], [9.17, -.54, .88], [11.15, -.99, .81]]) {
-      addEngineCluster(part, m, wrap(x, a), size, side, halo)
+    for (const [x, a, size] of sockets) {
+      addEngineCluster(part, m, hullFrame(x, mirror(a), false), size, side, halo)
       shade(x, mirror(a), 1.85, 1.64)
     }
   }

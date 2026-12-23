@@ -6,7 +6,7 @@ import { exportPNG, settle, withBrowser } from '../../scripts/browser.js'
 import { compare } from './compare.js'
 
 const capture = process.argv.includes('--capture')
-const output = capture ? 'artifacts/candidate' : 'artifacts/visual'
+const output = process.env.RENDER_DIR || (capture ? 'artifacts/candidate' : 'artifacts/visual')
 await mkdir(output, { recursive: true })
 
 await withBrowser(async (open, browser) => {
@@ -15,7 +15,7 @@ await withBrowser(async (open, browser) => {
   await settle(page)
   assert.equal(await page.inputValue('#power'), '42')
   const results = {}
-  for (const name of views) {
+  for (const name of process.env.SHOTS?.split(',') ?? views) {
     const button = page.locator('[data-view="' + name + '"]')
     await button.evaluate(el => el.click())
     await settle(page)
