@@ -82,6 +82,16 @@
           <label for="power">Lực đẩy <output id="percent" for="power">42%</output></label>
           <input id="power" type="range" min="0" max="100" value="42">
           <div class="telemetry"><span>Δv sau 1 giờ</span><output id="delta" for="power"></output></div>
+          <details class="console">
+            <summary>Vận hành thử</summary>
+            <label><input type="checkbox" id="dynamic"> Chạy theo thời gian</label>
+            <select id="failure" aria-label="Cô lập động cơ"><option value="-1">Đủ 8 cụm</option></select>
+            <label><input type="checkbox" id="shortage"> Giới hạn 0,6 TW</label><br>
+            <label><input type="checkbox" id="overheat"> Ngắt do quá nhiệt</label>
+            <output id="plant"></output>
+            <button id="reset-drive">Đặt lại từ tắt</button>
+            <p>Thông số minh họa. Δv sau 1 giờ ở trên giả định đủ 8 cụm và lực đẩy giữ theo thanh trượt.</p>
+          </details>
           <details><summary>Giả định mô phỏng</summary>
             <p>Khối lượng cố định 10¹⁴ kg. Mỗi vòi trong 24 vòi tạo tối đa 10 MN, nghiêng đối xứng 4,57°. Δv là độ tăng vận tốc dọc thân nếu giữ mức này một giờ trong chân không, bỏ qua hấp dẫn.</p>
           </details>

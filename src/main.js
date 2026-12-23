@@ -1,3 +1,4 @@
+import { plant, readout } from './engineering/plant.js'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createRenderer, addLighting, createStars } from './lighting/exterior.js'
@@ -84,9 +85,30 @@ function start() {
   const orbit = document.querySelector('#orbit')
   const pin = document.querySelector('#pin')
   const throttle = document.querySelector('#power')
+  let drive = plant(.42)
+  const dynamic = byId('dynamic')
+  for (let i=0; i<8; i++) byId('failure').add(new Option('Tắt cụm '+(i+1), i))
+  function simulate(dt) {
+    const target = throttle.valueAsNumber / 100
+    const fault = byId('overheat').checked
+    const supply = byId('shortage').checked ? .6e12 : undefined
+    if (!dynamic.checked) drive = plant(fault ? 0 : supply ? Math.min(.25,target) : target)
+    const state = drive(dynamic.checked ? dt : 1/30, target, {
+      offline: Number(byId('failure').value), supply, fault,
+    })
+    setDrive(state.levels)
+    byId('plant').textContent = readout(state)
+    dirty = true
+  }
+  for (const id of ['dynamic','failure','shortage','overheat']) byId(id).onchange = () => simulate(0)
+  byId('reset-drive').onclick = () => {
+    drive = plant()
+    dynamic.checked = true
+    simulate(0)
+  }
   function applyPower() {
     const power = throttle.valueAsNumber / 100
-    setDrive(power)
+    simulate(0)
     const { deltaV } = burn(power, 3600)
     document.querySelector('#percent').textContent = throttle.value + '%'
     document.querySelector('#delta').textContent = (1000 * deltaV).toLocaleString('vi-VN',
@@ -424,6 +446,7 @@ function start() {
     frame = requestAnimationFrame(tick)
   })
   function tick(now) {
+    if (dynamic.checked) simulate(Math.max(0,(now-lastTime)/1000))
     if (dirty || transition || isTour || controls.autoRotate) {
       dirty = false
       render(now)

@@ -338,7 +338,22 @@ function addEngineCluster(part, m, mount, size, side, halo) {
 
   add('cowling', m.gunmetal, 0, 0, 0, 1, 1, 1)
   add('cowling', m.casing, -.44, 0, 0, 1.22, 1.23, 1.14)
-  add('cowling', m.armor, -.87, 0, 0, 1.4, 1.28, 1.19)
+  add('cowling', m.casing, -.87, 0, 0, 1.4, 1.28, 1.19)
+  // Shoulder fairing, load yokes and independent attitude jets outside the main bells.
+  for (const s of [-1,1]) {
+    for (const x of [-1.26,-.9,-.54]) {
+      add('chamfer', m.gunmetal, x, s*.54, 0, .31,.081,1.39)
+      for (const z of [-.49,0,.49]) {
+        add('strip', m.casing, x, s*.584, z, .28,.033,.448)
+        add('strip', m.zinc, x-.12, s*.602, z, .017,.01,.37)
+      }
+    }
+    add('box',m.carbon,-.55,.04,s*1.18,.38,.39,.15)
+    for (const x of [-.64,-.47]) {
+      add('nozzle',m.nickel,x,.25,s*1.18,.125,.09,.125)
+      add('disc',m.black,x,.276,s*1.18,.106,.012,.106)
+    }
+  }
   // Ribbed thermal shroud and axial feed lines around each exhaust plenum.
   for (const sign of [-1, 1]) {
     for (let i = -3; i <= 3; i++) {
@@ -542,6 +557,7 @@ export function createStation() {
   const hull = new THREE.Mesh(surfaceMesh(-12.49, 12.49, 0, TAU, 244, 192, 0, true), skin)
   station.add(hull)
 
+  const banks = []
   const { halo, engines } = createHalos(station)
   const random = randomSequence(150719)
   const fabric = fabrication()
@@ -615,7 +631,9 @@ export function createStation() {
       shade(x, mirror(a), 2.24 * size, 1.04 * size)
     }
     for (const [x, a, size] of sockets) {
-      addEngineCluster(part, m, hullFrame(x, mirror(a), false), size, side, halo)
+      const bank = { cyan:m.cyan.clone(), hot:m.hot.clone(), temper:m.temper.clone() }
+      banks.push(bank)
+      addEngineCluster(part, { ...m, ...bank }, hullFrame(x, mirror(a), false), size, side, halo)
       shade(x, mirror(a), 1.85, 1.64)
     }
   }
@@ -637,13 +655,16 @@ export function createStation() {
   fabric.addTo(station)
   weather(station)
   function setDrive(level) {
-    const power = THREE.MathUtils.clamp(level, 0, 1)
-    m.cyan.color.setHex(0x273337).lerp(new THREE.Color(0x78cde5), power)
-    m.hot.color.setHex(0x273137).lerp(new THREE.Color(0xace3f3), power).multiplyScalar(1 + power * 1.85)
-    for (const { lamp, diameter } of engines) {
-      lamp.material.opacity = power * 1.27
-      lamp.scale.setScalar(diameter * (.75 + power))
-    }
+    banks.forEach((bank,i) => {
+      const power = THREE.MathUtils.clamp(Array.isArray(level) ? level[i] : level,0,1)
+      bank.cyan.color.setHex(0x273337).lerp(new THREE.Color(0x78cde5), power)
+      bank.hot.color.setHex(0x273137).lerp(new THREE.Color(0xace3f3), power).multiplyScalar(1 + power * 1.85)
+      bank.temper.emissive.setHex(0x4888ab).multiplyScalar(power*.8)
+      for (const { lamp, diameter } of engines.slice(i*3,i*3+3)) {
+        lamp.material.opacity = power * 1.27
+        lamp.scale.setScalar(diameter * (.75 + power))
+      }
+    })
   }
   station.userData.districts = districts
   return { station, setDrive }

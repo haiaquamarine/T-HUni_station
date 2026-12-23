@@ -13,7 +13,7 @@ import { compare } from './visual/compare.js'
 const fixture = file => readFileSync(new URL('../docs/reference/c0/' + file, import.meta.url))
 
 test('exterior buffers, counts and envelope match the Mk.II assembly', () => {
-  assert.deepEqual(measureStation(createStation), JSON.parse(fixture('../c7/station.json')))
+  assert.deepEqual(measureStation(createStation), JSON.parse(fixture('../c8/station.json')))
 })
 
 test('nine camera poses match Mk.II, with a complete set of nonempty reference images', () => {
