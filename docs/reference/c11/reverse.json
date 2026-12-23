@@ -1,0 +1,75 @@
+{
+  "browser": "158.0.8127.0",
+  "results": {
+    "3720": {
+      "level": "LOD 0 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "3888": {
+      "level": "LOD 0 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "4056": {
+      "level": "LOD 1 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "4152": {
+      "level": "LOD 1 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "4248": {
+      "level": "LOD 2 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "4344": {
+      "level": "LOD 3 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "4440": {
+      "level": "LOD 4 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "4536": {
+      "level": "LOD 4 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "4656": {
+      "level": "LOD 5 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "4776": {
+      "level": "LOD 5 / 6 · 0 là gần nhất",
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    }
+  }
+}

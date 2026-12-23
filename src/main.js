@@ -489,8 +489,10 @@ function start() {
     }
     if (samples>1) film.apply(sample,samples)
     const distanceFromDeck = camera.position.distanceTo(deck.group.position)
-    if (distanceFromDeck < 6) port.signage()
-    else if (distanceFromDeck > 7 && quality.value!=='full') port.releaseSignage()
+    // At a paused film frame the plate must never depend on seek direction.
+    // Preserve the 6–7 km hysteresis only during manual exploration.
+    if (film.active ? distanceFromDeck <= 7 : distanceFromDeck < 6) port.signage()
+    else if (distanceFromDeck > 7 && (film.active || quality.value!=='full')) port.releaseSignage()
     if (deck.group.visible && distanceFromDeck >= 1.6) {
       // Keep small decoded sources for the existing synchronous face preset.
       // A later render uploads them again, without another network request.
