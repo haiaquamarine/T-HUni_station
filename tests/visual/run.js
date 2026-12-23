@@ -26,7 +26,7 @@ await withBrowser(async (open, browser) => {
     const { width, height } = PNG.sync.read(bytes)
     assert.deepEqual([width, height], [960, 540])
     results[name] = capture ? { width, height } :
-      compare(bytes, await readFile('docs/reference/c0/' + name + '.png'))
+      compare(bytes, await readFile((process.argv.includes('--c0') ? 'docs/reference/c0/' : 'docs/reference/c10/') + name + '.png'))
     console.log(name, results[name])
   }
   await writeFile(output + '/results.json', JSON.stringify({ browser, results }, null, 2) + '\n')

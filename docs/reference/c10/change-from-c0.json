@@ -1,0 +1,56 @@
+{
+  "overview": {
+    "different": 93626,
+    "ratio": 0.1806057098765432,
+    "mae": 7.807887731481482,
+    "pass": false
+  },
+  "top": {
+    "different": 154768,
+    "ratio": 0.29854938271604936,
+    "mae": 10.928052340534979,
+    "pass": false
+  },
+  "side": {
+    "different": 68282,
+    "ratio": 0.13171682098765433,
+    "mae": 5.080578703703703,
+    "pass": false
+  },
+  "bow": {
+    "different": 74872,
+    "ratio": 0.144429012345679,
+    "mae": 5.675736882716049,
+    "pass": false
+  },
+  "stern": {
+    "different": 88305,
+    "ratio": 0.17034143518518519,
+    "mae": 8.70501478909465,
+    "pass": false
+  },
+  "flank": {
+    "different": 153573,
+    "ratio": 0.29624421296296294,
+    "mae": 11.026878215020576,
+    "pass": false
+  },
+  "underside": {
+    "different": 67131,
+    "ratio": 0.1294965277777778,
+    "mae": 5.586662808641975,
+    "pass": false
+  },
+  "deck": {
+    "different": 258412,
+    "ratio": 0.4984799382716049,
+    "mae": 19.401806198559672,
+    "pass": false
+  },
+  "face": {
+    "different": 250738,
+    "ratio": 0.4836766975308642,
+    "mae": 17.09357896090535,
+    "pass": false
+  }
+}

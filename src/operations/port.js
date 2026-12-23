@@ -159,7 +159,8 @@ export function createPort() {
     shuttle.position.set(160,ground+p.y,p.z)
     collar.scale.z = 1+10*p.seal
     collar.position.z = 740+collar.scale.z/2
-    gate.position.y = ground+p.gate*12
+    gate.scale.y = Math.max(.002,1-p.gate)
+    gate.position.y = ground+12*(1-gate.scale.y)
     truck.position.z = 717+25*p.transfer
     crane.position.x = 152+16*p.transfer
     bot.position.z = 930-126*p.robot

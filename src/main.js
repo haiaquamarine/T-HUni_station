@@ -1,3 +1,4 @@
+import { createPlayer } from './cinematic/player.js'
 import { createPort, portClock } from './operations/port.js'
 import { plant, readout } from './engineering/plant.js'
 import * as THREE from 'three'
@@ -160,8 +161,38 @@ function start() {
     if (active) select('overview', 0)
     dirty = true
   })
+  const film = createPlayer({
+    viewer,host,deck,camera,controls,lighting,setDrive,port,
+    invalidate() { dirty = true },
+    enter() {
+      stopTour()
+      setOrbit(false)
+      transition = null
+      manualCamera = true
+      controls.enableDamping = false
+      controls.update()
+      controls.enableDamping = true
+      buttons.forEach(btn => btn.setAttribute('aria-pressed','false'))
+    },
+    leave() {
+      simulate(0)
+      updatePort(clock)
+      controls.minDistance = .000235
+      controls.maxDistance = 160
+      controls.enablePan = true
+      controls.zoomSpeed = .85
+      viewLabel.textContent = 'Camera tự do'
+      currentView = 'free'
+      dirty = true
+    },
+  })
+  for (const id of ['power','dynamic','failure','shortage','overheat','reset-drive','clock','traffic','rewind','blocked']) {
+    for (const type of ['click','input','change']) byId(id).addEventListener(type,film.exit,true)
+  }
   document.querySelector('#capture').addEventListener('click', () => {
     // Compose an opaque still before the WebGL drawing buffer is released.
+    const name = film.active ? film.label() : currentView
+    if (film.active) film.pause()
     const canvas = document.createElement('canvas')
     const source = renderer.domElement
     canvas.width = source.width
@@ -169,12 +200,25 @@ function start() {
     const context = canvas.getContext('2d')
     context.fillStyle = '#0b0c10'
     context.fillRect(0, 0, canvas.width, canvas.height)
-    renderer.render(scene, camera)
-    context.drawImage(source, 0, 0)
+    const samples = film.active && byId('lens').checked ? 8 : 1
+    const layer = document.createElement('canvas')
+    layer.width = canvas.width
+    layer.height = canvas.height
+    const opaque = layer.getContext('2d')
+    opaque.fillStyle = '#0b0c10'
+    for (let i=0; i<samples; i++) {
+      if (film.active) render(performance.now(),i,samples)
+      else renderer.render(scene, camera)
+      opaque.fillRect(0,0,layer.width,layer.height)
+      opaque.drawImage(source,0,0)
+      context.globalAlpha = 1/(i+1)
+      context.drawImage(layer,0,0)
+    }
+    if (samples>1) render(performance.now())
     canvas.toBlob(blob => {
       if (!blob) return
       const link = document.createElement('a')
-      link.download = 'T-HUni-' + currentView + '.png'
+      link.download = 'T-HUni-' + name + '.png'
       link.href = URL.createObjectURL(blob)
       link.click()
       setTimeout(() => URL.revokeObjectURL(link.href), 30000)
@@ -210,6 +254,7 @@ function start() {
   }
 
   function select(name, duration = 950, fromTour = false) {
+    film.exit()
     if (!fromTour) stopTour()
     if (name === 'face' && !faceReady) return
     if (controls.autoRotate) {
@@ -283,6 +328,7 @@ function start() {
   }
 
   function cancelMotion() {
+    film.exit()
     setOrbit(false)
     manualCamera = true
     if (transition) {
@@ -403,7 +449,7 @@ function start() {
   const temp = new THREE.Vector3()
   const q = new THREE.Quaternion()
   function positionPersonMarker() {
-    if (pin.getAttribute('aria-pressed') !== 'true' || transition || isTour || ['person', 'deck', 'face'].includes(currentView)) {
+    if (film.active || pin.getAttribute('aria-pressed') !== 'true' || transition || isTour || ['person', 'deck', 'face'].includes(currentView)) {
       personMarker.hidden = true
       return
     }
@@ -428,7 +474,7 @@ function start() {
     personMarker.style.transform = 'translate(' + left + 'px,' + top + 'px) ' + offset
   }
 
-  function render(now) {
+  function render(now,sample=0,samples=1) {
     if (itinerary[0]?.trigger <= now) {
       const next = itinerary.shift()
       if (next.name) select(next.name, next.duration, true)
@@ -450,7 +496,8 @@ function start() {
         transition = null
       }
     }
-    controls.update(Math.max(0, Math.min((now - lastTime) / 1000, .15)))
+    if (!film.active) controls.update(Math.max(0, Math.min((now - lastTime) / 1000, .15)))
+    else film.apply()
     const radius = camera.position.distanceTo(controls.target)
     const farPlane = Math.max(400, radius + 220)
     const nearPlane = THREE.MathUtils.clamp(radius * .002, .000015, .12)
@@ -459,6 +506,7 @@ function start() {
       camera.near = nearPlane
       camera.updateProjectionMatrix()
     }
+    if (samples>1) film.apply(sample,samples)
     const distanceFromDeck = camera.position.distanceTo(deck.group.position)
     if (distanceFromDeck < 6) port.signage()
     deck.group.visible = distanceFromDeck < 1.6
@@ -488,8 +536,9 @@ function start() {
     frame = requestAnimationFrame(tick)
   })
   function tick(now) {
-    if (running) updatePort(portClock(clock, Math.max(0,(now-lastTime)/1000), byId('blocked').checked))
-    if (dynamic.checked) simulate(Math.max(0,(now-lastTime)/1000))
+    film.tick(now)
+    if (!film.active && running) updatePort(portClock(clock, Math.max(0,(now-lastTime)/1000), byId('blocked').checked))
+    if (!film.active && dynamic.checked) simulate(Math.max(0,(now-lastTime)/1000))
     if (dirty || transition || isTour || controls.autoRotate) {
       dirty = false
       render(now)

@@ -28,6 +28,7 @@
     <main class="workspace">
       <section class="viewer" id="viewer" aria-label="Khung nhìn mô hình 3D">
         <div id="canvas-host"></div>
+        <button id="restore" hidden>Hiện điều khiển</button>
         <button class="person-marker" id="person-marker" type="button" hidden>
           <span class="marker-pin" aria-hidden="true"></span>
           <span>Người làm mốc</span>
@@ -48,6 +49,27 @@
         <p id="status" role="status">Đang dựng ngoại thất…</p>
       </section>
       <aside class="sidebar" aria-label="Các góc quan sát">
+        <details class="console">
+          <summary>Phim thử · 3 phút 50 giây</summary>
+          <select id="shot" aria-label="Cảnh phim"></select>
+          <output id="timecode">0 / 230 s · #0</output>
+          <input id="timeline" aria-label="Khung phim" type="range" min="0" max="5520" value="0">
+          <div class="tools">
+            <button id="play">Phát</button>
+            <button id="prev" aria-label="Lùi một khung">−1</button>
+            <button id="next" aria-label="Tiến một khung">+1</button>
+            <button id="first">Về đầu</button>
+            <button id="exit">Thoát phim</button>
+          </div>
+          <select id="ratio" aria-label="Tỷ lệ phim">
+            <option value="1.777777778">16:9</option>
+            <option value="2.333333333">21:9</option>
+            <option value="2.39">2,39:1</option>
+          </select>
+          <label><input id="lens" type="checkbox"> PNG phơi sáng 8 mẫu</label>
+          <div class="tools"><button id="hide">Ẩn giao diện</button></div>
+          <p>24 khung/giây. Chọn cảnh hoặc bước từng khung để giảm chuyển động. Phim dùng kịch bản riêng cho động cơ và sân đỗ. Esc hiện điều khiển.</p>
+        </details>
         <div class="console">
           <label for="light">Ánh sáng</label>
           <select id="light">
