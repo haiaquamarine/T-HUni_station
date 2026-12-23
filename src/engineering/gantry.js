@@ -28,7 +28,7 @@ function assemble(add, m, kit) {
     case 'aerial': {
       const height = kit.family === 'aerial' ? w : 5
       add('pipe', m.bright, 0, height / 2 + 2, 0, 1.1, height, 1.1)
-      add('sphere', kit.family === 'beacon' ? m.warm : m.glass, 0, height + 2, 0, 4, 4, 4)
+      add('sphere', kit.family === 'beacon' ? m.warm : m.optic, 0, height + 2, 0, 4, 4, 4)
       if (kit.family === 'aerial') add('strip', m.armor, 0, height, 0, w, .4, .4)
       break
     }
@@ -60,8 +60,8 @@ export function gantry(part, m, frame) {
     add('strip', m.gunmetal, 0, y, 494, 1900, 36, 234)
     for (const s of [-1, 1]) {
       add('chamfer', m.casing, s * 901, y, 569, 136, 125, 206)
-      add('strip', m.brass, s * 901, y + 29, 673, 85, 4, 5)
-      add('pipe', s > 0 ? m.rust : m.armor, 0, y + s * 12, 631, 13, 1720, 13, along)
+      add('strip', m.stripe, s * 901, y + 29, 673, 85, 4, 5)
+      add('pipe', s > 0 ? m.copper : m.silica, 0, y + s * 12, 631, 13, 1720, 13, along)
     }
     for (let j = 0; j < 50; j++) {
       const x = (j - 24.5) * 32

@@ -1,3 +1,4 @@
+import { finishes, weather } from './materials/finish.js'
 import { gantry } from './engineering/gantry.js'
 import { blueprints } from './architecture/districts.js'
 import { serviceStrips } from './engineering/armor.js'
@@ -362,9 +363,9 @@ function addEngineCluster(part, m, mount, size, side, halo) {
       const a = TAU * i / 12
       add('pipe', m.brass, .643, Math.sin(a) * .257, z + Math.cos(a) * .257, .031, .19, .031, aim)
     }
-    add('nozzle', m.gunmetal, .53, 0, z, .478, .31, .478, aim)
-    add('ring', m.armor, .664, 0, z, .478, .56, .478, aim)
-    add('disc', m.black, .612, 0, z, .38, .068, .38, aim)
+    add('nozzle', m.temper, .53, 0, z, .478, .31, .478, aim)
+    add('ring', m.blueing, .664, 0, z, .478, .56, .478, aim)
+    add('disc', m.carbide, .612, 0, z, .38, .068, .38, aim)
     add('ring', m.cyan, .665, 0, z, .302, .38, .302, aim)
     add('disc', m.hot, .648, 0, z, .136, .033, .136, aim)
   }
@@ -528,7 +529,7 @@ export function dockFrame(side = 1) {
 export function createStation() {
   const station = new THREE.Group()
   station.name = 'T-HUni Station'
-  const m = materialPalette()
+  const m = { ...materialPalette(), ...finishes() }
   m.apron = m.gunmetal.clone()
   m.apron.emissive.setHex(0x6f3618)
   m.door = m.casing.clone()
@@ -634,6 +635,7 @@ export function createStation() {
   }
   addPipeRoutes(station, part, m)
   fabric.addTo(station)
+  weather(station)
   function setDrive(level) {
     const power = THREE.MathUtils.clamp(level, 0, 1)
     m.cyan.color.setHex(0x273337).lerp(new THREE.Color(0x78cde5), power)

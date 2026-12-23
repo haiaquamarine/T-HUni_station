@@ -44,7 +44,7 @@ export function createArmorMaps() {
     while (left < width) {
       const plateWidth = 21 + (random() ** .79) * 98
       const replaced = random() < .17
-      const tone = (replaced ? 105 : 119) + 19 * (random() - .36)
+      const tone = (replaced ? 110 : 118) + 14 * (random() - .36)
       const tint = Math.floor(random() * 8) - 3
       const sheen = (replaced ? 173 : 152) + 43 * random()
       const x = left + 0.55
@@ -54,8 +54,8 @@ export function createArmorMaps() {
       const wash = color.createLinearGradient(x, y, x + w * .7, y + h)
       wash.addColorStop(0, steelTone(tone + 13, tint))
       wash.addColorStop(.36, steelTone(tone + 3, tint))
-      wash.addColorStop(.80, steelTone(tone - 10, tint))
-      wash.addColorStop(1, steelTone(tone - 24, tint))
+      wash.addColorStop(.80, steelTone(tone - 7, tint))
+      wash.addColorStop(1, steelTone(tone - 15, tint))
       color.fillStyle = wash
       color.fillRect(x, y, w, h)
       relief.fillStyle = '#a4a4a4'
