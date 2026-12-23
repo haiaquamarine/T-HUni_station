@@ -1,0 +1,506 @@
+[
+  {
+    "index": 5040,
+    "seconds": 3.795,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05040"
+  },
+  {
+    "index": 5041,
+    "seconds": 2.13,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05041"
+  },
+  {
+    "index": 5042,
+    "seconds": 2.225,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05042"
+  },
+  {
+    "index": 5043,
+    "seconds": 1.864,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05043"
+  },
+  {
+    "index": 5044,
+    "seconds": 1.525,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05044"
+  },
+  {
+    "index": 5045,
+    "seconds": 1.898,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05045"
+  },
+  {
+    "index": 5046,
+    "seconds": 2.46,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05046"
+  },
+  {
+    "index": 5047,
+    "seconds": 2.504,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05047"
+  },
+  {
+    "index": 5048,
+    "seconds": 2.575,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05048"
+  },
+  {
+    "index": 5049,
+    "seconds": 2.141,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05049"
+  },
+  {
+    "index": 5050,
+    "seconds": 2.648,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05050"
+  },
+  {
+    "index": 5051,
+    "seconds": 2.556,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05051"
+  },
+  {
+    "index": 5052,
+    "seconds": 2.355,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05052"
+  },
+  {
+    "index": 5053,
+    "seconds": 1.735,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05053"
+  },
+  {
+    "index": 5054,
+    "seconds": 2.112,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05054"
+  },
+  {
+    "index": 5055,
+    "seconds": 2.138,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05055"
+  },
+  {
+    "index": 5056,
+    "seconds": 2.792,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05056"
+  },
+  {
+    "index": 5057,
+    "seconds": 2.099,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05057"
+  },
+  {
+    "index": 5058,
+    "seconds": 2.758,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05058"
+  },
+  {
+    "index": 5059,
+    "seconds": 1.39,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05059"
+  },
+  {
+    "index": 5060,
+    "seconds": 2.629,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05060"
+  },
+  {
+    "index": 5061,
+    "seconds": 1.631,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05061"
+  },
+  {
+    "index": 5062,
+    "seconds": 1.61,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05062"
+  },
+  {
+    "index": 5063,
+    "seconds": 2.531,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05063"
+  },
+  {
+    "index": 5064,
+    "seconds": 2.671,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05064"
+  },
+  {
+    "index": 5065,
+    "seconds": 4.506,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05065"
+  },
+  {
+    "index": 5066,
+    "seconds": 1.848,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05066"
+  },
+  {
+    "index": 5067,
+    "seconds": 1.932,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05067"
+  },
+  {
+    "index": 5068,
+    "seconds": 1.651,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05068"
+  },
+  {
+    "index": 5069,
+    "seconds": 1.7,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05069"
+  },
+  {
+    "index": 5070,
+    "seconds": 1.749,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05070"
+  },
+  {
+    "index": 5071,
+    "seconds": 1.811,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05071"
+  },
+  {
+    "index": 5072,
+    "seconds": 1.828,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05072"
+  },
+  {
+    "index": 5073,
+    "seconds": 1.631,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05073"
+  },
+  {
+    "index": 5074,
+    "seconds": 1.646,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05074"
+  },
+  {
+    "index": 5075,
+    "seconds": 1.794,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05075"
+  },
+  {
+    "index": 5076,
+    "seconds": 1.829,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05076"
+  },
+  {
+    "index": 5077,
+    "seconds": 2.061,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05077"
+  },
+  {
+    "index": 5078,
+    "seconds": 1.691,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05078"
+  },
+  {
+    "index": 5079,
+    "seconds": 1.578,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05079"
+  },
+  {
+    "index": 5080,
+    "seconds": 1.488,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05080"
+  },
+  {
+    "index": 5081,
+    "seconds": 1.663,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05081"
+  },
+  {
+    "index": 5082,
+    "seconds": 1.6,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05082"
+  },
+  {
+    "index": 5083,
+    "seconds": 2.05,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05083"
+  },
+  {
+    "index": 5084,
+    "seconds": 2.409,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05084"
+  },
+  {
+    "index": 5085,
+    "seconds": 2.096,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05085"
+  },
+  {
+    "index": 5086,
+    "seconds": 2.263,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05086"
+  },
+  {
+    "index": 5087,
+    "seconds": 1.85,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05087"
+  },
+  {
+    "index": 5088,
+    "seconds": 2.073,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05088"
+  },
+  {
+    "index": 5089,
+    "seconds": 2.048,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05089"
+  },
+  {
+    "index": 5090,
+    "seconds": 2.319,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05090"
+  },
+  {
+    "index": 5091,
+    "seconds": 1.776,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05091"
+  },
+  {
+    "index": 5092,
+    "seconds": 2.02,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05092"
+  },
+  {
+    "index": 5093,
+    "seconds": 2.03,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05093"
+  },
+  {
+    "index": 5094,
+    "seconds": 1.833,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05094"
+  },
+  {
+    "index": 5095,
+    "seconds": 1.828,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05095"
+  },
+  {
+    "index": 5096,
+    "seconds": 1.969,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05096"
+  },
+  {
+    "index": 5097,
+    "seconds": 2.14,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05097"
+  },
+  {
+    "index": 5098,
+    "seconds": 2.218,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05098"
+  },
+  {
+    "index": 5099,
+    "seconds": 2.166,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05099"
+  },
+  {
+    "index": 5100,
+    "seconds": 1.594,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05100"
+  },
+  {
+    "index": 5101,
+    "seconds": 1.607,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05101"
+  },
+  {
+    "index": 5102,
+    "seconds": 1.518,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05102"
+  },
+  {
+    "index": 5103,
+    "seconds": 1.953,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05103"
+  },
+  {
+    "index": 5104,
+    "seconds": 3.134,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05104"
+  },
+  {
+    "index": 5105,
+    "seconds": 2.49,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05105"
+  },
+  {
+    "index": 5106,
+    "seconds": 2.347,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05106"
+  },
+  {
+    "index": 5107,
+    "seconds": 2.719,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05107"
+  },
+  {
+    "index": 5108,
+    "seconds": 3.006,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05108"
+  },
+  {
+    "index": 5109,
+    "seconds": 2.194,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05109"
+  },
+  {
+    "index": 5110,
+    "seconds": 1.715,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05110"
+  },
+  {
+    "index": 5111,
+    "seconds": 2.466,
+    "samples": 4,
+    "width": 960,
+    "name": "frames/THU_05111"
+  }
+]

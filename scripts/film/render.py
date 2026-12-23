@@ -9,12 +9,12 @@ scene.render.use_persistent_data=True
 scene.render.image_settings.color_mode='RGB'
 layer=scene.view_layers[0]
 data=[]
-def render(index,width,samples,name,exr=False):
+def render(index,width,samples,name,exr=False,offset=0):
     scene.frame_set(index+1)
     scene.render.resolution_x=width
     scene.render.resolution_y=width*9//16
     scene.cycles.samples=samples
-    scene.cycles.seed=index
+    scene.cycles.seed=index+offset
     path=folder/name
     path.parent.mkdir(exist_ok=True,parents=True)
     cfg=scene.render.image_settings
@@ -51,6 +51,11 @@ if job=='proof':
     render(2450,640,3,'approach')
     render(3720,640,3,'face')
     render(5100,960,4,'aft')
+elif job=='noise':
+    # Hold the camera still, change only the seed, to isolate sample noise.
+    for samples in [2,8]:
+        for offset in [0,1]:
+            render(5080,640,samples,f'noise/{samples}-{offset}',offset=offset)
 elif job=='hero':
     render(330,3840,int(os.getenv('HERO_SAMPLES','16')),'THUni-4K',True)
 elif job=='clip':

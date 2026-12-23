@@ -1,0 +1,60 @@
+{
+  "pilot": {
+    "triangles": 5040,
+    "primitives": 18,
+    "materials": 15,
+    "withUV": 18,
+    "normal": 0,
+    "emissive": 2,
+    "occlusion": 0
+  },
+  "station": {
+    "triangles": 851642,
+    "primitives": 219,
+    "materials": 88,
+    "withUV": 219,
+    "normal": 11,
+    "emissive": 37,
+    "occlusion": 2
+  },
+  "exrSize": [
+    3840,
+    2160
+  ],
+  "channels": [
+    "ViewLayer.Combined.A",
+    "ViewLayer.Combined.B",
+    "ViewLayer.Combined.G",
+    "ViewLayer.Combined.R",
+    "ViewLayer.Depth.Z",
+    "ViewLayer.DiffCol.B",
+    "ViewLayer.DiffCol.G",
+    "ViewLayer.DiffCol.R",
+    "ViewLayer.Emit.B",
+    "ViewLayer.Emit.G",
+    "ViewLayer.Emit.R",
+    "ViewLayer.GlossCol.B",
+    "ViewLayer.GlossCol.G",
+    "ViewLayer.GlossCol.R",
+    "ViewLayer.Normal.X",
+    "ViewLayer.Normal.Y",
+    "ViewLayer.Normal.Z"
+  ],
+  "sampleComparisonMae": 3.659796167695473,
+  "fixedCameraNoise": {
+    "2": 31.377978130753963,
+    "8": 19.81643129007022
+  },
+  "clip": {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 540,
+    "r_frame_rate": "24/1",
+    "duration": "3.000000",
+    "nb_frames": "72",
+    "first": 5040,
+    "last": 5111,
+    "minGreenChange": 3.015812114197531,
+    "maxGreenChange": 3.207548225308642
+  }
+}

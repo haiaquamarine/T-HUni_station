@@ -1,0 +1,15 @@
+{
+  "blender": "4.3.2",
+  "packedImages": 20,
+  "frames": 5520,
+  "dimensionsXYZm": [
+    25068.0,
+    14996.0947265625,
+    7478.205078125
+  ],
+  "maxEyeErrorM": 0.0,
+  "maxDirectionError": 0.00021051191866428703,
+  "maxVerticalFovErrorDeg": 2.2121228511196023e-06,
+  "maxFocusErrorM": 0.0019507343313307501,
+  "maxShuttleLocalErrorM": 0.0
+}

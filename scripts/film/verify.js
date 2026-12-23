@@ -69,6 +69,20 @@ assert.ok(a.width===b.width && a.height===b.height)
 let sum=0
 for (let i=0;i<a.data.length;i+=4) for(let c=0;c<3;c++) sum+=Math.abs(a.data[i+c]-b.data[i+c])
 output.sampleComparisonMae=sum/(a.width*a.height*3)
+output.fixedCameraNoise={}
+for (const samples of [2,8]) {
+  const [left,right]=[0,1].map(n=>PNG.sync.read(file('noise/'+samples+'-'+n+'.png')))
+  let squared=0,channels=0
+  // Fixed central crop of the ship. Avoid letting the black corners dominate.
+  for (let y=120;y<240;y++) for (let x=200;x<440;x++) {
+    const k=4*(y*left.width+x)
+    for (let c=0;c<3;c++) {
+      squared+=(left.data[k+c]-right.data[k+c])**2
+      channels++
+    }
+  }
+  output.fixedCameraNoise[samples]=Math.sqrt(squared/channels)
+}
 const timings=json('clip-timings')
 const movie=folder+'THUni-Orbit.mp4'
 const {streams:[video]}=JSON.parse(execFileSync(process.env.FFPROBE||'ffprobe',[

@@ -14,7 +14,7 @@ const blender = (script,args,project) => execFileSync(process.env.BLENDER||'blen
 ],{stdio:'inherit'})
 const jobs = process.argv.slice(2)
 mkdirSync(dir,{recursive:true})
-for (const job of jobs.length ? jobs : ['assemble','check','proof','hero','clip','encode','verify']) {
+for (const job of jobs.length ? jobs : ['assemble','check','proof','noise','hero','clip','encode','verify']) {
   if (job==='assemble') blender(job,[])
   else if (job==='check') {
     const clean=mkdtempSync(join(tmpdir(),'thuni-'))
@@ -25,7 +25,7 @@ for (const job of jobs.length ? jobs : ['assemble','check','proof','hero','clip'
     } finally {
       rmSync(clean,{recursive:true,force:true})
     }
-  } else if (['proof','hero','clip'].includes(job)) blender('render',[job],blend)
+  } else if (['proof','noise','hero','clip'].includes(job)) blender('render',[job],blend)
   else if (job==='encode') {
     execFileSync(process.env.FFMPEG||'ffmpeg',[
       '-hide_banner','-loglevel','error','-y','-framerate','24','-start_number',process.env.FIRST_FRAME||'5040',
