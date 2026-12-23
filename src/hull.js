@@ -1,3 +1,4 @@
+import { serviceStrips } from './engineering/armor.js'
 import { radiatorBanks, sockets } from './engineering/layout.js'
 export { sockets } from './engineering/layout.js'
 import { randomSequence } from './core/random.js'
@@ -231,7 +232,17 @@ function engineCowling() {
 }
 
 function fabrication() {
+  const panel = new THREE.Shape()
+  for (const [i, [x, y]] of [[-.48, -.31], [-.40, -.46], [.37, -.46], [.48, -.24],
+    [.48, .30], [.40, .46], [-.36, .46], [-.48, .26]].entries()) {
+    if (i === 0) panel.moveTo(x, y)
+    else panel.lineTo(x, y)
+  }
+  panel.closePath()
   const shapes = {
+    chamfer: new THREE.ExtrudeGeometry(panel, {
+      depth: .78, bevelSegments: 1, bevelSize: .022, bevelThickness: .11,
+    }).center().rotateX(-RIDGE),
     box: new RoundedBoxGeometry(1, 1, 1, 1, .055),
     strip: new THREE.BoxGeometry(1, 1, 1),
     disc: new THREE.CylinderGeometry(.5, .5, 1, 48),
@@ -582,6 +593,7 @@ export function createStation() {
         }
       }
     }
+    serviceStrips(part, m, wrap, side)
     addUtilityBlocks(part, m, wrap, side)
     dock(part, m, dockFrame(side), .88, halo)
     shade(3.49, mirror(-.291), 2.1, .92)
