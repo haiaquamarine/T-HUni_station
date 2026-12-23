@@ -1,0 +1,269 @@
+{
+  "browser": "158.0.8127.0",
+  "runs": [
+    {
+      "readyMs": 12469.099999999627,
+      "firstSubmitMs": 1417,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "gpuTimer": false,
+      "idle": {
+        "seconds": 30.015200000000185,
+        "width": 640,
+        "height": 360,
+        "dpr": 1,
+        "initialHeap": 33848286,
+        "heap": 27571420,
+        "textures": 17,
+        "frames": 0,
+        "fps": 0,
+        "p95Ms": null,
+        "cpuMs": null,
+        "calls": null,
+        "triangles": null,
+        "gpuMs": null
+      },
+      "orbit": {
+        "seconds": 31.170299999999813,
+        "width": 640,
+        "height": 360,
+        "dpr": 1,
+        "initialHeap": 27734512,
+        "heap": 28007180,
+        "textures": 17,
+        "frames": 18,
+        "fps": 0.5774727865949352,
+        "p95Ms": 2128.2000000001863,
+        "cpuMs": 6.9777777777570815,
+        "calls": 218,
+        "triangles": 607884,
+        "gpuMs": null
+      },
+      "film": {
+        "seconds": 30.62539999999944,
+        "width": 640,
+        "height": 360,
+        "dpr": 1,
+        "initialHeap": 28637528,
+        "heap": 30033091,
+        "textures": 17,
+        "frames": 26,
+        "fps": 0.8489685032685442,
+        "p95Ms": 1470.0999999996275,
+        "cpuMs": 21.63846153837557,
+        "calls": 151.3846153846154,
+        "triangles": 314662.3076923077,
+        "gpuMs": null
+      }
+    },
+    {
+      "readyMs": 10961.799999999814,
+      "firstSubmitMs": 1850.7999999998137,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "gpuTimer": false,
+      "idle": {
+        "seconds": 30.006099999999627,
+        "width": 640,
+        "height": 360,
+        "dpr": 1,
+        "initialHeap": 31768070,
+        "heap": 27601908,
+        "textures": 17,
+        "frames": 0,
+        "fps": 0,
+        "p95Ms": null,
+        "cpuMs": null,
+        "calls": null,
+        "triangles": null,
+        "gpuMs": null
+      },
+      "orbit": {
+        "seconds": 31.3475,
+        "width": 640,
+        "height": 360,
+        "dpr": 1,
+        "initialHeap": 27788256,
+        "heap": 28199024,
+        "textures": 17,
+        "frames": 19,
+        "fps": 0.6061089401068666,
+        "p95Ms": 1969.7000000001863,
+        "cpuMs": 7.836842105380799,
+        "calls": 218,
+        "triangles": 607884,
+        "gpuMs": null
+      },
+      "film": {
+        "seconds": 30.085399999999442,
+        "width": 640,
+        "height": 360,
+        "dpr": 1,
+        "initialHeap": 30011984,
+        "heap": 30110019,
+        "textures": 17,
+        "frames": 26,
+        "fps": 0.864206558663022,
+        "p95Ms": 1741.199999999255,
+        "cpuMs": 25.092307692357842,
+        "calls": 155.76923076923077,
+        "triangles": 313409.23076923075,
+        "gpuMs": null
+      }
+    },
+    {
+      "readyMs": 10359.599999999627,
+      "firstSubmitMs": 2245.7999999998137,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "gpuTimer": false,
+      "idle": {
+        "seconds": 30.0155,
+        "width": 640,
+        "height": 360,
+        "dpr": 1,
+        "initialHeap": 33664086,
+        "heap": 27496644,
+        "textures": 17,
+        "frames": 0,
+        "fps": 0,
+        "p95Ms": null,
+        "cpuMs": null,
+        "calls": null,
+        "triangles": null,
+        "gpuMs": null
+      },
+      "orbit": {
+        "seconds": 30.664,
+        "width": 640,
+        "height": 360,
+        "dpr": 1,
+        "initialHeap": 27654704,
+        "heap": 28535872,
+        "textures": 17,
+        "frames": 22,
+        "fps": 0.7174536916253587,
+        "p95Ms": 1691.6000000005588,
+        "cpuMs": 7.4499999999746,
+        "calls": 218,
+        "triangles": 607884,
+        "gpuMs": null
+      },
+      "film": {
+        "seconds": 30.280099999999628,
+        "width": 640,
+        "height": 360,
+        "dpr": 1,
+        "initialHeap": 30079032,
+        "heap": 29786519,
+        "textures": 18,
+        "frames": 30,
+        "fps": 0.9907497002982278,
+        "p95Ms": 1323,
+        "cpuMs": 16.19666666671013,
+        "calls": 151.06666666666666,
+        "triangles": 311630.2,
+        "gpuMs": null
+      }
+    }
+  ],
+  "cycles": [
+    {
+      "view": "deck",
+      "heap": 29491965,
+      "textures": 21
+    },
+    {
+      "view": "overview",
+      "heap": 30127525,
+      "textures": 17
+    },
+    {
+      "view": "deck",
+      "heap": 30381137,
+      "textures": 20
+    },
+    {
+      "view": "overview",
+      "heap": 29869349,
+      "textures": 17
+    },
+    {
+      "view": "deck",
+      "heap": 30137705,
+      "textures": 20
+    },
+    {
+      "view": "overview",
+      "heap": 30456977,
+      "textures": 17
+    },
+    {
+      "view": "deck",
+      "heap": 29840101,
+      "textures": 20
+    },
+    {
+      "view": "overview",
+      "heap": 30232941,
+      "textures": 17
+    },
+    {
+      "view": "deck",
+      "heap": 30490821,
+      "textures": 20
+    },
+    {
+      "view": "overview",
+      "heap": 30009953,
+      "textures": 17
+    },
+    {
+      "view": "deck",
+      "heap": 30253809,
+      "textures": 20
+    },
+    {
+      "view": "overview",
+      "heap": 30572981,
+      "textures": 17
+    },
+    {
+      "view": "deck",
+      "heap": 29942885,
+      "textures": 20
+    },
+    {
+      "view": "overview",
+      "heap": 30262501,
+      "textures": 17
+    },
+    {
+      "view": "deck",
+      "heap": 28420375,
+      "textures": 20
+    },
+    {
+      "view": "overview",
+      "heap": 28739957,
+      "textures": 17
+    },
+    {
+      "view": "deck",
+      "heap": 28986457,
+      "textures": 20
+    },
+    {
+      "view": "overview",
+      "heap": 28329773,
+      "textures": 17
+    },
+    {
+      "view": "deck",
+      "heap": 28573397,
+      "textures": 20
+    },
+    {
+      "view": "overview",
+      "heap": 28895329,
+      "textures": 17
+    }
+  ]
+}

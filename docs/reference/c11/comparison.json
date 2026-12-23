@@ -1,0 +1,59 @@
+{
+  "browser": "158.0.8127.0",
+  "results": {
+    "overview": {
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "top": {
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "side": {
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "bow": {
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "stern": {
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "flank": {
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "underside": {
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "deck": {
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    },
+    "face": {
+      "different": 0,
+      "ratio": 0,
+      "mae": 0,
+      "pass": true
+    }
+  }
+}
