@@ -1,5 +1,7 @@
 # T-HUni Station · Mk.II Cinematic
 
+**[Hướng dẫn sử dụng T-HUni Mk.II Cinematic](docs/HUONG_DAN_SU_DUNG.md)** · 13 bài thực hành từ điều khiển tàu, vận hành sân đỗ và thử sự cố động cơ đến chụp ảnh 4K và xuất phim bằng Blender.
+
 **Đã triển khai C0–C12, còn chờ nghiệm thu hiệu năng trên thiết bị thật.** Xem [cách dùng Mk.II](docs/MKII.md) để thử tám chế độ sáng, mô phỏng động cơ, sân đỗ và chín cảnh phim. [Các giới hạn nghiệm thu](docs/TECHNICAL_LIMITATIONS.md) được theo dõi riêng. [Hướng dẫn C11–C12](docs/PRODUCTION.md) giải thích bốn lựa chọn chi tiết, cách tạo HTML chạy ngoại tuyến, xuất GLB, mở Blender và dựng ảnh hoặc phim. Xem [ảnh Cycles UHD](docs/reference/c12/THUni-4K.webp) và [phim thử 3 giây](docs/reference/c12/preview.mp4).
 
 [Hướng dẫn C0–C12](docs/CINEMATIC_ROADMAP.md) · [Checklist và kết quả](docs/PROGRESS.md) · [9 góc Mk.II](docs/reference/c10) · [Mốc gốc C0](docs/DESIGN_SPEC.md) · [Chạy kiểm thử](docs/TESTING.md) · [Giới hạn](docs/TECHNICAL_LIMITATIONS.md)
