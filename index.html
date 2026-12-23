@@ -11,13 +11,18 @@
   <body>
     <header class="masthead">
       <div class="identity">
-        <span class="insignia" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div><div class="brand">T-HUni <span>Station</span></div><p>Tàu định cư · Mô hình ngoại thất</p></div>
+        <svg class="insignia" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+          <circle cx="28" cy="28" r="20" opacity=".55"/>
+          <ellipse cx="28" cy="28" rx="27" ry="9" transform="rotate(-28 28 28)"/>
+          <path d="m12 37 22-24-2 14 11 4-31 6Z" fill="currentColor" stroke-linejoin="round"/>
+          <circle cx="43" cy="14" r="3" fill="currentColor" stroke="none"/>
+        </svg>
+        <div><div class="brand">T-HUni <span>Station</span></div><p>Tàu định cư liên sao</p></div>
       </div>
-      <div class="measurements" aria-label="Kích thước thiết kế">
+      <div class="measurements" aria-label="Kích thước xấp xỉ, kể cả ăng-ten">
         <div><span>DÀI</span><strong>25<span> km</span></strong></div>
         <div><span>RỘNG</span><strong>15<span> km</span></strong></div>
-        <div><span>CAO</span><strong>10<span> km</span></strong></div>
+        <div><span>CAO</span><strong>7,5<span> km</span></strong></div>
       </div>
     </header>
     <main class="workspace">
@@ -31,10 +36,13 @@
         <div class="viewport-actions" aria-label="Điều khiển khung nhìn">
           <button id="zoom-in" aria-label="Phóng to" title="Phóng to">+</button>
           <button id="zoom-out" aria-label="Thu nhỏ" title="Thu nhỏ">−</button>
+          <button id="capture" title="Lưu ảnh PNG" aria-label="Lưu ảnh PNG">
+            <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
           <button id="fullscreen" aria-label="Toàn màn hình" title="Toàn màn hình"><span class="expand-icon" aria-hidden="true"></span></button>
         </div>
         <div class="canvas-bottom">
-          <div class="interaction"><span>Kéo để xoay</span><span>Cuộn để thu phóng</span></div>
+          <button id="orbit" aria-pressed="false"><span class="play-icon" aria-hidden="true"></span><span>Bay quanh tàu</span></button>
           <div class="distance" aria-label="Khoảng cách camera tới điểm nhìn"><span></span><output id="camera-distance">—</output></div>
         </div>
         <p id="status" role="status">Đang dựng ngoại thất…</p>
@@ -42,7 +50,7 @@
       <aside class="sidebar" aria-label="Các góc quan sát">
         <div class="sidebar-intro">
           <h1>Góc quan sát</h1>
-          <p>Chọn một góc nhìn, sau đó kéo để khám phá quanh tàu.</p>
+          <p>Kéo để xoay, cuộn hoặc chụm hai ngón để thu phóng.</p>
         </div>
         <div class="views" role="group" aria-label="Góc nhìn ngoại thất">
           <button data-view="overview" aria-pressed="true"><span class="view-icon overview-icon" aria-hidden="true"></span><span>Toàn cảnh</span></button>
@@ -50,11 +58,20 @@
           <button data-view="side" aria-pressed="false"><span class="view-icon side-icon" aria-hidden="true"></span><span>Nhìn ngang</span></button>
           <button data-view="bow" aria-pressed="false"><span class="view-icon bow-icon" aria-hidden="true"></span><span>Mũi &amp; chỉ huy</span></button>
           <button data-view="stern" aria-pressed="false"><span class="view-icon stern-icon" aria-hidden="true"></span><span>Đuôi &amp; động cơ</span></button>
+          <button data-view="flank" aria-pressed="false"><span class="view-icon deck-icon" aria-hidden="true"></span><span>Khoang tiếp nhận</span></button>
           <button data-view="underside" aria-pressed="false"><span class="view-icon underside-icon" aria-hidden="true"></span><span>Nhìn từ dưới</span></button>
+        </div>
+        <div class="drive">
+          <label for="power">Lực đẩy <output id="percent" for="power">42%</output></label>
+          <input id="power" type="range" min="0" max="100" value="42">
+          <div class="telemetry"><span>Δv sau 1 giờ</span><output id="delta" for="power"></output></div>
+          <details><summary>Giả định mô phỏng</summary>
+            <p>Khối lượng cố định 10¹⁴ kg. Mỗi vòi trong 24 vòi tạo tối đa 10 MN, nghiêng đối xứng 4,57°. Δv là độ tăng vận tốc dọc thân nếu giữ mức này một giờ trong chân không, bỏ qua hấp dẫn.</p>
+          </details>
         </div>
         <div class="close-views">
           <h2>Sàn bảo trì</h2>
-          <p class="zoom-hint">Chọn mốc trên tàu, rồi cuộn hoặc tách hai ngón để nhìn gần.</p>
+          <button type="button" id="pin" aria-pressed="false">Hiện mốc người trên tàu</button>
           <div class="views" role="group" aria-label="Góc nhìn sàn bảo trì">
             <button data-view="deck" aria-pressed="false"><span class="view-icon deck-icon" aria-hidden="true"></span><span>Tầm người</span></button>
             <button data-view="face" aria-pressed="false"><span class="view-icon face-icon" aria-hidden="true"></span><span>Cận khuôn mặt</span></button>
@@ -64,8 +81,8 @@
       </aside>
     </main>
     <footer class="site-footer">
-      <span>Điểm tham chiếu · người 1,8 m</span>
-      <a href="https://github.com/haiaquamarine/T-HUni_station" rel="noreferrer" target="_blank">Mã nguồn trên GitHub</a>
+      <span>Mốc tỷ lệ · người cao 1,8 m</span>
+      <a href="https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-cinematic" rel="noreferrer" target="_blank">Mã nguồn trên GitHub</a>
     </footer>
   </body>
 </html>

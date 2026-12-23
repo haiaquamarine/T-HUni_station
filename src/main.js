@@ -1,8 +1,9 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { createStation, hullFrame, randomSequence } from './hull.js'
+import { createStation, randomSequence } from './hull.js'
 import { createMaintenancePlatform } from './maintenance.js'
+import { burn } from './propulsion.js'
 import './style.css'
 
 const host = document.querySelector('#canvas-host')
@@ -31,7 +32,7 @@ function start() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7))
   renderer.setClearColor(0x080e1c, 0)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.13
+  renderer.toneMappingExposure = 1.01
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
@@ -43,15 +44,15 @@ function start() {
   const scene = new THREE.Scene()
   const room = new RoomEnvironment()
   const pmrem = new THREE.PMREMGenerator(renderer)
-  const reflection = pmrem.fromScene(room, .125)
+  const reflection = pmrem.fromScene(room, .034)
   scene.environment = reflection.texture
-  scene.environmentIntensity = .44
+  scene.environmentIntensity = .215
   scene.environmentRotation.y = .83
   pmrem.dispose()
   room.dispose()
 
-  const key = new THREE.DirectionalLight(0xffebd6, 4.85)
-  key.position.set(-28, 31, 16)
+  const key = new THREE.DirectionalLight(0xffeadc, 4.35)
+  key.position.set(-33, 21, -9)
   key.target.position.set(0, 1.7, 0)
   key.castShadow = true
   Object.assign(key.shadow.camera, { left: -17, right: 17, top: 14, bottom: -14, near: 12, far: 70 })
@@ -61,21 +62,19 @@ function start() {
   key.shadow.normalBias = .018
   key.shadow.radius = 2.5
 
-  const fill = new THREE.DirectionalLight(0xb8c6d2, 1.30)
+  const fill = new THREE.DirectionalLight(0xd8def1, .77)
   fill.position.set(13, 14, 19)
-  const rim = new THREE.DirectionalLight(0xc6dbf1, 1.42)
+  const rim = new THREE.DirectionalLight(0xdbeaff, .97)
   rim.position.set(18, 7, -26)
-  scene.add(key, key.target, fill, rim, new THREE.HemisphereLight(0xb3bdc9, 0x46454c, .46))
+  scene.add(key, key.target, fill, rim, new THREE.HemisphereLight(0xb3bdc9, 0x989298, .64))
 
-  const station = createStation()
+  const { station, setDrive } = createStation()
   station.traverse((object) => {
     if (!object.isMesh || !object.material.isMeshStandardMaterial) return
     object.castShadow = true
     object.receiveShadow = true
   })
   scene.add(station, createStars())
-  const pulses = createPulses()
-  scene.add(...pulses.map(({ line }) => line))
   const deck = createMaintenancePlatform()
   scene.add(deck.group, deck.localLight, deck.localLight.target)
   deck.localLight.visible = false
@@ -105,6 +104,66 @@ function start() {
   let isTour = false
   let faceReady = false
   let sceneReady = false
+  let dirty = true
+  let lastTime = 0
+  let manualCamera = false
+  const orbit = document.querySelector('#orbit')
+  const pin = document.querySelector('#pin')
+  const throttle = document.querySelector('#power')
+  function applyPower() {
+    const power = throttle.valueAsNumber / 100
+    setDrive(power)
+    const { deltaV } = burn(power, 3600)
+    document.querySelector('#percent').textContent = throttle.value + '%'
+    document.querySelector('#delta').textContent = (1000 * deltaV).toLocaleString('vi-VN',
+      { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + ' mm/s'
+    dirty = true
+  }
+  throttle.addEventListener('input', applyPower)
+  applyPower()
+  function setOrbit(active) {
+    controls.autoRotate = active
+    controls.autoRotateSpeed = .48
+    orbit.classList.toggle('is-playing', active)
+    orbit.setAttribute('aria-pressed', String(active))
+    orbit.lastElementChild.textContent = active ? 'Dừng bay' : 'Bay quanh tàu'
+    dirty = true
+  }
+  orbit.addEventListener('click', () => {
+    if (!controls.autoRotate) {
+      select('overview', 0)
+      manualCamera = true
+    }
+    setOrbit(!controls.autoRotate)
+  })
+  pin.addEventListener('click', () => {
+    const active = pin.getAttribute('aria-pressed') !== 'true'
+    pin.setAttribute('aria-pressed', String(active))
+    pin.textContent = active ? 'Ẩn mốc người trên tàu' : 'Hiện mốc người trên tàu'
+    if (active) select('overview', 0)
+    dirty = true
+  })
+  document.querySelector('#capture').addEventListener('click', () => {
+    // Compose an opaque still before the WebGL drawing buffer is released.
+    const canvas = document.createElement('canvas')
+    const source = renderer.domElement
+    canvas.width = source.width
+    canvas.height = source.height
+    const context = canvas.getContext('2d')
+    context.fillStyle = '#0b0c10'
+    context.fillRect(0, 0, canvas.width, canvas.height)
+    renderer.render(scene, camera)
+    context.drawImage(source, 0, 0)
+    canvas.toBlob(blob => {
+      if (!blob) return
+      const link = document.createElement('a')
+      link.download = 'T-HUni-' + currentView + '.png'
+      link.href = URL.createObjectURL(blob)
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+    })
+  })
+  controls.addEventListener('change', () => { dirty = true })
   let warning = ''
 
   deck.scannedHead.then(() => {
@@ -123,7 +182,7 @@ function start() {
   tourButton.disabled = true
 
   function fit(direction, target, distance, fov = defaultFov) {
-    const radius = distance * Math.max(.92, 1.40 / camera.aspect)
+    const radius = distance * Math.max(.86, 1.65 / camera.aspect)
     return {
       target, position: target.clone().addScaledVector(direction.normalize(), radius),
       nearLimit: Math.min(13, distance * .50), farLimit: Math.max(150, radius * 1.4), fov, title: '',
@@ -137,13 +196,13 @@ function start() {
   }
 
   function preset(name) {
-    const center = new THREE.Vector3(.37, 1.20, 0)
+    const center = new THREE.Vector3(0, .9, 0)
     switch (name) {
-      case 'top': return { ...fit(new THREE.Vector3(0, 1, .00001), center, 75, 17), title: 'Nhìn từ trên' }
-      case 'side': return { ...fit(new THREE.Vector3(0, 0, 1), center, 74, 17), title: 'Nhìn ngang' }
+      case 'top': return { ...fit(new THREE.Vector3(.029, 1, .93), new THREE.Vector3(0, .07, 0), Math.max(58, camera.aspect * 32.7), 17), title: 'Nhìn từ trên' }
+      case 'side': return { ...fit(new THREE.Vector3(0, 0, 1), center, 57, 17), title: 'Nhìn ngang' }
       case 'bow': return { ...fit(new THREE.Vector3(-.94, .48, .85), new THREE.Vector3(-5, 2.0, .75), 25), title: 'Mũi & chỉ huy' }
-      case 'stern': return { ...fit(new THREE.Vector3(1, .12, .96), new THREE.Vector3(6.4, .9, 0), 25), title: 'Đuôi & động cơ' }
-      case 'underside': return { ...fit(new THREE.Vector3(.75, -.76, 1.05), new THREE.Vector3(1, -.05, 0), 36), title: 'Nhìn từ dưới' }
+      case 'stern': return { ...fit(new THREE.Vector3(1.4, .08, .76), new THREE.Vector3(6.4, .6, 0), 25, 29), title: 'Đuôi & động cơ' }
+      case 'underside': return { ...fit(new THREE.Vector3(.86, -.29, 1.05), new THREE.Vector3(2.41, .48, 0), 35, 25), title: 'Nhìn từ dưới' }
       case 'person': return {
         target: deck.faceTarget, position: camera.position.clone(), nearLimit: minimumPersonDistance,
         farLimit: Math.max(160, camera.position.distanceTo(deck.faceTarget)), fov: camera.fov,
@@ -157,10 +216,10 @@ function start() {
         target: deck.faceTarget, position: deck.facePosition, nearLimit: .000235, farLimit: .025, title: 'Cận khuôn mặt',
       }
       case 'flank': return {
-        target: deck.group.position.clone(), position: deck.group.position.clone().add(new THREE.Vector3(.92, .57, 2.35)),
-        nearLimit: .35, farLimit: 44, title: 'Sườn tàu',
+        ...fit(new THREE.Vector3(.24, .11, 1), deck.group.position.clone().add(new THREE.Vector3(.07, .27, -.41)), 3.24, 36),
+        nearLimit: .35, farLimit: 44, title: 'Khoang tiếp nhận',
       }
-      default: return { ...fit(new THREE.Vector3(.19, .22, 1), center, 32), title: 'Toàn cảnh' }
+      default: return { ...fit(new THREE.Vector3(-.49, .31, 1), new THREE.Vector3(-1.05, .91, 0), 38, 25), title: 'Toàn cảnh' }
     }
   }
 
@@ -172,6 +231,15 @@ function start() {
   function select(name, duration = 950, fromTour = false) {
     if (!fromTour) stopTour()
     if (name === 'face' && !faceReady) return
+    if (controls.autoRotate) {
+      // Consume residual damping before positioning the camera at metre scale.
+      controls.autoRotate = false
+      controls.enableDamping = false
+      controls.update()
+      controls.enableDamping = true
+    }
+    setOrbit(false)
+    manualCamera = name === 'person'
     currentView = name
     const shot = preset(name)
     const personView = shot.target === deck.faceTarget
@@ -234,6 +302,8 @@ function start() {
   }
 
   function cancelMotion() {
+    setOrbit(false)
+    manualCamera = true
     if (transition) {
       transition = null
       const shot = preset(currentView)
@@ -314,17 +384,18 @@ function start() {
   function keepSize(initial = false) {
     const width = Math.max(host.clientWidth, 1)
     const height = Math.max(host.clientHeight, 1)
+    dirty = true
     camera.aspect = width / height
     renderer.setSize(width, height, false)
     camera.updateProjectionMatrix()
-    if (initial) select('overview', 0)
+    if (initial || (!manualCamera && !transition && !isTour)) select(currentView, 0)
   }
   keepSize(true)
 
   const temp = new THREE.Vector3()
   const q = new THREE.Quaternion()
   function positionPersonMarker() {
-    if (transition || isTour || ['person', 'deck', 'face'].includes(currentView)) {
+    if (pin.getAttribute('aria-pressed') !== 'true' || transition || isTour || ['person', 'deck', 'face'].includes(currentView)) {
       personMarker.hidden = true
       return
     }
@@ -371,21 +442,18 @@ function start() {
         transition = null
       }
     }
-    controls.update()
+    controls.update(Math.max(0, Math.min((now - lastTime) / 1000, .15)))
     const radius = camera.position.distanceTo(controls.target)
+    const farPlane = Math.max(400, radius + 220)
     const nearPlane = THREE.MathUtils.clamp(radius * .002, .000015, .12)
-    if (camera.near !== nearPlane) {
+    if (camera.near !== nearPlane || camera.far !== farPlane) {
+      camera.far = farPlane
       camera.near = nearPlane
       camera.updateProjectionMatrix()
     }
     const distanceFromDeck = camera.position.distanceTo(deck.group.position)
     deck.group.visible = distanceFromDeck < 1.6
     deck.localLight.visible = distanceFromDeck < .11
-    for (const { line, offset } of pulses) {
-      const beam = reducedMotion.matches ? 0 : Math.pow(Math.max(0, Math.sin(now * .0024 + offset)), 17)
-      line.visible = radius > .4 && beam > .08
-      line.material.opacity = beam * .57
-    }
     const text = radius >= 1
       ? radius.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' km'
       : (radius * 1000).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' m'
@@ -404,13 +472,18 @@ function start() {
     status.hidden = false
   })
   renderer.domElement.addEventListener('webglcontextrestored', () => {
+    dirty = true
     renderer.shadowMap.needsUpdate = true
     status.textContent = warning
     status.hidden = !warning
     frame = requestAnimationFrame(tick)
   })
   function tick(now) {
-    render(now)
+    if (dirty || transition || isTour || controls.autoRotate) {
+      dirty = false
+      render(now)
+    }
+    lastTime = now
     if (!sceneReady) {
       sceneReady = true
       status.hidden = !warning
@@ -439,20 +512,4 @@ function createStars() {
   return new THREE.Points(geometry, new THREE.PointsMaterial({
     size: .9, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: .59,
   }))
-}
-
-function createPulses() {
-  const emitters = [[-8.7, .34, 1.1], [-8.59, Math.PI - .34, 3.3], [.3, -.36, .5]]
-  return emitters.map(([x, angle, offset]) => {
-    const frame = hullFrame(x, angle)
-    const origin = frame.position.clone().addScaledVector(frame.normal, .13)
-    const endpoint = origin.clone().addScaledVector(frame.normal, 4.5)
-    endpoint.x -= 3.1
-    endpoint.y += .38
-    const geometry = new THREE.BufferGeometry().setFromPoints([origin, endpoint])
-    const material = new THREE.LineBasicMaterial({
-      color: 0x94d9ff, transparent: true, depthWrite: false, opacity: 0,
-    })
-    return { line: new THREE.Line(geometry, material), offset }
-  })
 }

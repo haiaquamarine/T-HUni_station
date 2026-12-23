@@ -1,3 +1,5 @@
+import { engineCant, nozzleOffsets } from './propulsion.js'
+import { habitat, radiator, dock, cargoWell } from './shipyards.js'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -5,27 +7,28 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 // Positions and dimensions are in kilometers. Positive X points toward the stern.
 // Each station gives X, half-beam at the armor belt, and height above and below it.
 const stations = [
-  [-12.49, .72, .38, .24], [-12.475, 1.01, .53, .335], [-12.422, 1.26, .68, .43],
-  [-12.31, 1.45, .80, .51], [-12.09, 1.65, .94, .59], [-11.66, 1.92, 1.11, .70],
-  [-10.85, 2.30, 1.36, .82], [-8.70, 3.08, 2.15, 1.15],
-  [-6.40, 3.88, 2.95, 1.43], [-3.10, 4.95, 3.95, 1.69], [.50, 6.28, 4.47, 1.91],
-  [3.20, 7.095, 4.47, 1.97], [4.95, 6.885, 4.39, 1.96], [7.70, 5.96, 3.67, 1.69],
-  [9.50, 4.75, 2.88, 1.40], [11.40, 3.37, 1.78, .91],
-  [12.16, 2.39, 1.07, .52], [12.49, 1.77, .61, .30],
+  [-12.49, .27, .12, .11], [-12.42, .55, .21, .19],
+  [-12.15, .98, .36, .32], [-11.40, 1.64, .61, .53],
+  [-9.50, 2.84, 1.13, .99], [-7, 4.00, 1.92, 1.41],
+  [-4.5, 5.06, 2.64, 1.70], [-1, 6.18, 3.12, 1.89],
+  [2.75, 7.02, 3.24, 1.98], [4.7, 7.32, 3.17, 1.97],
+  [5.95, 7.24, 3.04, 1.87], [7.62, 6.56, 2.76, 1.69],
+  [9.45, 5.17, 2.22, 1.43], [11.18, 3.38, 1.52, 1.10],
+  [12.1, 2.01, .93, .78], [12.44, .94, .51, .48], [12.49, .58, .34, .33],
 ]
 
 const TAU = Math.PI * 2
 const RIDGE = Math.PI / 2
 
-// From the sidewall to the ridge, the section has straight armor faces with
-// small rounded transitions at their joins. The belly has a much flatter keel.
+// A narrow equatorial trench separates the armored shoulders from the keel.
 const dorsalSection = [
-  [0, 0, 1], [.14, .15, 1], [.30, .28, .963],
-  [.92, .82, .46], [1.14, 1, .25], [RIDGE, 1, 0],
+  [0, 0, .989], [.039, .052, .992], [.063, .072, 1], [.15, .178, .989],
+  [.38, .438, .86], [.64, .693, .666], [.96, .891, .42],
+  [1.24, .986, .207], [RIDGE, 1, 0],
 ]
 const ventralSection = [
-  [0, 0, 1], [.20, .22, .997], [.53, .62, .868],
-  [.92, .94, .60], [1.13, 1, .36], [RIDGE, 1, 0],
+  [0, 0, .989], [.06, .083, .992], [.096, .112, 1], [.31, .407, .961],
+  [.58, .724, .775], [.95, .934, .516], [1.27, .99, .256], [RIDGE, 1, 0],
 ]
 
 const axisX = new THREE.Vector3(1, 0, 0)
@@ -74,10 +77,10 @@ export function hullPoint(x, angle) {
   const sine = Math.sin(angle)
   const quarterAngle = Math.atan2(Math.abs(sine), Math.abs(cosine))
   const section = sine >= 0 ? dorsalSection : ventralSection
-  const rise = sampleProfile(stations, x, sine >= 0 ? 2 : 3, .38)
-  const beam = sampleProfile(stations, x, 1, .28)
+  const rise = sampleProfile(stations, x, sine >= 0 ? 2 : 3, .91)
+  const beam = .945 * sampleProfile(stations, x, 1, .88)
   const y = Math.sign(sine) * rise * sampleProfile(section, quarterAngle, 1, .048)
-  const z = Math.sign(cosine) * beam * sampleProfile(section, quarterAngle, 2, .048)
+  const z = Math.sign(cosine) * beam * sampleProfile(section, quarterAngle, 2, .09)
   return new THREE.Vector3(x, y, z)
 }
 
@@ -164,7 +167,8 @@ function drawingSurface(width, height) {
 
 function surfaceTexture(context, color = false) {
   const texture = new THREE.CanvasTexture(context.canvas)
-  texture.anisotropy = 8
+  texture.anisotropy = 4
+  texture.wrapT = THREE.RepeatWrapping
   if (color) texture.colorSpace = THREE.SRGBColorSpace
   return texture
 }
@@ -189,21 +193,21 @@ function createArmorMaps() {
   roughness.fillStyle = '#dbdbdb'
   roughness.fillRect(0, 0, width, height)
 
-  const rows = 46
+  const rows = 94
   for (let row = 0; row < rows; row++) {
     const top = row * height / rows
     const rowHeight = height / rows
     let left = -124 * random()
     while (left < width) {
-      const plateWidth = 43 + (random() ** .79) * 193
+      const plateWidth = 21 + (random() ** .79) * 98
       const replaced = random() < .17
-      const tone = (replaced ? 102 : 132) + 27 * (random() - .36)
+      const tone = (replaced ? 105 : 119) + 19 * (random() - .36)
       const tint = Math.floor(random() * 8) - 3
-      const sheen = (replaced ? 168 : 114) + 66 * random()
-      const x = left + 1.2
-      const y = top + 1.2
-      const w = plateWidth - 2.4
-      const h = rowHeight - 2.4
+      const sheen = (replaced ? 173 : 152) + 43 * random()
+      const x = left + 0.55
+      const y = top + .55
+      const w = plateWidth - 1.1
+      const h = rowHeight - 1.1
       const wash = color.createLinearGradient(x, y, x + w * .7, y + h)
       wash.addColorStop(0, steelTone(tone + 13, tint))
       wash.addColorStop(.36, steelTone(tone + 3, tint))
@@ -216,12 +220,12 @@ function createArmorMaps() {
       roughness.fillStyle = steelTone(sheen)
       roughness.fillRect(x, y, w, h)
       color.fillStyle = steelTone(tone + 27, tint)
-      color.fillRect(x + 1, y + 1, w - 2, 1)
+      color.fillRect(x + 1, y + 1, w - 2, .65)
       color.fillStyle = '#23232966'
       color.fillRect(x + 1, y + h - 2, w - 2, 1.4)
 
       // Scuffed edges and brushing run mostly aft, with dark deposits in seams.
-      for (let j = 0; j < 30; j++) {
+      for (let j = 0; j < 12; j++) {
         const inset = j % 3 === 0 ? 2 + 7 * random() : 2 + (h - 4) * random()
         const start = x + 2 + (w - 5) * random()
         const length = Math.min(x + w - start - 1, 1 + random() ** 2 * w * .45)
@@ -256,10 +260,31 @@ function createArmorMaps() {
         color.fillStyle = steelTone(tone + 21, tint)
         color.fillRect(repairX + 2, y + 9, repairW - 4, .85)
       }
+      // Recessed access panels, radiator fins and painted inspection tabs.
+      if (random() < .24) {
+        const start = x + w * .52
+        color.fillStyle = '#292932'
+        color.fillRect(start, y + 4, w * .36, 7)
+        relief.fillStyle = '#555'
+        relief.fillRect(start, y + 4, w * .36, 7)
+        color.fillStyle = steelTone(tone - 18)
+        for (let i = 1; i < w * .36; i += 2) color.fillRect(start + i, y + 4, .9, 6)
+      }
+      if (random() < .1) {
+        color.fillStyle = '#cea577'
+        color.fillRect(x + 3, y + 2, w * .3, 1.5)
+      }
       left += plateWidth
     }
   }
 
+  // Fine grain breaks up specular highlights without a repeating image tile.
+  const grain = color.getImageData(0, 0, width, height)
+  for (let i = 0; i < grain.data.length; i += 4) {
+    const grainValue = (random() - .5) * 27
+    for (let c = 0; c < 3; c++) grain.data[i + c] += grainValue
+  }
+  color.putImageData(grain, 0, 0)
   return {
     map: surfaceTexture(color, true),
     bumpMap: surfaceTexture(relief),
@@ -323,7 +348,7 @@ function materialPalette() {
   const metal = (name, color, metalness, roughness = .88) => new THREE.MeshStandardMaterial({
     ...finish, name, color, metalness, roughness, bumpScale: .008,
   })
-  const light = (color) => new THREE.MeshBasicMaterial({ color })
+  const light = (color) => new THREE.MeshBasicMaterial({ color, toneMapped: false })
   return {
     armor: metal('Armored steel', 0x9d9e9c, .86),
     casing: metal('Oxidized casings', 0x747570, .75, .97),
@@ -333,6 +358,8 @@ function materialPalette() {
     glass: new THREE.MeshStandardMaterial({ color: 0x192a32, roughness: .24, metalness: .62, name: 'Tinted windows' }),
     rust: metal('Warm accent metal', 0x9f7556, .65, 1),
     white: light(0xd9e6eb), cyan: light(0x72c7df), warm: light(0xffb56e),
+    brass: metal('Anodized titanium', 0xc09a71, .76),
+    dim: light(0xbd854c),
     red: light(0xf47464), hot: light(0xc0e9f3),
   }
 }
@@ -381,12 +408,13 @@ function engineCowling() {
 
 function fabrication() {
   const shapes = {
-    box: new RoundedBoxGeometry(1, 1, 1, 2, .037),
+    box: new RoundedBoxGeometry(1, 1, 1, 1, .055),
     strip: new THREE.BoxGeometry(1, 1, 1),
-    disc: new THREE.CylinderGeometry(.5, .5, 1, 18),
-    collar: new THREE.CylinderGeometry(.43, .5, 1, 18),
+    disc: new THREE.CylinderGeometry(.5, .5, 1, 48),
+    collar: new THREE.CylinderGeometry(.43, .5, 1, 48),
     sphere: new THREE.SphereGeometry(.5, 16, 10),
     pipe: new THREE.CylinderGeometry(.5, .5, 1, 10),
+    cap: new THREE.SphereGeometry(.5, 48, 12, 0, TAU, 0, RIDGE),
     cowling: engineCowling(),
     nozzle: new THREE.CylinderGeometry(.5, .38, 1, 24, 1, true),
     ring: new THREE.TorusGeometry(.443, .057, 8, 24).rotateX(Math.PI / 2),
@@ -417,154 +445,13 @@ function fabrication() {
   }
 }
 
-function addTower(part, m, frame, size, height, variant) {
-  const add = (shape, material, x, y, z, sx, sy, sz, rotation) =>
-    part(frame, shape, material, x, y, z, sx * size, sy * height, sz * size, rotation)
-  add('box', m.gunmetal, 0, -.03, 0, 1.36, .24, 1.11)
-  add('collar', m.casing, 0, .15 * height, 0, 1.18, .33, .96)
-  add('disc', m.gunmetal, 0, .37 * height, 0, .98, .13, .79)
-  add('disc', m.glass, 0, .56 * height, 0, 1.08, .25, .88)
-  add('collar', m.armor, 0, .79 * height, 0, 1.23, .24, .97)
-  add(variant === 1 ? 'sphere' : 'collar', m.bright, 0, .92 * height, 0, .68, .24, .62)
-  for (let j = 0; j < 24; j++) {
-    const angle = j * TAU / 24
-    const rotation = new THREE.Quaternion().setFromAxisAngle(axisY, -angle)
-    add('strip', j % 5 === 0 ? m.white : m.warm, Math.cos(angle) * size * .545,
-      .59 * height, Math.sin(angle) * size * .448, .017, .035, .049, rotation)
-  }
-  if (variant !== 2) {
-    add('pipe', m.bright, 0, 1.17 * height, 0, .047, .55, .047)
-    add('sphere', m.warm, 0, 1.45 * height, 0, .078, .075, .078)
-  }
-}
-
-function addCommandBridge(part, m, frame) {
-  // The bridge decks and aerials use the ship's vertical axis.
-  frame.quaternion.identity()
-  const footprint = .67
-  const deckHeight = .72
-  const add = (shape, material, x, y, z, sx, sy, sz, rotation) =>
-    part(frame, shape, material, x * footprint, y * deckHeight, z * footprint,
-      sx * footprint, sy * deckHeight, sz * footprint, rotation)
-
-  add('box', m.gunmetal, 0, -.30, 0, 2.72, 1.20, 2.05)
-  add('collar', m.casing, 0, .35, 0, 2.56, 1.12, 1.88)
-  add('disc', m.gunmetal, -.03, .89, 0, 2.84, .31, 2.09)
-  add('disc', m.glass, -.06, 1.17, 0, 2.73, .28, 1.99)
-  add('collar', m.armor, -.06, 1.46, 0, 3.01, .37, 2.18)
-  add('collar', m.casing, .04, 1.84, 0, 1.91, .46, 1.48)
-  add('disc', m.glass, .02, 2.09, 0, 1.77, .16, 1.38)
-  add('collar', m.bright, .02, 2.28, 0, 2.03, .24, 1.52)
-  add('box', m.gunmetal, .16, 2.48, -.05, .56, .21, .47)
-
-  for (const [deck, radiusX, radiusZ, centerX, windows] of [
-    [1.17, 1.37, 1.005, -.06, 40], [2.09, .89, .70, .02, 25],
-  ]) {
-    for (let j = 0; j < windows; j++) {
-      if (j % 11 === 0) continue
-      const angle = j * TAU / windows
-      const rotation = new THREE.Quaternion().setFromAxisAngle(axisY, -angle)
-      add('strip', j % 5 === 1 ? m.white : m.warm, centerX + Math.cos(angle) * radiusX, deck,
-        Math.sin(angle) * radiusZ, .027, .037, .079, rotation)
-    }
-  }
-
-  const mastFoot = 2.50 * deckHeight
-  const mastTip = 3.825
-  part(frame, 'pipe', m.bright, .16 * footprint, (mastFoot + mastTip) / 2, -.05 * footprint,
-    .029, mastTip - mastFoot, .029)
-  part(frame, 'pipe', m.armor, .16 * footprint, mastFoot + .33, -.05 * footprint, .068, .67, .068)
-  part(frame, 'sphere', m.warm, .16 * footprint, mastTip, -.05 * footprint, .071, .071, .071)
-  add('pipe', m.armor, -.55, 2.62, -.35, .039, .61, .039)
-  add('sphere', m.white, -.55, 2.93, -.35, .052, .052, .052)
-  add('sphere', m.bright, -.57, 2.54, .31, .30, .27, .30)
-}
-
-function addFacility(part, m, frame, length, width, height, kind) {
-  const add = (shape, mat, x, y, z, sx, sy, sz) => part(frame, shape, mat, x, y, z, sx, sy, sz)
-  add('box', m.gunmetal, 0, -.045, 0, length * 1.2, height * .55, width * 1.34)
-  add('box', m.casing, 0, height * .24, 0, length, height, width)
-  for (let i = 0; i < 3; i++) {
-    const x = (i - 1) * length * .29
-    if (kind === 0) {
-      add('box', m.armor, x, height * .89, 0, length * .26, height * .58, width * .71)
-      add('strip', m.glass, x, height * 1.19, 0, length * .18, .035, width * .57)
-    } else {
-      add('disc', m.bright, x, height * .78, 0, length * .19, height * .43, width * .64)
-      add('disc', m.black, x, height * 1.02, 0, length * .12, .025, width * .48)
-    }
-    for (const side of [-1, 1]) {
-      add('strip', m.black, x, height * .42, side * width * .50, length * .24, .070, .027)
-      add('strip', kind === 0 ? m.warm : m.white, x, height * .42, side * width * .52,
-        length * .13, .028, .028)
-    }
-  }
-}
-
-function addHangar(part, m, frame, size) {
-  const add = (shape, mat, x, y, z, sx, sy, sz) =>
-    part(frame, shape, mat, x * size, y * size, z * size, sx * size, sy * size, sz * size)
-  add('box', m.gunmetal, 0, .08, 0, 2.52, .48, 1.69)
-  add('box', m.black, 0, .34, 0, 2.13, .07, 1.37)
-  for (const side of [-1, 1]) {
-    add('box', m.casing, side * 1.05, .41, 0, .27, .25, 1.63)
-    add('box', m.bright, 0, .38, side * .74, 2.09, .20, .15)
-    add('strip', m.rust, 0, .49, side * .752, 1.85, .028, .05)
-    for (let i = 0; i < 10; i++) {
-      add('strip', m.warm, (i - 4.5) * .185, .407, side * .62, .096, .02, .035)
-    }
-  }
-  for (let i = 0; i < 8; i++) {
-    add('strip', m.armor, -.30 + i * .165, .384, 0, .035, .025, 1.02)
-  }
-  add('strip', m.warm, -.74, .392, 0, .025, .023, .77)
-}
-
-function addServiceGallery(part, m, frame, length, height, width, bays) {
-  const add = (shape, material, x, y, z, sx, sy, sz) =>
-    part(frame, shape, material, x, y, z, sx, sy, sz)
-  const spacing = length / bays
-  const hasLargeDoors = bays < 6
-  add('box', m.gunmetal, 0, .05, 0, length * 1.08, height * .85, width * 1.17)
-  add('box', m.black, 0, height * .48, 0, length, height * .38, width)
-  add('box', m.casing, 0, height * .75, -.05 * width, length * 1.02, height * .23, width * .93)
-  add('strip', m.bright, 0, height * .84, width * .35, length * .98, height * .035, width * .35)
-  add('box', m.casing, 0, height * .23, width * .24, length * 1.06, height * .16, width * .68)
-  add('strip', m.rust, 0, height * .27, width * .577, length, height * .032, .013)
-
-  for (let i = 0; i <= bays; i++) {
-    const x = (i - bays / 2) * spacing
-    add('box', m.armor, x, height * .49, width * .50, .049, height * .53, .16)
-    add('strip', m.black, x, height * .57, width * .589, .012, height * .29, .012)
-    if (i === bays) continue
-    const center = x + spacing * .5
-    add('box', m.glass, center, height * .48, width * .50, spacing * .73, height * .31, .045)
-    if (hasLargeDoors) {
-      add('box', m.black, center, height * .47, width * .531, spacing * .65, height * .27, .029)
-      add('strip', m.warm, center, height * .59, width * .55, spacing * .54, .013, .015)
-      add('strip', m.armor, center, height * .44, width * .551, spacing * .44, .010, .015)
-    } else {
-      for (let row = 0; row < 3; row++) {
-        for (let column = 0; column < 5; column++) {
-          const light = (row * 11 + column * 7 + i) % 13
-          if (light < 3) continue
-          add('strip', light < 7 ? m.warm : m.white, center + (column - 2) * spacing * .12,
-            height * (.39 + row * .075), width * .536, spacing * .043, .009, .009)
-        }
-      }
-    }
-    add('box', m.gunmetal, center, height * .87, -.22 * width, spacing * .55, height * .15, width * .29)
-    add('strip', m.bright, center, height * .949, -.22 * width, spacing * .36, height * .018, width * .10)
-  }
-}
-
 function addUtilityBlocks(part, m, wrap, side) {
   const random = randomSequence(side > 0 ? 4945 : 7619)
   const groups = [
     [-8.68, .58, 3], [-7.48, .65, 4], [-6.38, .93, 4], [-5.42, 1.08, 5],
     [-4.29, .56, 5], [-2.53, .88, 6], [-1.07, .94, 5], [.38, .59, 5],
     [1.24, 1.12, 6], [3.94, .81, 6], [5.69, .55, 5], [7.02, .93, 4],
-    [-5.08, -.54, 4], [-3.68, -.36, 5], [.54, -.78, 5], [3.44, -.59, 5], [6.63, -.51, 4],
+    [-5.08, -.54, 4], [-3.68, -.36, 5], [.54, -.78, 5], [3.44, -.72, 5], [6.63, -.51, 4],
   ]
 
   for (const [center, angle, count] of groups) {
@@ -596,25 +483,47 @@ function addUtilityBlocks(part, m, wrap, side) {
   }
 }
 
-function addEngineCluster(part, m, mount, size, side) {
-  const aft = new THREE.Vector3(1, .025, side * .16).normalize()
+function addEngineCluster(part, m, mount, size, side, halo) {
+  const aft = new THREE.Vector3(Math.cos(engineCant), 0, side * Math.sin(engineCant))
   const lateral = aft.clone().cross(axisY).normalize()
   const vertical = lateral.clone().cross(aft)
-  const position = mount.position.clone().addScaledVector(mount.normal, .075 * size)
+  const position = mount.position.clone().addScaledVector(mount.normal, .167 * size)
   const quaternion = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(aft, vertical, lateral))
   const frame = { position, quaternion }
   const aim = new THREE.Quaternion().setFromUnitVectors(axisY, axisX)
   const add = (shape, material, x, y, z, dx, dy, dz, rotation) =>
     part(frame, shape, material, x * size, y * size, z * size, dx * size, dy * size, dz * size, rotation)
 
-  add('cowling', m.casing, 0, 0, 0, 1, 1, 1)
+  add('cowling', m.gunmetal, 0, 0, 0, 1, 1, 1)
+  // Ribbed thermal shroud and axial feed lines around each exhaust plenum.
+  for (const sign of [-1, 1]) {
+    for (let i = -3; i <= 3; i++) {
+      const z = i * .226
+      const y = sign * (.47 - .037 * (i / 3) ** 4)
+      add('strip', m.casing, -.093, y, z, 1.026, .062, .21)
+      add('strip', m.armor, -.188, y * 1.065, z, .541, .027, .147)
+      for (let j = 0; j < 4; j++) {
+        add('strip', m.gunmetal, .163 + j * .063, y * 1.065, z, .034, .017, .159)
+      }
+    }
+    add('box', m.gunmetal, -.113, 0, sign * 1.052, 1.116, .38, .16)
+    for (let i = -2; i <= 2; i++) {
+      add('pipe', i === 0 ? m.brass : m.casing, -.088, i * .063, sign * 1.129, .042, .925, .042, aim)
+    }
+    for (const x of [-.43, .28]) add('strip', m.armor, x, 0, sign * 1.14, .068, .377, .069)
+  }
   add('box', m.black, .335, 0, 0, .14, .560, 1.68)
-  for (const z of [-.55, 0, .55]) {
-    add('nozzle', m.gunmetal, .53, 0, z, .455, .31, .455, aim)
-    add('ring', m.armor, .664, 0, z, .457, .56, .457, aim)
+  for (const z of nozzleOffsets) {
+    halo(frame, .781 * size, 0, z * size, 1.33 * size, 0x71dcff, .59, true)
+    for (let i = 0; i < 12; i++) {
+      const a = TAU * i / 12
+      add('pipe', m.brass, .643, Math.sin(a) * .257, z + Math.cos(a) * .257, .031, .19, .031, aim)
+    }
+    add('nozzle', m.gunmetal, .53, 0, z, .478, .31, .478, aim)
+    add('ring', m.armor, .664, 0, z, .478, .56, .478, aim)
     add('disc', m.black, .612, 0, z, .38, .068, .38, aim)
     add('ring', m.cyan, .665, 0, z, .302, .38, .302, aim)
-    add('disc', m.hot, .648, 0, z, .143, .033, .143, aim)
+    add('disc', m.hot, .648, 0, z, .136, .033, .136, aim)
   }
   for (const z of [-.82, .82]) {
     add('strip', m.armor, .52, .305, z, .23, .037, .10)
@@ -625,7 +534,7 @@ function addEngineCluster(part, m, mount, size, side) {
 function addPipeRoutes(group, part, m) {
   const pipes = [[], []]
   for (const side of [1, -1]) {
-    const routes = [[-8.6, -5.8, .41], [-4.6, -.20, .87], [.85, 4.55, .42], [3.5, 7.1, -.26], [-3.25, 1.4, -.60]]
+    const routes = [[-8.6, -5.8, .41], [-4.6, -.20, .87], [.85, 4.55, .42], [5.14, 7.1, -.21], [-3.25, 1.4, -.60]]
     const mirror = (angle) => side === 1 ? angle : Math.PI - angle
     for (const [start, end, angle] of routes) {
       for (let pipe = 0; pipe < 3; pipe++) {
@@ -652,148 +561,241 @@ function addPipeRoutes(group, part, m) {
   }
 }
 
+
+function createHalos(group) {
+  const context = drawingSurface(128, 128)
+  const radial = context.createRadialGradient(64, 64, 0, 64, 64, 64)
+  for (const [radius, alpha] of [[0, 1], [.13, .67], [.28, .28], [.56, .078], [1, 0]]) {
+    radial.addColorStop(radius, 'rgba(255,255,255,' + alpha + ')')
+  }
+  context.fillStyle = radial
+  context.fillRect(0, 0, 128, 128)
+  const map = surfaceTexture(context)
+  const engines = []
+  function halo(frame, x, y, z, diameter, color, opacity, drive = false) {
+    const material = new THREE.SpriteMaterial({
+      map, color, transparent: true, opacity, blending: THREE.AdditiveBlending,
+      depthWrite: false, toneMapped: false,
+    })
+    const lamp = new THREE.Sprite(material)
+    lamp.position.set(x, y, z).applyQuaternion(frame.quaternion).add(frame.position)
+    lamp.scale.setScalar(diameter)
+    group.add(lamp)
+    if (drive) engines.push({ lamp, diameter })
+  }
+  return { halo, engines }
+}
+
+// Stamp soft contact shadows into the unwrapped hull. Duplicate across the UV
+// seam so the equatorial belt stays continuous even at grazing incidence.
+function contactPainter() {
+  const ctx = drawingSurface(2048, 1024)
+  ctx.fillStyle = 'white'
+  ctx.fillRect(0, 0, 2048, 1024)
+  const texture = surfaceTexture(ctx)
+  const shade = (x, angle, rx, rz) => {
+    const speed = hullPoint(x, angle + .01).distanceTo(hullPoint(x, angle - .01)) / .02
+    const v = 1 - THREE.MathUtils.euclideanModulo(angle / TAU, 1)
+    for (const offset of [v - 1, v, v + 1]) {
+      const extent = rz / speed / TAU
+      if (offset < -extent || offset > 1 + extent) continue
+      ctx.save()
+      ctx.translate((x + 12.5) / 25 * 2048, offset * 1024)
+      ctx.scale(rx / 25 * 2048, extent * 1024)
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
+      g.addColorStop(0, '#000e')
+      g.addColorStop(.56, '#000a')
+      g.addColorStop(.74, '#0004')
+      g.addColorStop(1, '#0000')
+      ctx.fillStyle = g
+      ctx.fillRect(-1, -1, 2, 2)
+      ctx.restore()
+    }
+  }
+  return { texture, shade }
+}
+
+function addArmor(station, part, m, skin, random) {
+  const layers = new Map()
+  function plate(material, x0, x1, a0, a1, lift, rows = 3, columns = 3) {
+    if (!layers.has(material)) layers.set(material, [])
+    layers.get(material).push(surfaceMesh(x0, x1, a0, a1, rows, columns, lift))
+  }
+  const dark = skin.clone()
+  dark.color.setHex(0xb1aca9)
+  for (const side of [1, -1]) {
+    const mirror = angle => side === 1 ? angle : Math.PI - angle
+    const band = (mat, x0, x1, a0, a1, lift, rows, cols) =>
+      plate(mat, x0, x1, mirror(side === 1 ? a0 : a1), mirror(side === 1 ? a1 : a0), lift, rows, cols)
+    band(m.black, -12.34, 12.34, -.077, .052, .009, 242, 8)
+    for (const a of [-.062, .034]) {
+      band(m.casing, -12.31, 12.31, a, a + .008, .032, 236, 2)
+    }
+    // Broad longitudinal strakes and bridge joints; short edge lights indicate
+    // the scale of the otherwise featureless vacuum gap between them.
+    for (let i = 0; i < 68; i++) {
+      const x = -12.24 + .36 * i
+      for (const [a, b] of [[-.187, -.079], [.061, .126]]) {
+        band(i % 9 === 0 ? dark : skin, x, x + .351, a, b, .029)
+      }
+      for (let j = 0; j < 7; j++) {
+        const f = hullFrame(x + j * .051, mirror(0))
+        if (j === 0) part(f, 'strip', m.casing, 0, .036, 0, .028, .068, .165)
+        for (const row of [-1, 1]) {
+          if (random() < .43) continue
+          const tint = random()
+          part(f, 'strip', tint < .13 ? m.white : tint < .49 ? m.warm : m.dim,
+            0, .032, row * .032, .013 + .022 * random(), .014, .015)
+        }
+      }
+    }
+    for (const x of [-9.98, -6.36, -.34, 5.53, 8.13, 9.02]) {
+      const low = x > 8 ? -1.54 : -.96
+      const high = x > 8 ? 1.54 : .61
+      for (const [d, w, lift, mat] of [[-.17, .34, .022, m.gunmetal], [-.145, .116, .059, skin],
+        [.013, .042, .058, m.casing], [.086, .061, .047, m.armor]]) {
+        band(mat, x + d, x + d + w, low, high, lift, 3, 96)
+      }
+    }
+    for (let row = 0; row < 31; row++) {
+      const a = (row - 15) * .098
+      if (Math.abs(a) < .21) continue
+      for (let i = 0; i < 25; i++) {
+        if (random() > .41) continue
+        const x = -11.8 + (i + random() * .25) * .93
+        band(random() > .5 ? dark : skin, x, x + .29 + random() * .61, a, a + .043 + .049 * random(), .018)
+      }
+    }
+  }
+  for (const [mat, parts] of layers) {
+    const mesh = new THREE.Mesh(mergeGeometries(parts), mat)
+    mesh.name = 'Armor strakes'
+    station.add(mesh)
+    parts.forEach(g => g.dispose())
+  }
+}
+
+// The maintenance gantry and starboard dock share this transform.
+export function dockFrame(side = 1) {
+  const frame = hullFrame(3.49, side === 1 ? -.291 : Math.PI + .291)
+  frame.quaternion.setFromAxisAngle(axisY, Math.atan2(frame.normal.x, frame.normal.z))
+  return frame
+}
+
 export function createStation() {
   const station = new THREE.Group()
   station.name = 'T-HUni Station'
   const m = materialPalette()
-  const maps = createArmorMaps()
+  m.apron = m.gunmetal.clone()
+  m.apron.emissive.setHex(0x6f3618)
+  m.door = m.casing.clone()
+  m.door.emissive.setHex(0x452816)
+  const { texture, shade } = contactPainter()
   const skin = new THREE.MeshStandardMaterial({
-    ...maps, name: 'Hull plate steel', color: 0xe3e2de,
-    bumpScale: .014, roughness: .96, metalness: .79,
+    ...createArmorMaps(), name: 'Hull plate steel', color: 0xd4d2d7,
+    aoMap: texture, bumpScale: .023, roughness: 1, metalness: .67,
   })
-  const hull = new THREE.Mesh(surfaceMesh(-12.49, 12.49, 0, TAU, 184, 160, 0, true), skin)
+  const hull = new THREE.Mesh(surfaceMesh(-12.49, 12.49, 0, TAU, 244, 192, 0, true), skin)
   station.add(hull)
 
-  const armorLayers = [m.armor, m.casing, m.gunmetal]
-  const beltSections = armorLayers.map(() => [])
-  for (const side of [1, -1]) {
-    const band = (start, end) => side > 0 ? [start, end] : [Math.PI - end, Math.PI - start]
-    const [beltStart, beltEnd] = band(-.14, .125)
-    beltSections[2].push(surfaceMesh(-12.23, 12.23, beltStart, beltEnd, 156, 12, .035))
-    const [rimStart, rimEnd] = band(.084, .111)
-    beltSections[0].push(surfaceMesh(-12.21, 12.21, rimStart, rimEnd, 156, 3, .069))
-    for (let i = 0; i < 46; i++) {
-      const left = -11.65 + i * .514
-      const width = i % 7 === 0 ? .028 : .015
-      for (const [offset, span, layer, lift] of [
-        [-.20, .051, 2, .057], [-.126, .035, 1, .076], [-.054, .043, 1, .058],
-        [.019, .038, 0, .054], [.138, .061, 1, .034],
-      ]) {
-        const [angleStart, angleEnd] = band(offset, offset + span)
-        beltSections[layer].push(surfaceMesh(left + width, left + .503, angleStart, angleEnd, 2, 2, lift))
-      }
-    }
-  }
-
-  beltSections.forEach((sections, index) => {
-    station.add(new THREE.Mesh(mergeGeometries(sections), armorLayers[index]))
-    sections.forEach((geometry) => geometry.dispose())
-  })
-  const plateGeometry = []
+  const { halo, engines } = createHalos(station)
   const random = randomSequence(150719)
-  for (let row = 0; row < 24; row++) {
-    const angle = (row + .31) / 24 * TAU
-    for (let i = 0; i < 31; i++) {
-      if (random() > .29) continue
-      const left = -11.9 + (i + random() * .3) * .75
-      const angular = .055 + random() * .087
-      plateGeometry.push(surfaceMesh(left, left + .24 + random() * .46, angle, angle + angular, 2, 2, .036))
-    }
-  }
-
   const fabric = fabrication()
   const part = fabric.part
+  addArmor(station, part, m, skin, random)
+  function dome(x, a, radius, type = '') {
+    const f = hullFrame(x, a)
+    // Level the observation decks, embedding their downhill foundations.
+    f.quaternion.slerp(new THREE.Quaternion(), .75)
+    f.position.y -= .061 * radius
+    shade(x, a, radius * 1.81, radius * 1.77)
+    habitat(part, m, f, radius, type, random, halo)
+  }
+  dome(-6.15, RIDGE, 1.52, 'bridge')
+  dome(-9.04, RIDGE, .68, 'relay')
+  dome(-2.94, RIDGE, .72, 'radar')
+  dome(1.37, RIDGE, .98, 'relay')
+  dome(5.24, RIDGE, .42)
   for (const side of [1, -1]) {
-    const mirror = (angle) => side > 0 ? angle : Math.PI - angle
-    const wrap = (x, angle) => hullFrame(x, mirror(angle))
-
-    // Two lines of infrastructure climb from the observation decks to the broad aft shoulders.
-    for (const [x, a, size, height, kind] of [
-      [-9.62, .76, .70, .37, 1], [-8.02, .77, .85, .46, 2],
-      [-7.03, 1.20, 1.09, .75, 0], [-6.60, .47, 1.15, .67, 0],
-      [-4.91, .92, 1.44, .78, 1], [-4.16, .40, .93, .58, 2],
-      [-2.94, 1.36, 1.23, .76, 0], [-1.63, .65, 1.55, .72, 0],
-      [.16, 1.10, 1.36, .72, 1], [1.66, .45, .94, .51, 2],
-      [2.98, 1.34, 1.51, .85, 1], [4.45, .61, 1.32, .68, 0],
-      [5.96, 1.03, 1.38, .80, 2], [7.73, 1.22, 1.08, .53, 1],
-      [8.99, .91, .77, .39, 2], [-2.75, -.39, .96, .49, 2],
-      [1.85, -.78, 1.46, .70, 0], [4.81, -.88, 1.24, .57, 2],
-    ]) addTower(part, m, wrap(x + (side < 0 ? .36 : 0), a), size * .58, height * .53, kind)
-
-    for (const [x, a, length, width, height, kind] of [
-      [-9.07, .32, 1.05, .47, .24, 0], [-7.22, .93, 1.32, .74, .31, 0],
-      [-5.56, .33, 1.31, .76, .39, 1], [-3.75, 1.04, 1.18, .73, .32, 0],
-      [-2.94, .28, 1.70, .80, .41, 0], [-.75, 1.28, 1.77, .93, .41, 1],
-      [.23, .42, 1.38, .62, .34, 0], [1.85, .82, 2.18, 1.15, .51, 0],
-      [3.49, .30, 1.80, .63, .34, 0], [4.36, 1.09, 1.88, 1.13, .53, 1],
-      [6.26, .72, 1.46, .74, .39, 0], [7.56, .47, 1.47, .68, .43, 1],
-      [8.72, .68, 1.41, .89, .32, 1], [-4.79, -.43, 1.7, .7, .35, 1],
-      [-.87, -.86, 1.42, 1.13, .53, 0], [.28, -.48, 1.72, .77, .36, 1],
-      [3.80, -.66, 1.81, .88, .48, 0], [6.56, -.96, 1.60, .76, .43, 1],
-    ]) addFacility(part, m, wrap(x + (side < 0 ? .21 : 0), a), length * .61, width * .62, height * .56, kind)
-
-    // Terraces give the flank a continuous set of decks and cargo levels.
-    for (const [x, a, length, height, width, bays] of [
-      [-8.85, .18, 1.92, .26, .44, 6], [-6.30, -.22, 2.47, .31, .55, 8],
-      [-3.55, .12, 2.68, .30, .59, 8], [-.28, .18, 2.73, .37, .63, 9],
-      [2.53, .22, 2.37, .35, .65, 8], [5.37, .19, 2.15, .31, .57, 4],
-      [7.61, -.18, 1.57, .29, .46, 4], [2.65, -.38, 2.91, .42, .75, 5],
-      [-1.46, -.53, 1.98, .25, .55, 6], [5.60, -.62, 2.29, .37, .66, 5],
-    ]) addServiceGallery(part, m, wrap(x, a), length * .75, height * .58, width * .65, bays)
-
-    addUtilityBlocks(part, m, wrap, side)
-
-    for (const [x, a, size] of [[4.65, -.08, .76], [6.72, .27, .76], [8.02, -.34, .66], [9.11, .21, .54], [-1.32, -.10, .62]]) {
-      addHangar(part, m, wrap(x, a), size)
-    }
-
-    for (const [x, angle, size] of [
-      [8.88, .88, .86], [9.78, .17, 1.02], [10.24, -.52, .88], [10.86, 1.03, .72],
+    const mirror = angle => side === 1 ? angle : Math.PI - angle
+    const wrap = (x, a) => hullFrame(x, mirror(a))
+    for (const [x, a, radius, type] of [
+      [-8.26, .66, .58], [-6.15, .82, .84, 'relay'], [-4.43, .4, .53],
+      [-3.92, 1.04, .69], [-2.41, .68, .59, 'relay'], [-.81, 1.04, .84],
+      [.49, .41, .51], [3.44, 1.19, .71], [4.82, .58, 1.03], [7.47, .87, .56, 'relay'],
+    ]) dome(x, mirror(a), radius, type)
+    for (const [x, a, length, width, bays] of [
+      [-9.61, .36, 1.18, .45, 4], [-6.1, .26, 1.8, .56, 5],
+      [-3.34, .25, 1.78, .51, 5], [-1.6, .47, 1.75, .63, 4],
+      [.55, .76, 2.34, .76, 6], [1.86, .96, 2.77, .64, 6],
+      [2.42, .26, 2.41, .58, 7], [6.44, .27, 1.98, .55, 5],
+      [3.93, 1.45, 2.48, .64, 6], [-4.61, -.43, 2.07, .57, 5],
+      [-1.53, -.35, 2.53, .66, 6], [1.78, -.94, 2.92, .93, 7],
+      [6.15, -.42, 1.75, .5, 5], [5.6, -1.26, 2.53, .77, 5],
     ]) {
-      addEngineCluster(part, m, wrap(x, angle), size, side)
+      shade(x, mirror(a), length * .83, width * 1.39)
+      radiator(part, m, wrap(x, a), length, width, bays, random)
     }
-
-    for (let row = 0; row < 12; row++) {
-      const angle = -.92 + row * .195
-      for (let j = 0; j < 85; j++) {
-        const x = -11.20 + j * .263 + random() * .06
-        if (random() > (row > 3 && row < 7 ? .69 : .37)) continue
-        const frame = wrap(x, angle + random() * .022)
-        part(frame, 'strip', m.black, 0, .030, 0, .154, .029, .025)
-        for (let k = 0; k < 3; k++) {
-          if (random() < .16) continue
-          part(frame, 'strip', random() < .80 ? m.warm : m.white, .051 * (k - 1), .046, 0,
-            .015 + random() * .017, .011, .009 + random() * .006)
+    // Protected service galleries follow the hull, with intermittent dark
+    // compartments and structural piers between illuminated sections.
+    for (const [left, right, a] of [
+      [-11.4, -7, .194], [-7.3, -4.3, .499], [-5, 1.55, -.226],
+      [-1.91, 5.39, .176], [.3, 4.83, .536], [4.96, 8.03, -.261],
+      [-8.52, -4.1, -.68], [-4, 3.36, -1.48], [5.5, 8.5, .673],
+      [-4.4, -.03, 1.34], [2.9, 6.28, .804], [-1.8, 2.3, -.72],
+    ]) {
+      for (let x = left; x < right; x += .167) {
+        const f = wrap(x, a)
+        part(f, 'strip', m.gunmetal, 0, .032, 0, .165, .119, .19)
+        part(f, 'strip', m.black, 0, .096, 0, .161, .015, .127)
+        part(f, 'strip', m.casing, 0, .113, -.084, .154, .038, .041)
+        if (random() < .21) {
+          part(f, 'strip', m.armor, 0, .118, 0, .059, .044, .18)
+          continue
+        }
+        for (let i = 0; i < 4; i++) {
+          if (random() < .29) continue
+          part(f, 'strip', random() < .65 ? m.dim : m.warm, (i - 1.5) * .038, .108, .008, .021, .016, .023)
         }
       }
     }
-
-    for (let j = 0; j < 54; j++) {
-      const x = -10.5 + 21 * random()
-      const frame = wrap(x, -.94 + 2.35 * random())
-      const width = .12 + random() * .32
-      part(frame, 'box', m.gunmetal, 0, .025, 0, width * 1.55, .13, width)
-      part(frame, 'box', m.bright, 0, .12, 0, width, .12, width * .69)
-      if (j % 3 === 0) {
-        part(frame, 'pipe', m.armor, 0, .25, 0, .035, .28, .035)
-        part(frame, 'sphere', j % 2 ? m.red : m.cyan, 0, .40, 0, .048, .048, .048)
-      }
+    addUtilityBlocks(part, m, wrap, side)
+    dock(part, m, dockFrame(side), .88, halo)
+    shade(3.49, mirror(-.291), 2.1, .92)
+    for (const [x, a, size] of [[6.31, 1.21, .81], [7.48, -.79, .64], [-2.16, -1.18, .55]]) {
+      const f = wrap(x, a)
+      cargoWell(part, m, f, size, halo)
+      shade(x, mirror(a), 2.24 * size, 1.04 * size)
+    }
+    for (const [x, a, size] of [[9.11, .48, .97], [11.14, .98, .87], [9.17, -.54, .88], [11.15, -.99, .81]]) {
+      addEngineCluster(part, m, wrap(x, a), size, side, halo)
+      shade(x, mirror(a), 1.85, 1.64)
     }
   }
-
-  // The dorsal bridge spans the ridge and makes the bow recognizable in profile.
-  addTower(part, m, hullFrame(-7.55, RIDGE), .92, .61, 0)
-  addFacility(part, m, hullFrame(-5.95, RIDGE), 1.26, .69, .37, 0)
-  addCommandBridge(part, m, hullFrame(-4.12, RIDGE))
-  addTower(part, m, hullFrame(1.85, RIDGE), .94, .42, 1)
-  addFacility(part, m, hullFrame(4.35, -Math.PI / 2), 1.38, .87, .28, 1)
+  // Axial service coupler with latch jaws at the stern.
+  const tail = { position: hullPoint(12.49, 0).setZ(0), quaternion: new THREE.Quaternion() }
+  const axial = new THREE.Quaternion().setFromUnitVectors(axisY, axisX)
+  for (const [shape, mat, x, d, len] of [
+    ['disc', m.gunmetal, -.097, 1.095, .21], ['disc', m.black, .018, .86, .033],
+    ['ring', m.casing, .028, .85, .51], ['ring', m.brass, .051, .594, .33],
+    ['disc', m.casing, .052, .488, .043],
+  ]) part(tail, shape, mat, x, 0, 0, d, len, d, axial)
+  for (let i = 0; i < 16; i++) {
+    const a = i * TAU / 16
+    const tilt = new THREE.Quaternion().setFromAxisAngle(axisX, -a)
+    part(tail, 'strip', m.armor, .032, .48 * Math.sin(a), .48 * Math.cos(a), .073, .12, .071, tilt)
+    part(tail, 'strip', m.dim, .077, .48 * Math.sin(a), .48 * Math.cos(a), .022, .048, .022, tilt)
+  }
   addPipeRoutes(station, part, m)
   fabric.addTo(station)
-  const panels = mergeGeometries(plateGeometry)
-  plateGeometry.forEach((geometry) => geometry.dispose())
-  const plateMaterial = skin.clone()
-  plateMaterial.name = 'Replacement hull plates'
-  plateMaterial.color.setHex(0xb8b7b0)
-  station.add(new THREE.Mesh(panels, plateMaterial))
-  return station
+  function setDrive(level) {
+    const power = THREE.MathUtils.clamp(level, 0, 1)
+    m.cyan.color.setHex(0x273337).lerp(new THREE.Color(0x78cde5), power)
+    m.hot.color.setHex(0x273137).lerp(new THREE.Color(0xace3f3), power).multiplyScalar(1 + power * 1.85)
+    for (const { lamp, diameter } of engines) {
+      lamp.material.opacity = power * 1.27
+      lamp.scale.setScalar(diameter * (.75 + power))
+    }
+  }
+  return { station, setDrive }
 }

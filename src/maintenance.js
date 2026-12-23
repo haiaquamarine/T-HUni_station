@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { hullFrame } from './hull.js'
+import { dockFrame } from './hull.js'
 
 const hardware = {
   round: new RoundedBoxGeometry(1, 1, 1, 2, .075),
@@ -34,7 +34,7 @@ function bar(group, material, start, end, radius) {
 function makeDeck() {
   const deck = new THREE.Group()
   const slate = steel(0x334353)
-  const edge = steel(0x6a7c8a)
+  const edge = steel(0x404f5b)
   const dark = steel(0x151f2a)
   const amber = steel(0xb2783c, .7)
   const lamp = new THREE.MeshBasicMaterial({ color: 0xffc38a })
@@ -169,23 +169,20 @@ function makeAstronaut() {
   const helmet = new THREE.Group()
   helmet.position.set(0, 1.671, .021)
   person.add(helmet)
-  const shellGeometry = new THREE.SphereGeometry(1, 40, 28, 0, Math.PI * 2, 0, Math.PI)
-  // Keep the forward opening clear from directly ahead and from either side.
-  const position = shellGeometry.attributes.position
-  const index = shellGeometry.index
-  const visibleFaces = []
-  for (let i = 0; i < index.count; i += 3) {
-    const a = index.getX(i)
-    const b = index.getX(i + 1)
-    const c = index.getX(i + 2)
-    const z = (position.getZ(a) + position.getZ(b) + position.getZ(c)) / 3
-    if (z < .15) visibleFaces.push(a, b, c)
-  }
-  shellGeometry.setIndex(visibleFaces)
+  // Open the spherical shell along +Z, with a separate, inward-facing liner.
+  const shellGeometry = new THREE.SphereGeometry(1, 48, 24, 0, 2 * Math.PI, 0, 1.76)
+    .rotateX(-Math.PI / 2)
   const shell = new THREE.Mesh(shellGeometry, suit)
   shell.scale.set(.184, .171, .160)
   helmet.add(shell)
+  const padding = lining.clone()
+  padding.side = THREE.BackSide
+  const inner = new THREE.Mesh(shellGeometry, padding)
+  inner.scale.set(.18, .166, .155)
+  helmet.add(inner)
 
+  add(helmet, 'tube', lining, [0, -.116, .016], [.284, .046, .25])
+  add(helmet, 'tube', joint, [0, -.093, .015], [.217, .025, .21])
   const gasket = new THREE.Mesh(new THREE.TorusGeometry(1, .052, 12, 64), lining)
   gasket.position.z = .038
   gasket.scale.set(.176, .160, .11)
@@ -216,8 +213,8 @@ function makeAstronaut() {
     face.material = new THREE.MeshStandardMaterial({
       map: color, normalMap: normal, normalScale: new THREE.Vector2(.74, .74), roughness: .73,
     })
-    face.scale.set(.0233, .0330, .0370)
-    face.position.set(0, -.034, .002)
+    face.scale.set(.031, .038, .038)
+    face.position.set(0, -.018, .019)
     helmet.add(face)
   })
 
@@ -225,8 +222,8 @@ function makeAstronaut() {
 }
 
 export function createMaintenancePlatform() {
-  const opening = hullFrame(4.65, -.08)
-  const surface = opening.position.clone().addScaledVector(opening.normal, .346)
+  const opening = dockFrame()
+  const surface = new THREE.Vector3(0, -.291, .961).applyQuaternion(opening.quaternion).add(opening.position)
   const orientation = Math.atan2(opening.normal.x, opening.normal.z)
   const group = new THREE.Group()
   group.position.copy(surface)
