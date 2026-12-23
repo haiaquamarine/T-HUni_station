@@ -1,0 +1,73 @@
+# Kiểm thử và tái tạo mốc C0
+
+[Ảnh và đặc tả](DESIGN_SPEC.md) · [Kết quả](PROGRESS.md) · [Giới hạn](TECHNICAL_LIMITATIONS.md)
+
+## Chạy từ bản sao sạch
+
+Dùng Node 20.19+ hoặc 22.12+, npm và trình duyệt Chromium hỗ trợ WebGL 2. Các công cụ kiểm thử nằm trong devDependencies. Từ thư mục gốc chạy
+
+```sh
+npm ci
+npx playwright-core install chromium
+npm run check
+npm run benchmark
+```
+
+Nếu đã có trình duyệt, có thể bỏ bước tải Chromium và đặt `CHROMIUM_PATH` trỏ đến tệp thực thi tương ứng. Ví dụ với PowerShell trên Windows
+
+```powershell
+$env:CHROMIUM_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+npm run check
+npm run benchmark
+```
+
+Trên Linux hoặc macOS, dùng `export CHROMIUM_PATH=/duong/dan/toi/chromium`. Biến chỉ áp dụng cho tiến trình thử nghiệm. Playwright chạy không giao diện với tùy chọn cho phép SwiftShader nếu thiếu GPU. Chỉ dùng cấu hình này với bản build tin cậy. Ứng dụng thông thường vẫn chạy bằng `npm run dev`.
+
+## Lệnh riêng và kết quả
+
+| Lệnh | Nội dung | Đầu ra |
+|---|---|---|
+| `npm test` | 3 phép thử cũ và 4 phép thử C0. Chạy được khi không có trình duyệt. | Kết quả Node trên terminal |
+| `npm run build` | Đóng gói bằng Vite | `dist/` |
+| `npm run test:visual` | Xuất lại 9 ảnh, so với mốc bằng pngjs, báo lỗi nếu có góc trượt | `artifacts/visual/*.png`, `results.json` |
+| `npm run test:ui` | Trình xem 1200 × 800 và màn hình cảm ứng giả lập 390 × 844 | Kết quả trên terminal |
+| `npm run check` | Chạy liên tiếp 4 lệnh trên, dừng ở lỗi đầu tiên | Dùng để nghiệm thu thay đổi C0 |
+| `npm run benchmark` | Đo khi bật Bay quanh tàu ở 2 kích thước canvas | `artifacts/benchmark.json` |
+| `npm run capture` | Chụp 9 ảnh mới riêng, không so và không cập nhật bộ chuẩn | `artifacts/candidate/` |
+
+Các lệnh trình duyệt chạy bản tĩnh đã build gần nhất. Khi chạy riêng, build lại trước. Công cụ tự mở Vite preview trên 127.0.0.1, mặc định cổng 4183, rồi đóng máy chủ khi xong. Nếu không nạp được khuôn mặt, kiểm tra các tệp dưới `public/assets`, trạng thái WebGL 2 và console trước khi so ảnh. Không đưa thư mục `artifacts/` vào Git.
+
+## Tái tạo ảnh từ đúng bản nguồn
+
+Để không lấy nhầm bản sau khi sửa làm chuẩn, có thể dựng commit gốc trong một worktree riêng. Các lệnh sau giả định đường dẫn mới chưa tồn tại và terminal đang ở thư mục gốc dự án C0 đã cài devDependencies.
+
+```sh
+git worktree add --detach ../thuni-source-88a5eae 88a5eae76fa5d774488e177d09a0ba9d2a03f70f
+npm --prefix ../thuni-source-88a5eae ci
+npm --prefix ../thuni-source-88a5eae run build
+VIEWER_DIST=../thuni-source-88a5eae/dist npm run capture
+```
+
+Trong PowerShell, thay dòng cuối bằng `$env:VIEWER_DIST = "../thuni-source-88a5eae/dist"`, chạy `npm run capture`, rồi `Remove-Item Env:VIEWER_DIST`. Bỏ biến này trước khi đo bản hiện tại. Dùng `git diff --no-index` cho từng ảnh nếu cần kiểm tra khớp tệp. Hai ảnh nén khác nhau vẫn có thể chứa các giá trị pixel giống nhau.
+
+## Tiêu chí so sánh
+
+- Ảnh được lấy bằng nút PNG sau khi chọn đúng góc và đợi hai nhịp khung hình. Chế độ giảm chuyển động loại bỏ sai lệch do nội suy. Kích thước cố định 960 × 540 và lực đẩy mặc định 42%. Mỗi góc dùng cùng tỷ lệ khung, thứ tự và điểm đích của [cameras.json](reference/c0/cameras.json).
+- Trên từng pixel, tính chênh lệch tuyệt đối lớn nhất trong ba kênh RGB. Đếm pixel nếu chênh lệch lớn hơn 12 trên thang 255. Đạt khi tỷ lệ này không quá 0,5% **và** sai số tuyệt đối trung bình của tất cả kênh RGB không quá 0,5 trên thang 255. Không so alpha vì trình xem xuất nền đặc. Đây là ngưỡng do dự án chọn cho C0.
+- Các ảnh trượt vẫn được giữ để xem bằng mắt. Trước khi kết luận, kiểm tra trình duyệt, GPU, DPR, độ phân giải, trạng thái tải, lực đẩy và nguồn build. Không tự nới ngưỡng để cho qua. Một thay đổi nhỏ có thể khuất trong tỷ lệ toàn ảnh nên vẫn kiểm tra riêng khu vực vừa sửa.
+- Bài kiểm thử hình học dùng SHA-256 làm dấu kiểm tra các mảng đỉnh, pháp tuyến, UV, chỉ số và ma trận bản thể theo thứ tự duyệt. Nó nhạy với cách sắp xếp bộ đệm. Nếu khác, đối chiếu hộp bao, kiểm tra API và mảng đã đổi. Không suy ra lỗi mỹ thuật chỉ từ dấu kiểm tra.
+- Ở giai đoạn thay đổi có chủ đích như C1, chạy kiểm tra trên mốc cũ trước, ghi các khác biệt có lý do theo góc. Tách phép thử bảo toàn mốc cũ khỏi ngưỡng nghiệm thu mới, lưu ảnh và số liệu mới dưới thư mục giai đoạn riêng. Vẫn giữ kiểm tra hình học hợp lệ, zoom, đối xứng phần thân và các chức năng cũ. Không ghi đè dữ liệu C0.
+
+## Đo hiệu năng
+
+Chạy riêng sau khi đóng tải khác. Đặt `SAMPLES` là số nguyên từ 10 trở lên, mặc định 20. Cùng một trang chạy lần lượt ở 960 × 540 và 390 × 844, ép canvas đầy khung và DPR 1, bật bay vòng, bỏ 5 nhịp khởi động rồi đo khoảng giữa các callback requestAnimationFrame. FPS bằng số khoảng chia thời gian thực tính bằng giây. P95 lấy mẫu thứ ceil(0,95 × N) trong dãy đã sắp xếp. Bộ nhớ JS là giá trị tức thời nếu trình duyệt cung cấp. Kết quả phụ thuộc thiết bị, nhiệt độ, trình duyệt và cách lập lịch. Phép đo đứng yên không đại diện cho lúc bay vì viewer chỉ vẽ lại khi cần.
+
+## Kiểm tra thủ công bổ sung
+
+| Tình huống | Thao tác | Dấu hiệu đạt |
+|---|---|---|
+| Liên tục về tỷ lệ | Từ toàn cảnh chọn mốc, cuộn chậm vào sàn rồi ra xa | Không nhảy điểm nhìn, đổi đơn vị m/km đúng |
+| Cảm ứng trên máy thật | Xoay, chụm, đổi hướng màn hình, chọn góc đuôi | Không tràn khung, vẫn bấm được nút |
+| Thiếu tài sản | Chặn riêng bản quét khuôn mặt trong môi trường thử | Ngoại thất còn dùng được, nút mặt tắt, hành trình bắt đầu tại sàn |
+| Mất ngữ cảnh đồ họa | Dùng môi trường thử hỗ trợ mô phỏng mất và phục hồi WebGL | Trạng thái chờ hiện đúng, bóng và khung nhìn trở lại |
+| Chụp sau thay đổi | Đổi góc, lực đẩy, phóng to rồi lưu | PNG đúng trạng thái, không có nút giao diện |

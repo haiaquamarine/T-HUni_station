@@ -1,0 +1,155 @@
+{
+  "overview": {
+    "title": "Toàn cảnh",
+    "positionKm": [
+      -16.0003174332,
+      10.3683640904,
+      30.5108519046
+    ],
+    "targetKm": [
+      -1.05,
+      0.91,
+      0
+    ],
+    "verticalFovDeg": 25,
+    "focalLengthMm": 44.40229,
+    "nearLimitKm": 13,
+    "farLimitKm": 150
+  },
+  "top": {
+    "title": "Nhìn từ trên",
+    "positionKm": [
+      1.1455235372,
+      39.5708116266,
+      36.7357548128
+    ],
+    "targetKm": [
+      0,
+      0.07,
+      0
+    ],
+    "verticalFovDeg": 17,
+    "focalLengthMm": 65.86607,
+    "nearLimitKm": 13,
+    "farLimitKm": 150
+  },
+  "side": {
+    "title": "Nhìn ngang",
+    "positionKm": [
+      0,
+      0.9,
+      52.903125
+    ],
+    "targetKm": [
+      0,
+      0.9,
+      0
+    ],
+    "verticalFovDeg": 17,
+    "focalLengthMm": 65.86607,
+    "nearLimitKm": 13,
+    "farLimitKm": 150
+  },
+  "bow": {
+    "title": "Mũi & chỉ huy",
+    "positionKm": [
+      -21.0945510567,
+      10.2184941566,
+      15.3035834023
+    ],
+    "targetKm": [
+      -5,
+      2,
+      0.75
+    ],
+    "verticalFovDeg": 37,
+    "focalLengthMm": 29.41987,
+    "nearLimitKm": 12.5,
+    "farLimitKm": 150
+  },
+  "stern": {
+    "title": "Đuôi & động cơ",
+    "positionKm": [
+      26.7664793808,
+      1.7637988218,
+      11.0560888067
+    ],
+    "targetKm": [
+      6.4,
+      0.6,
+      0
+    ],
+    "verticalFovDeg": 29,
+    "focalLengthMm": 38.06296,
+    "nearLimitKm": 12.5,
+    "farLimitKm": 150
+  },
+  "flank": {
+    "title": "Khoang tiếp nhận",
+    "positionKm": [
+      4.121454617,
+      -0.4518725247,
+      9.9025128532
+    ],
+    "targetKm": [
+      3.4236533961,
+      -0.7716980843,
+      6.9950077658
+    ],
+    "verticalFovDeg": 36,
+    "focalLengthMm": 30.29595,
+    "nearLimitKm": 0.35,
+    "farLimitKm": 44
+  },
+  "underside": {
+    "title": "Nhìn từ dưới",
+    "positionKm": [
+      22.5390035905,
+      -6.3076872572,
+      24.5761090349
+    ],
+    "targetKm": [
+      2.41,
+      0.48,
+      0
+    ],
+    "verticalFovDeg": 25,
+    "focalLengthMm": 44.40229,
+    "nearLimitKm": 13,
+    "farLimitKm": 150
+  },
+  "deck": {
+    "title": "Sàn bảo trì",
+    "positionKm": [
+      3.3601751652,
+      -1.0321980843,
+      7.430692908
+    ],
+    "targetKm": [
+      3.3495982545,
+      -1.0400080843,
+      7.4093362097
+    ],
+    "verticalFovDeg": 37,
+    "focalLengthMm": 29.41987,
+    "nearLimitKm": 0.00062,
+    "farLimitKm": 160
+  },
+  "face": {
+    "title": "Cận khuôn mặt",
+    "positionKm": [
+      3.3497053953,
+      -1.0399380843,
+      7.4100688221
+    ],
+    "targetKm": [
+      3.3495982545,
+      -1.0400080843,
+      7.4093362097
+    ],
+    "verticalFovDeg": 37,
+    "focalLengthMm": 29.41987,
+    "nearLimitKm": 0.000235,
+    "farLimitKm": 0.025
+  }
+}

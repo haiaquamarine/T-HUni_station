@@ -1,4 +1,8 @@
-# T-HUni Station · Cinematic
+# T-HUni Station · Mk.II Cinematic
+
+**C0 đã hoàn thành. C1 chưa bắt đầu.** Nhánh này giữ nguyên hình ảnh và chức năng của [phiên bản gốc](https://github.com/haiaquamarine/T-HUni_station/tree/88a5eae76fa5d774488e177d09a0ba9d2a03f70f). C0 tách các mô-đun và bổ sung bộ đo, ảnh chuẩn cùng kiểm thử hồi quy.
+
+[Hướng dẫn C0–C12](docs/CINEMATIC_ROADMAP.md) · [Checklist và kết quả](docs/PROGRESS.md) · [9 góc chuẩn](docs/DESIGN_SPEC.md) · [Chạy kiểm thử](docs/TESTING.md) · [Giới hạn](docs/TECHNICAL_LIMITATIONS.md)
 
 Tàu định cư liên sao 3D tương tác, dựng bằng Three.js. Bốn khung bên dưới được xuất từ cùng một mô hình WebGL bằng các góc **Nhìn từ trên**, **Nhìn ngang**, **Toàn cảnh** và **Nhìn từ dưới**.
 
@@ -9,7 +13,7 @@ Tàu định cư liên sao 3D tương tác, dựng bằng Three.js. Bốn khung 
 Cần Node.js 20.19+ hoặc 22.12+ và trình duyệt hỗ trợ WebGL 2. Để chạy bản này trong một thư mục mới, dùng các lệnh sau.
 
 ```sh
-git clone --branch feature/thuni-cinematic https://github.com/haiaquamarine/T-HUni_station.git
+git clone --branch feature/thuni-mkii-cinematic https://github.com/haiaquamarine/T-HUni_station.git
 cd T-HUni_station
 npm ci
 npm run dev
@@ -49,8 +53,8 @@ Phép tính giả định khối lượng không đổi **10¹⁴ kg**, lực đ
 ## Phát triển và kiểm thử
 
 - `npm test` kiểm tra đối xứng, hướng pháp tuyến, hướng tiếp cận sân đỗ, kích thước bao, các biến đổi hình học, 24 nguồn sáng động cơ và phép tính lực đẩy. Bài kiểm thử Node.js bỏ qua thao tác vẽ texture trên canvas.
-- `npm run build` tạo bản tĩnh trong `dist/`. Dùng `npm run preview` để xem thử. Khi kiểm tra hình ảnh, đối chiếu bốn góc đầu trang, thử xuất PNG và kiểm tra hành trình camera ở cả màn hình dọc và ngang.
-- `src/hull.js` tạo thân, giáp, vật liệu, bóng tiếp xúc và cụm động cơ theo đơn vị km. Trục X dương hướng về đuôi. Các bộ phận lặp được gom bằng InstancedMesh.
+- `npm run build` tạo bản tĩnh trong `dist/`. Dùng `npm run preview` để xem thử. Sau khi cài Chromium theo [hướng dẫn](docs/TESTING.md), dùng `npm run check` để kiểm tra cả build, hình ảnh và thao tác. Khi kiểm tra hình ảnh, đối chiếu bốn góc đầu trang, thử xuất PNG và kiểm tra hành trình camera ở cả màn hình dọc và ngang.
+- `src/hull.js` tạo thân, giáp, bóng tiếp xúc và cụm động cơ theo đơn vị km. Trục X dương hướng về đuôi. Các bộ phận lặp được gom bằng InstancedMesh.
 - `src/shipyards.js` dựng vòm, bộ tản nhiệt, khoang hàng và sân tiếp nhận. `src/propulsion.js` chứa các giả định động lực học theo hệ SI.
-- `src/main.js` quản lý ánh sáng, camera và xuất ảnh. Khi khung nhìn đứng yên, ứng dụng ngừng vẽ lại cảnh 3D. GPU yếu có thể mất thêm thời gian dựng vật liệu và bóng ở lần đầu.
+- `src/main.js` điều phối trình xem và xuất ảnh. C0 tách ánh sáng sang `src/lighting/exterior.js`, camera sang `src/cinematic/presets.js`, vật liệu sang `src/materials/steel.js` và bộ sinh số sang `src/core/random.js`. Khi khung nhìn đứng yên, ứng dụng ngừng vẽ lại cảnh 3D. GPU yếu có thể mất thêm thời gian dựng vật liệu và bóng ở lần đầu.
 - `src/maintenance.js` dựng sàn theo mét. Bản quét khuôn mặt của **Lee Perry-Smith / Infinite Realities** được thu nhỏ và lắp vào mũ vũ trụ. Mẫu và bản đồ đi kèm lấy từ [Three.js examples](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith), theo giấy phép [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Xem [ghi chú giấy phép gốc](public/assets/LeePerrySmith-LICENSE.txt).

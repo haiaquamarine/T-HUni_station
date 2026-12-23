@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { createStation, randomSequence } from './hull.js'
+import { createRenderer, addLighting, createStars } from './lighting/exterior.js'
+import { createPresets, defaultFov, minimumPersonDistance } from './cinematic/presets.js'
+import { createStation } from './hull.js'
 import { createMaintenancePlatform } from './maintenance.js'
 import { burn } from './propulsion.js'
 import './style.css'
@@ -26,47 +27,13 @@ try {
 }
 
 function start() {
-  const renderer = new THREE.WebGLRenderer({
-    antialias: true, alpha: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance',
-  })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7))
-  renderer.setClearColor(0x080e1c, 0)
-  renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.01
-  renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = THREE.PCFShadowMap
-  renderer.shadowMap.autoUpdate = false
-  renderer.shadowMap.needsUpdate = true
+  const renderer = createRenderer()
   host.append(renderer.domElement)
   renderer.domElement.setAttribute('aria-label', 'Ngoại thất của T-HUni Station')
   renderer.domElement.tabIndex = 0
 
   const scene = new THREE.Scene()
-  const room = new RoomEnvironment()
-  const pmrem = new THREE.PMREMGenerator(renderer)
-  const reflection = pmrem.fromScene(room, .034)
-  scene.environment = reflection.texture
-  scene.environmentIntensity = .215
-  scene.environmentRotation.y = .83
-  pmrem.dispose()
-  room.dispose()
-
-  const key = new THREE.DirectionalLight(0xffeadc, 4.35)
-  key.position.set(-33, 21, -9)
-  key.target.position.set(0, 1.7, 0)
-  key.castShadow = true
-  Object.assign(key.shadow.camera, { left: -17, right: 17, top: 14, bottom: -14, near: 12, far: 70 })
-  key.shadow.camera.updateProjectionMatrix()
-  key.shadow.mapSize.set(2048, 2048)
-  key.shadow.bias = -.00016
-  key.shadow.normalBias = .018
-  key.shadow.radius = 2.5
-
-  const fill = new THREE.DirectionalLight(0xd8def1, .77)
-  fill.position.set(13, 14, 19)
-  const rim = new THREE.DirectionalLight(0xdbeaff, .97)
-  rim.position.set(18, 7, -26)
-  scene.add(key, key.target, fill, rim, new THREE.HemisphereLight(0xb3bdc9, 0x989298, .64))
+  addLighting(scene, renderer)
 
   const { station, setDrive } = createStation()
   station.traverse((object) => {
@@ -81,7 +48,6 @@ function start() {
   buttons.find((button) => button.dataset.view === 'face').disabled = true
   const faceButton = buttons.find((button) => button.dataset.view === 'face')
 
-  const defaultFov = 37
   const camera = new THREE.PerspectiveCamera(defaultFov, 1, .01, 400)
   const controls = new OrbitControls(camera, renderer.domElement)
   controls.enableDamping = true
@@ -91,7 +57,7 @@ function start() {
   controls.enablePan = true
   controls.maxDistance = 150
   controls.target.set(0, 1.4, 0)
-  const minimumPersonDistance = .00062
+  const preset = createPresets(camera, deck)
   const personFront = new THREE.Vector3(0, 0, 1).applyQuaternion(deck.group.quaternion)
   const markerProjection = new THREE.Vector3()
   const markerOffset = new THREE.Vector3()
@@ -181,46 +147,10 @@ function start() {
   })
   tourButton.disabled = true
 
-  function fit(direction, target, distance, fov = defaultFov) {
-    const radius = distance * Math.max(.86, 1.65 / camera.aspect)
-    return {
-      target, position: target.clone().addScaledVector(direction.normalize(), radius),
-      nearLimit: Math.min(13, distance * .50), farLimit: Math.max(150, radius * 1.4), fov, title: '',
-    }
-  }
-
   function setFieldOfView(fov) {
     if (camera.fov === fov) return
     camera.fov = fov
     camera.updateProjectionMatrix()
-  }
-
-  function preset(name) {
-    const center = new THREE.Vector3(0, .9, 0)
-    switch (name) {
-      case 'top': return { ...fit(new THREE.Vector3(.029, 1, .93), new THREE.Vector3(0, .07, 0), Math.max(58, camera.aspect * 32.7), 17), title: 'Nhìn từ trên' }
-      case 'side': return { ...fit(new THREE.Vector3(0, 0, 1), center, 57, 17), title: 'Nhìn ngang' }
-      case 'bow': return { ...fit(new THREE.Vector3(-.94, .48, .85), new THREE.Vector3(-5, 2.0, .75), 25), title: 'Mũi & chỉ huy' }
-      case 'stern': return { ...fit(new THREE.Vector3(1.4, .08, .76), new THREE.Vector3(6.4, .6, 0), 25, 29), title: 'Đuôi & động cơ' }
-      case 'underside': return { ...fit(new THREE.Vector3(.86, -.29, 1.05), new THREE.Vector3(2.41, .48, 0), 35, 25), title: 'Nhìn từ dưới' }
-      case 'person': return {
-        target: deck.faceTarget, position: camera.position.clone(), nearLimit: minimumPersonDistance,
-        farLimit: Math.max(160, camera.position.distanceTo(deck.faceTarget)), fov: camera.fov,
-        title: 'Người làm mốc',
-      }
-      case 'deck': return {
-        target: deck.faceTarget, position: deck.deckPosition, nearLimit: minimumPersonDistance,
-        farLimit: 160, title: 'Sàn bảo trì',
-      }
-      case 'face': return {
-        target: deck.faceTarget, position: deck.facePosition, nearLimit: .000235, farLimit: .025, title: 'Cận khuôn mặt',
-      }
-      case 'flank': return {
-        ...fit(new THREE.Vector3(.24, .11, 1), deck.group.position.clone().add(new THREE.Vector3(.07, .27, -.41)), 3.24, 36),
-        nearLimit: .35, farLimit: 44, title: 'Khoang tiếp nhận',
-      }
-      default: return { ...fit(new THREE.Vector3(-.49, .31, 1), new THREE.Vector3(-1.05, .91, 0), 38, 25), title: 'Toàn cảnh' }
-    }
   }
 
   function limits(shot) {
@@ -491,25 +421,4 @@ function start() {
     frame = requestAnimationFrame(tick)
   }
   frame = requestAnimationFrame(tick)
-}
-
-function createStars() {
-  const random = randomSequence(341)
-  const coordinates = []
-  const colors = []
-  for (let i = 0; i < 2250; i++) {
-    const angle = random() * Math.PI * 2
-    const y = random() * 2 - 1
-    const xz = Math.sqrt(1 - y * y)
-    const radius = 175 + random() * 15
-    coordinates.push(Math.cos(angle) * xz * radius, y * radius, Math.sin(angle) * xz * radius)
-    const shade = .15 + Math.pow(random(), 2) * .56
-    colors.push(shade * .83, shade * .92, shade)
-  }
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(coordinates, 3))
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
-  return new THREE.Points(geometry, new THREE.PointsMaterial({
-    size: .9, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: .59,
-  }))
 }

@@ -221,7 +221,7 @@ function makeAstronaut() {
   return { person, scannedHead }
 }
 
-export function createMaintenancePlatform() {
+export function createDeckLayout() {
   const opening = dockFrame()
   const surface = new THREE.Vector3(0, -.291, .961).applyQuaternion(opening.quaternion).add(opening.position)
   const orientation = Math.atan2(opening.normal.x, opening.normal.z)
@@ -230,16 +230,21 @@ export function createMaintenancePlatform() {
   group.rotation.y = orientation
   group.scale.setScalar(.001)
 
-  const deck = makeDeck()
-  group.add(deck)
-  const { person, scannedHead } = makeAstronaut()
-  person.position.set(-3.4, .03, 4.8)
-  group.add(person)
   group.updateMatrixWorld(true)
   const world = (x, y, z) => group.localToWorld(new THREE.Vector3(x, y, z))
   const faceTarget = world(-3.4, 1.69, 4.86)
   const facePosition = world(-3.19, 1.76, 5.57)
   const deckPosition = world(10.1, 9.5, 24.5)
+  return { group, world, faceTarget, facePosition, deckPosition }
+}
+
+export function createMaintenancePlatform() {
+  const { group, world, faceTarget, facePosition, deckPosition } = createDeckLayout()
+  const deck = makeDeck()
+  group.add(deck)
+  const { person, scannedHead } = makeAstronaut()
+  person.position.set(-3.4, .03, 4.8)
+  group.add(person)
   const localLight = new THREE.DirectionalLight(0xf6e5dd, 2.1)
   localLight.position.copy(world(9, 12, 23))
   localLight.target.position.copy(faceTarget)
