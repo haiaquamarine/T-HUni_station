@@ -33,6 +33,10 @@
   },
   "portTriangles": 16440,
   "minShuttleMetres": 116.20301600071272,
+  "exhaust": {
+    "rays": 120,
+    "blocked": []
+  },
   "shots": [
     {
       "title": "Xuất hiện",

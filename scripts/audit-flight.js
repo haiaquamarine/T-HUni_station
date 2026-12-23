@@ -1,5 +1,6 @@
 import { Box3, Matrix4, Vector3, DoubleSide, Raycaster } from 'three'
-import { createStation } from '../src/hull.js'
+import { nozzleOffsets } from '../src/engineering/layout.js'
+import { createStation, driveMounts } from '../src/hull.js'
 import { createDeckLayout } from '../src/maintenance.js'
 import { cuts, duration, fps, sequence } from '../src/cinematic/sequence.js'
 import { measureStation } from './station-metrics.js'
@@ -78,9 +79,23 @@ let portTriangles = 0
 port.group.traverse(m=>{
   if (m.isMesh) portTriangles += (m.geometry.index?.count ?? m.geometry.attributes.position.count)*m.count/3
 })
-const report = {zones,portTriangles,minShuttleMetres,shots,districts:station.userData.districts}
+// Five parallel rays per bell sample the core, not a diverging plume.
+const exhaust = {rays:0,blocked:[]}
+for (const [cluster,mount] of driveMounts().entries()) {
+  for (const z of nozzleOffsets) {
+    for (const [dy,dz] of [[0,0],[.14,0],[-.14,0],[0,.14],[0,-.14]]) {
+      const origin = new Vector3(.79,dy,z+dz).multiplyScalar(mount.size)
+        .applyQuaternion(mount.quaternion).add(mount.position)
+      const beam = new Raycaster(origin,mount.aft,0,6)
+      const hit = beam.intersectObjects(regions.map(r=>r.mesh),false)[0]
+      exhaust.rays++
+      if (hit) exhaust.blocked.push({cluster,z,dy,dz,distance:hit.distance})
+    }
+  }
+}
+const report = {zones,portTriangles,minShuttleMetres,exhaust,shots,districts:station.userData.districts}
 mkdirSync('artifacts',{recursive:true})
 writeFileSync('artifacts/flight.json',JSON.stringify(report,null,2)+'\n')
 console.table(shots)
 console.log({portTriangles,minShuttleMetres})
-if (shots.some(s=>s.intersections.length) || minShuttleMetres < 35) process.exitCode=1
+if (exhaust.blocked.length || shots.some(s=>s.intersections.length) || minShuttleMetres < 35) process.exitCode=1

@@ -1,3 +1,4 @@
+import { MathUtils } from 'three'
 import { nozzleThrust, availableWatts, mass, heatBudget, wrench } from './budget.js'
 import { driveMounts } from '../hull.js'
 
@@ -7,14 +8,18 @@ const capacity = 3e10 // J/K for the active circuit, illustrative
 const thrust = level => 3 * nozzleThrust * level
 export const phases = ['Tắt','Khởi động','Chờ','Tăng lực','Ổn định','Giảm lực','Làm nguội']
 
+export function powerLimit(offline, supply = availableWatts) {
+  const count = offline < 0 ? 8 : 7
+  return MathUtils.clamp(supply / heatBudget(thrust(count)).power,0,1)
+}
+
 export function plant(initial = 0) {
   let residue = 0, spool = initial ? 60 : 0, level = initial
   let temperature = 300, velocity = 0, phase = initial ? 4 : 0
   let cutoff = false
   return function advance(seconds, request, { offline = -1, supply = availableWatts, fault = false } = {}) {
     const count = offline < 0 ? 8 : 7
-    const cap = Math.max(0, supply / heatBudget(thrust(count)).power)
-    const limit = Math.min(1, cap)
+    const limit = powerLimit(offline,supply)
     residue += seconds
     while (residue + 1e-10 >= step) {
       residue -= step

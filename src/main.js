@@ -1,6 +1,6 @@
 import { createPlayer } from './cinematic/player.js'
 import { createPort, portClock } from './operations/port.js'
-import { plant, readout } from './engineering/plant.js'
+import { plant, powerLimit, readout } from './engineering/plant.js'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createRenderer, addLighting, createStars } from './lighting/exterior.js'
@@ -114,9 +114,10 @@ function start() {
     const target = throttle.valueAsNumber / 100
     const fault = byId('overheat').checked
     const supply = byId('shortage').checked ? .6e12 : undefined
-    if (!dynamic.checked) drive = plant(fault ? 0 : supply ? Math.min(.25,target) : target)
+    const offline = Number(byId('failure').value)
+    if (!dynamic.checked) drive = plant(fault ? 0 : Math.min(powerLimit(offline,supply),target))
     const state = drive(dynamic.checked ? dt : 1/30, target, {
-      offline: Number(byId('failure').value), supply, fault,
+      offline, supply, fault,
     })
     setDrive(state.levels)
     byId('plant').textContent = readout(state, dynamic.checked)

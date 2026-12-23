@@ -35,3 +35,15 @@ flowchart TD
 - Giả định nguồn điện khả dụng riêng cho đẩy 2,5 TW, hiệu suất 75%, tốc độ dòng ra 15 km/s. 24 × 10 MN cho lưu lượng 16.000 kg/s, công suất dòng 1,8 TW và nhiệt thải 0,6 TW. Giữ 1 giờ tiêu hao 57,6 triệu kg, nhỏ so với 10¹⁴ kg nên phép dự báo Δv cũ vẫn dùng khối lượng không đổi.
 - Tính bức xạ một mặt bằng εσA(T⁴−3⁴), ε = 0,88. Tạm dùng 36% diện tích dài × rộng của 28 dãy ngoài, được 14,085 km². Ở 1.200 K cần 5,799 km², ở 800 K cần khoảng 29,36 km² nên thiếu. Bỏ qua tự che, tải lạnh, tổn thất nguồn và giới hạn vật liệu. Phải khảo sát nhiệt độ và góc nhìn bầu trời trước khi dùng làm cơ sở thiết kế.
 - Kiểm tra bằng `node --test tests/budget.test.js`. Thay khối lượng ở `src/engineering/budget.js` và kích thước ở `layout.js` để khảo sát độ nhạy. Bố trí vật thể phụ là trang trí trong ngân sách khối lượng từng khu, chưa có dữ liệu khối lượng từng linh kiện.
+
+### Kết quả vận hành C8–C10
+
+| Trường hợp | Công suất đẩy | Lưu lượng | Diễn giải |
+|---|---:|---:|---|
+| Tắt | 0 TW | 0 kg/s | Vận tốc tích lũy giữ nguyên khi trôi |
+| 42%, 8 cụm | 1,008 TW | 6.720 kg/s | Dự báo Δv một giờ 3,62 mm/s |
+| 42%, 7 cụm | 0,882 TW | 5.880 kg/s | Có lực ngang và mô-men lệch |
+| 42%, 7 cụm, nguồn 0,6 TW | 0,600 TW | 4.000 kg/s | Tối đa 28,57% mỗi cụm còn hoạt động |
+| 100%, 8 cụm | 2,400 TW | 16.000 kg/s | Mô-men Z +8,413 GN·m chưa bù |
+
+`node scripts/audit-flight.js` dò năm tia trên mỗi miệng vòi, dọc trục nghiêng của chính cụm đó, từ mặt ngoài vỏ bảo vệ tới 6 km. Tâm và bốn điểm cách tâm 0,14 lần tỷ lệ cụm đều thông thoáng trên hình học tĩnh. Phép thử chưa tính độ mở dòng, nhiệt xâm nhập, trường điện từ, xoay khớp hoặc vật thể di động. Tổng khối lượng và trọng tâm ở C4–C10 vẫn là giả định theo vùng của C2.

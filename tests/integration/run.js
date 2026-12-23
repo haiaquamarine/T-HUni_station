@@ -67,7 +67,7 @@ await withBrowser(async open => {
   await change('#failure','0')
   assert.match(await page.textContent('#plant'),/5880 kg/)
   await click('#shortage')
-  assert.match(await page.textContent('#plant'),/3500 kg/)
+  assert.match(await page.textContent('#plant'),/0.600 TW · 4000 kg/)
   await click('#overheat')
   assert.match(await page.textContent('#plant'),/Ngắt nhiệt/)
   await click('#overheat')
