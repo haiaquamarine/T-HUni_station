@@ -1,3 +1,4 @@
+import { blueprints } from './architecture/districts.js'
 import { serviceStrips } from './engineering/armor.js'
 import { radiatorBanks, sockets } from './engineering/layout.js'
 export { sockets } from './engineering/layout.js'
@@ -544,14 +545,22 @@ export function createStation() {
   const fabric = fabrication()
   const part = fabric.part
   addArmor(station, part, m, skin, random)
+  const districts = []
+  // Keep the central bridge; alternate supporting buildings between flanks.
+  const assignments = [0, 21, 9, 31, 20, 5, 22, 14, 6, 13, 17, 27, 25, 18, 33,
+    10, 23, 3, 7, 15, 12, 28, 26, 19, 35]
   function dome(x, a, radius, type = '') {
+    const plan = blueprints[assignments[districts.length]]
+    radius *= plan.radius
     const f = hullFrame(x, a)
     // Level the observation decks, embedding their downhill foundations.
     f.quaternion.slerp(new THREE.Quaternion(), .75)
     f.position.y -= (type === 'bridge' ? .062 : .134) * radius
     part(f, 'collar', m.casing, 0, -.21 * radius, 0, 2.64 * radius, .42 * radius, 2.64 * radius)
     shade(x, a, radius * 1.81, radius * 1.77)
-    habitat(part, m, f, radius, type, random, halo)
+    districts.push({ id: plan.id, x, a, radius, district: plan.district,
+      position: f.position.toArray(), clearance: radius * plan.clearance })
+    habitat(part, m, f, radius, type, random, halo, plan)
   }
   dome(-6.15, RIDGE, 1.52, 'bridge')
   dome(-9.04, RIDGE, .68, 'relay')
@@ -632,6 +641,7 @@ export function createStation() {
       lamp.scale.setScalar(diameter * (.75 + power))
     }
   }
+  station.userData.districts = districts
   return { station, setDrive }
 }
 

@@ -1,3 +1,4 @@
+import { crown } from './architecture/districts.js'
 import * as THREE from 'three'
 
 const TAU = Math.PI * 2
@@ -21,8 +22,11 @@ function spire(add, m, x, y, z, height) {
   add('sphere', m.warm, x, y + height, z, .036, .036, .036)
 }
 
-export function habitat(part, m, frame, radius, type, random, halo) {
-  const add = fitter(part, frame, radius)
+export function habitat(part, m, frame, radius, type, random, halo, plan) {
+  const base = fitter(part, frame, radius)
+  const add = (shape, mat, x, y, z, w, h, d, q) =>
+    base(shape, mat, x, y * plan.height, z, w, h * plan.height, d, q)
+  crown(part, m, frame, radius, plan)
   const bridge = type === 'bridge'
   const polar = (shape, mat, angle, r, y, w, h, d) =>
     add(shape, mat, Math.cos(angle) * r, y, Math.sin(angle) * r, w, h, d, yaw(-angle))
@@ -40,7 +44,7 @@ export function habitat(part, m, frame, radius, type, random, halo) {
     ['disc', m.brass, .426, 1.99, .011],
     ['collar', m.armor, .457, 2.02, .059],
     ['cap', m.armor, .484, 1.78, bridge ? .31 : .65],
-  ]) add(shape, mat, 0, y, 0, diameter, h, diameter)
+  ]) if (shape !== 'cap' || bridge) add(shape, mat, 0, y, 0, diameter, h, diameter)
   for (let i = 0; i < 96; i++) {
     const a = i * TAU / 96
     if (i % 4 === 0) {
@@ -58,7 +62,7 @@ export function habitat(part, m, frame, radius, type, random, halo) {
         polar('strip', lit < .12 ? m.white : lit < .45 ? m.dim : m.warm, a, r, y, .017, .018, .025 + .023 * random())
       }
     }
-    if (i % 6 === 0) {
+    if (bridge && i % 6 === 0) {
       // Reinforcing meridians on the shield.
       for (let j = 0; j < 7; j++) {
         const phi = (j + .5) * .185
@@ -85,7 +89,7 @@ export function habitat(part, m, frame, radius, type, random, halo) {
     for (let i = 0; i < 11; i++) {
       polar('pipe', m.bright, i * TAU / 11, .35, 1.065, .017, .14 + random() * .26, .017)
     }
-  } else {
+  } else if (['sensor', 'petal'].includes(plan.roof)) {
     add('disc', m.casing, 0, .81, 0, .35, .04, .35)
     add('collar', m.bright, 0, .837, 0, .22, .031, .22)
     if (type === 'relay') spire(add, m, 0, .85, 0, .61)
