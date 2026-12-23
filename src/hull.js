@@ -1,3 +1,4 @@
+import { gantry } from './engineering/gantry.js'
 import { blueprints } from './architecture/districts.js'
 import { serviceStrips } from './engineering/armor.js'
 import { radiatorBanks, sockets } from './engineering/layout.js'
@@ -605,6 +606,7 @@ export function createStation() {
     serviceStrips(part, m, wrap, side)
     addUtilityBlocks(part, m, wrap, side)
     dock(part, m, dockFrame(side), .88, halo)
+    gantry(part, m, dockFrame(side))
     shade(3.49, mirror(-.291), 2.1, .92)
     for (const [x, a, size] of [[6.31, 1.21, .81], [7.48, -.79, .64], [-2.16, -1.18, .55]]) {
       const f = wrap(x, a)

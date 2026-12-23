@@ -9,3 +9,9 @@ test('C4: distinct variants with mounting, service and access envelopes', () => 
     assert.ok(p.doors >= 2 && p.radius <= 1 && Math.hypot(...p.port) < p.clearance)
   }
 })
+
+import { kits } from '../src/engineering/gantry.js'
+test('C5 service rail sizes and spacing', () => {
+  assert.equal(new Set(kits.map(k => k.id)).size, 100)
+  for (const kit of kits) assert.ok(kit.widthM < kit.pitchM && kit.depthM <= 10)
+})
