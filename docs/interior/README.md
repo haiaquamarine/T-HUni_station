@@ -1,8 +1,8 @@
 # T-HUni Mk.III · Thiết kế nội thất tàu định cư
 
-**Hồ sơ I0 · 24/12/2026 · Bản đề xuất 0.1**
+**Hồ sơ I0 và bản chạy 2D I1–I10 · 24/12/2026**
 
-Nhánh `feature/thuni-mkiii-interior` kế thừa [Mk.II tại fdf1365](https://github.com/haiaquamarine/T-HUni_station/commit/fdf1365dabff1d0c019504b3fe42549f02813351). I0 chỉ gồm tài liệu, bảng tọa độ và sơ đồ phẳng. Khi chạy ứng dụng, bạn vẫn thấy [trình xem Mk.II](../HUONG_DAN_SU_DUNG.md) như cũ. Chưa có phòng, nút vào tàu hoặc chế độ cắt lớp mới.
+Nhánh `feature/thuni-mkiii-interior` kế thừa [Mk.II tại fdf1365](https://github.com/haiaquamarine/T-HUni_station/commit/fdf1365dabff1d0c019504b3fe42549f02813351). I0 chỉ gồm tài liệu, bảng tọa độ và sơ đồ phẳng. Từ mốc I1–I10, mở **Nội thất 2D** trong [trình xem Mk.II](../HUONG_DAN_SU_DUNG.md) hoặc tạo bản riêng bằng `npm run interior`. Đọc [hướng dẫn thực hành](IMPLEMENTATION.md) để phân biệt chức năng đã chạy với đề xuất thiết kế.
 
 ## Bức tranh tổng thể
 
@@ -41,6 +41,6 @@ Một người vừa xuống con thoi tại Sân 07 sẽ thấy cửa khoang ch�
 
 ### Ranh giới với Mk.II
 
-Giữ [phân vùng, khối lượng và tải C2](../ENGINEERING.md), [mốc hình học C0](../DESIGN_SPEC.md), [hệ thống C1–C10](../MKII.md), [LOD và quy trình C11–C12](../PRODUCTION.md). Không thay trọng tâm, nguồn cấp cho động cơ, vỏ, màu đèn, đường máy, mã ứng dụng, bộ kiểm thử hoặc ảnh chuẩn. Các mô tả ở đây là đầu vào cho những lần triển khai riêng sau này.
+Giữ [phân vùng, khối lượng và tải C2](../ENGINEERING.md), [mốc hình học C0](../DESIGN_SPEC.md), [hệ thống C1–C10](../MKII.md), [LOD và quy trình C11–C12](../PRODUCTION.md). Bản 2D giữ trọng tâm, nguồn cấp cho động cơ, vỏ, màu đèn, đường máy, các bài kiểm thử cũ và ảnh chuẩn. Mã tích hợp chỉ mở bản đồ, đọc thông số, tạm dừng và tiếp tục trình xem.
 
-**Đề nghị bước tiếp theo** là I1, kiểm chứng giới hạn không gian, dung lượng và tuyến ở dạng dữ liệu 2D. Chỉ xem xét dựng thử sau khi có yêu cầu mới và đã chốt các quyết định ảnh hưởng hình học.
+**Phạm vi tiếp theo** còn phụ thuộc [các vấn đề mở](REVIEW.md). I4 chưa được phép dựng 3D. Các kết quả I5–I10 mới được kiểm tra ở mức dữ liệu và giao diện phẳng.

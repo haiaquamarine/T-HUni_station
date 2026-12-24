@@ -2,6 +2,35 @@
 
 [Hồ sơ I0](README.md) · [Lộ trình](ROADMAP.md) · [Giới hạn kế thừa](../TECHNICAL_LIMITATIONS.md)
 
+## Nhật ký I1–I10 · 24/12/2026
+
+Đầu vào [c9d4879](https://github.com/haiaquamarine/T-HUni_station/commit/c9d48792ac458585a360f2ca692154f6eb82a2dc), nhánh `feature/thuni-mkiii-interior`. Xem [phạm vi chạy thực tế](IMPLEMENTATION.md), [số đo I1](evidence/audit.json) và [tuyến, tải, nhật ký S01–S10](evidence/scenarios.json). Các mục dưới đây cập nhật đánh giá I0, cùng ngày và cùng mốc đầu vào. Không nghiệm thu 3D hoặc chuyển I11–I12.
+
+| Mã | Đã kiểm tra trong phạm vi 2D | Còn mở và điều kiện kiểm tra lại |
+|---|---|---|
+| Q01 · I1/I6 | Tạm dùng 12.000 người gồm cả kíp. Thử 9.600 và 15.000. Mức cao thiếu 3.000 chỗ | Chốt số khách, thời hạn hành trình, vi trọng lực, tải giáo dục và y tế trước khi cố định công suất |
+| Q02 · I1 | Dự phòng đồng nhất 240 m. Phần nhỏ nhất còn 81,5 m trên các tiết diện mẫu. Giữ tâm C2 | Đo chiều dày từng vùng, gối đỡ và mạng ống. Chạy lại kiểm tra sau khi có tải phòng và hình học thật |
+| Q03 · I2/I4 | Không tạo cạnh bệ ngoài → sảnh. F01-L02-R01 bị chặn. R03 và R07 là điểm sau khóa | Cần thiết kế đoạn xuyên vỏ, kiểm tra bán kính cong, áp suất và bến F02. Khóa mô phỏng hiện chỉ có nhánh A, một chiều |
+| Q04 · I2/I6 | Hai lối từ G13, một cửa tại R04. Chặn D148 khóa cả hai đường ra. K04 mất vẫn có cầu sang H2P | Chưa chứng minh độc lập của giếng, vách, điện, hồi khí và hành lang. Đồ thị cho chuyển nhánh tại ga, không mô phỏng mọi vách trung gian |
+| Q05 · I6/I10 | Mất nơi trú A và thêm khói là hai phép thử riêng và kết hợp. Khi H3P cô lập, vẫn thiếu 400 chỗ | Cần thử mất tầng, công suất chuyển người, bức xạ, thời gian tới nơi và năng lực cứu sinh. Chưa mô phỏng từng người |
+| Q06 · I7–I9 | Đã tách nước dịch vụ, tải đẩy và số liệu chưa biết. Chuyển hàng theo từng lần xác nhận | Chưa có khẩu phần, kho, phân phối điện, tổn thất nhiệt, tuyến tháo máy và bù mô-men. Các liên hệ máy là sơ đồ. Điểm chờ và khả năng quay cáng cần đo |
+| Q07 · I5/I10 | K10 → K04 mất 450 giây theo giả định. Lấy mẫu tải đến giây 960 khi bình thường, hỏng A hoặc đóng K04 | Đổi tàu và đi nội bộ chưa tính thời gian. Đoàn mẫu và sổ lượt lên tàu tách riêng. Cần thử công suất thật, nhánh ngắn, quay đầu và chuyến nối |
+| Q08 · I3/I4 | Chỉ tạo sơ đồ tầng đang dùng. Có bản chạy riêng không cần WebGL | Chờ yêu cầu 3D để đo tài nguyên, va chạm, tầm với và ba góc F01. Chưa kiểm tra thiết bị thật, GPU rời hoặc mọi trình duyệt |
+| Q09 · I8 | BRG/COM và các đầu dò dùng dữ liệu, không chèn cửa sổ | Cần đối chiếu hướng nhìn, vật liệu và giấy phép nếu bổ sung tài sản |
+| Q10 · I3/I10 | Tách trạng thái, chỉ đọc Mk.II khi mở, khóa thay đổi lúc vào từ phim. Không ghi ngược động cơ hay đồng hồ sân | Chưa có đồng bộ hai chiều, lưu lượt sau tải lại hay khôi phục khi mất ngữ cảnh đồ họa. Kiểm tra lại nếu thay quyền ghi hoặc trạng thái phim |
+
+### Bằng chứng chạy thử
+
+Linux x86-64, Node 24.24.0, Chromium 158.0.8127.0, SwiftShader cho WebGL. Không dùng kết quả này để cam kết tốc độ. [Cách tái hiện](IMPLEMENTATION.md) và [mã kiểm thử nội thất](../../tests/interior.test.js).
+
+- `npm run audit:interior` đối chiếu các tệp đã ghi. Có 66 khối, 403 tầng hoặc nhịp, 13.749 ô và 17.000 cửa. Không phát hiện xung đột ở các mẫu.
+- `npm test` đạt 31/31, gồm 20 bài cũ và 11 bài nội thất. Bản build giữ cảnh báo dung lượng gói chính của Vite. Atlas web nạp riêng khi yêu cầu.
+- `npm run test:visual` khớp 9/9 ảnh C10 ở ngưỡng gốc, chênh 0 pixel. Giữ nguyên tệp chuẩn, camera và quy trình dựng phim. Không xuất lại phim Blender.
+- [Kiểm thử atlas](../../tests/integration/interior.js) ở 1.366 và 390 px khi ngắt mạng. Kiểm tra mặt cắt, tìm kiếm, tải JSON, đổi tuyến, S01–S10 và giữ trạng thái khi đổi lớp. Ảnh đối chiếu R04 được sinh khi chạy thử. Lần đầu thử chọn cụm đẩy trong bảng đang thu gọn gây hết giờ. Đã sửa thao tác kiểm thử để mở bảng trước.
+- `npm run check` đạt cả giao diện desktop, toàn màn hình, vận hành, phim và hành trình cảm ứng. Sau chỉnh sửa cơ chế đóng, đã tạo lại bản web, kiểm tra mở, thoát bằng Esc và ẩn nút với `?interior=0`. Kiểm tra liên kết tương đối trong hồ sơ không phát hiện tệp thiếu.
+- Phát hiện lỗi mở lại rất nhanh khi trình duyệt đã trả tiêu điểm nhưng sự kiện đóng chưa đến. Đã xử lý kết thúc lượt cũ trước khi mở lại và bỏ qua sự kiện đóng cũ khi cửa sổ mới đang hiện. Bản cuối qua 10 vòng, thử đóng và mở trong cùng tác vụ, kiểm tra tiêu điểm, nhãn góc, khoảng cách, sân, cụm 4, khóa và phim tại khung 120. Chưa so mọi ma trận camera lúc đang kéo.
+- `npm run offline` và `npm run test:offline` kiểm tra 5 cặp mức chi tiết và góc nhìn trong tệp Mk.II tích hợp. Chạy độc lập với bản HTML chỉ chứa atlas. Hai tệp được sinh vào `artifacts/`, không đưa đầu ra biên dịch vào lịch sử mã nguồn.
+
 ## Nhật ký I0 · 24/12/2026
 
 - Nhánh nguồn `feature/thuni-mkii-cinematic` tại [fdf1365](https://github.com/haiaquamarine/T-HUni_station/commit/fdf1365dabff1d0c019504b3fe42549f02813351). Nhánh làm việc `feature/thuni-mkiii-interior`.

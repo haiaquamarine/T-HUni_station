@@ -1,0 +1,985 @@
+{
+  "populations": [
+    {
+      "population": 9600,
+      "beds": 12000,
+      "free": 2400,
+      "water": 192,
+      "recovery": 0.9,
+      "loss": 19.2,
+      "crops": 768000,
+      "civilPower": null
+    },
+    {
+      "population": 12000,
+      "beds": 12000,
+      "free": 0,
+      "water": 240,
+      "recovery": 0.9,
+      "loss": 24,
+      "crops": 768000,
+      "civilPower": null
+    },
+    {
+      "population": 15000,
+      "beds": 12000,
+      "free": -3000,
+      "water": 300,
+      "recovery": 0.9,
+      "loss": 30,
+      "crops": 768000,
+      "civilPower": null
+    }
+  ],
+  "journeys": [
+    {
+      "args": [
+        "F01-L02-R03",
+        "H3P-L03-G13-R04",
+        "resident"
+      ],
+      "result": {
+        "legs": [
+          {
+            "from": "F01",
+            "to": "K10",
+            "track": "A",
+            "kind": "Trục nâng",
+            "m": 5620
+          },
+          {
+            "from": "K10",
+            "to": "K09",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 2000
+          },
+          {
+            "from": "K09",
+            "to": "K08",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          },
+          {
+            "from": "K08",
+            "to": "K07",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          },
+          {
+            "from": "K07",
+            "to": "K06",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          },
+          {
+            "from": "K06",
+            "to": "K05",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          },
+          {
+            "from": "K05",
+            "to": "K04",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          },
+          {
+            "from": "K04",
+            "to": "H3P",
+            "track": "A",
+            "kind": "Trục nâng",
+            "m": 2170
+          }
+        ],
+        "metres": 14790,
+        "out": [
+          "F01-L02-R03",
+          "F01-L02-R04",
+          "F01-L02-A"
+        ],
+        "into": [
+          "H3P-L03-A",
+          "H3P-L03-G13",
+          "H3P-L03-G13-R04"
+        ],
+        "rail": 7000,
+        "railSeconds": 450
+      }
+    },
+    {
+      "args": [
+        "H3P-L03-G13-R04",
+        "H3P-L06-R01",
+        "resident"
+      ],
+      "result": {
+        "legs": [],
+        "metres": 0,
+        "out": [
+          "H3P-L03-G13-R04",
+          "H3P-L03-G13",
+          "H3P-L03-A"
+        ],
+        "into": [
+          "H3P-L06-A",
+          "H3P-L06-H",
+          "H3P-L06-R01"
+        ],
+        "rail": 0,
+        "railSeconds": 0
+      }
+    },
+    {
+      "args": [
+        "H3P-L06-R01",
+        "H3P-L03-G13-R04",
+        "resident",
+        {
+          "power": "A"
+        }
+      ],
+      "result": {
+        "legs": [],
+        "metres": 0,
+        "out": [
+          "H3P-L06-R01",
+          "H3P-L06-H",
+          "H3P-L06-B"
+        ],
+        "into": [
+          "H3P-L03-B",
+          "H3P-L03-G13",
+          "H3P-L03-G13-R04"
+        ],
+        "rail": 0,
+        "railSeconds": 0
+      }
+    },
+    {
+      "args": [
+        "F01",
+        "F03",
+        "cargo"
+      ],
+      "result": {
+        "legs": [
+          {
+            "from": "F01",
+            "to": "K10",
+            "track": "G",
+            "kind": "Trục nâng",
+            "m": 5650
+          },
+          {
+            "from": "K10",
+            "to": "F03",
+            "track": "G",
+            "kind": "Trục nâng",
+            "m": 2500
+          }
+        ],
+        "metres": 8150,
+        "out": [
+          "F01-L00"
+        ],
+        "into": [
+          "F03-L00"
+        ],
+        "rail": 0,
+        "railSeconds": 0
+      }
+    },
+    {
+      "args": [
+        "H4M-L08-R09",
+        "H70-L01-R01",
+        "aid"
+      ],
+      "result": {
+        "legs": [
+          {
+            "from": "H4M",
+            "to": "K05",
+            "track": "B",
+            "kind": "Trục nâng",
+            "m": 2170
+          },
+          {
+            "from": "K05",
+            "to": "H70",
+            "track": "A",
+            "kind": "Trục nâng",
+            "m": 1430
+          }
+        ],
+        "metres": 3600,
+        "out": [
+          "H4M-L08-R09",
+          "H4M-L08-H",
+          "H4M-L08-B"
+        ],
+        "into": [
+          "H70-L01-A",
+          "H70-L01-H",
+          "H70-L01-R01"
+        ],
+        "rail": 0,
+        "railSeconds": 0
+      }
+    },
+    {
+      "args": [
+        "C04",
+        "N01",
+        "robot"
+      ],
+      "result": {
+        "legs": [
+          {
+            "from": "C04",
+            "to": "N02",
+            "track": "R",
+            "kind": "Robot",
+            "m": 1650
+          },
+          {
+            "from": "N02",
+            "to": "N01",
+            "track": "R",
+            "kind": "Robot",
+            "m": 1750
+          }
+        ],
+        "metres": 3400,
+        "out": [
+          "C04-L00"
+        ],
+        "into": [
+          "N01-S00"
+        ],
+        "rail": 0,
+        "railSeconds": 0
+      }
+    },
+    {
+      "args": [
+        "K10",
+        "K04",
+        "resident"
+      ],
+      "result": {
+        "legs": [
+          {
+            "from": "K10",
+            "to": "K09",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 2000
+          },
+          {
+            "from": "K09",
+            "to": "K08",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          },
+          {
+            "from": "K08",
+            "to": "K07",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          },
+          {
+            "from": "K07",
+            "to": "K06",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          },
+          {
+            "from": "K06",
+            "to": "K05",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          },
+          {
+            "from": "K05",
+            "to": "K04",
+            "track": "A",
+            "kind": "Đường tàu",
+            "m": 1000
+          }
+        ],
+        "metres": 7000,
+        "out": [
+          "K10-L00"
+        ],
+        "into": [
+          "K04-L00"
+        ],
+        "rail": 7000,
+        "railSeconds": 450
+      }
+    },
+    {
+      "args": [
+        "H3P",
+        "K03",
+        "resident",
+        {
+          "closed": "K04"
+        }
+      ],
+      "result": {
+        "legs": [
+          {
+            "from": "H3P",
+            "to": "H2P",
+            "track": "A",
+            "kind": "Cầu L01",
+            "m": 1000
+          },
+          {
+            "from": "H2P",
+            "to": "K03",
+            "track": "A",
+            "kind": "Trục nâng",
+            "m": 2170
+          }
+        ],
+        "metres": 3170,
+        "out": [
+          "H3P-L00"
+        ],
+        "into": [
+          "K03-L00"
+        ],
+        "rail": 0,
+        "railSeconds": 0
+      }
+    },
+    {
+      "args": [
+        "K10",
+        "K04",
+        "resident",
+        {
+          "closed": "K10"
+        }
+      ],
+      "result": {
+        "error": "Cô lập K10",
+        "legs": [],
+        "metres": null
+      }
+    },
+    {
+      "args": [
+        "F01-L02-R01",
+        "K10",
+        "resident"
+      ],
+      "result": {
+        "error": "Phải qua khóa, dùng bảng Sân 07",
+        "legs": [],
+        "metres": null
+      }
+    }
+  ],
+  "rush": [
+    {
+      "fault": {},
+      "columns": [
+        "seconds",
+        "queue",
+        "boarded"
+      ],
+      "series": [
+        [
+          60,
+          0,
+          80
+        ],
+        [
+          120,
+          0,
+          160
+        ],
+        [
+          180,
+          0,
+          240
+        ],
+        [
+          240,
+          0,
+          320
+        ],
+        [
+          300,
+          0,
+          400
+        ],
+        [
+          360,
+          0,
+          480
+        ],
+        [
+          420,
+          0,
+          560
+        ],
+        [
+          480,
+          0,
+          640
+        ],
+        [
+          540,
+          0,
+          720
+        ],
+        [
+          600,
+          0,
+          800
+        ],
+        [
+          660,
+          0,
+          880
+        ],
+        [
+          720,
+          0,
+          960
+        ],
+        [
+          780,
+          0,
+          1040
+        ],
+        [
+          840,
+          0,
+          1120
+        ],
+        [
+          900,
+          0,
+          1200
+        ],
+        [
+          960,
+          0,
+          1200
+        ]
+      ]
+    },
+    {
+      "fault": {
+        "power": "A"
+      },
+      "columns": [
+        "seconds",
+        "queue",
+        "boarded"
+      ],
+      "series": [
+        [
+          60,
+          0,
+          80
+        ],
+        [
+          120,
+          80,
+          80
+        ],
+        [
+          180,
+          0,
+          240
+        ],
+        [
+          240,
+          80,
+          240
+        ],
+        [
+          300,
+          0,
+          400
+        ],
+        [
+          360,
+          80,
+          400
+        ],
+        [
+          420,
+          0,
+          560
+        ],
+        [
+          480,
+          80,
+          560
+        ],
+        [
+          540,
+          0,
+          720
+        ],
+        [
+          600,
+          80,
+          720
+        ],
+        [
+          660,
+          0,
+          880
+        ],
+        [
+          720,
+          80,
+          880
+        ],
+        [
+          780,
+          0,
+          1040
+        ],
+        [
+          840,
+          80,
+          1040
+        ],
+        [
+          900,
+          0,
+          1200
+        ],
+        [
+          960,
+          0,
+          1200
+        ]
+      ]
+    },
+    {
+      "fault": {
+        "closed": "K04"
+      },
+      "columns": [
+        "seconds",
+        "queue",
+        "boarded"
+      ],
+      "series": [
+        [
+          60,
+          80,
+          0
+        ],
+        [
+          120,
+          160,
+          0
+        ],
+        [
+          180,
+          240,
+          0
+        ],
+        [
+          240,
+          320,
+          0
+        ],
+        [
+          300,
+          400,
+          0
+        ],
+        [
+          360,
+          480,
+          0
+        ],
+        [
+          420,
+          560,
+          0
+        ],
+        [
+          480,
+          640,
+          0
+        ],
+        [
+          540,
+          720,
+          0
+        ],
+        [
+          600,
+          800,
+          0
+        ],
+        [
+          660,
+          880,
+          0
+        ],
+        [
+          720,
+          960,
+          0
+        ],
+        [
+          780,
+          1040,
+          0
+        ],
+        [
+          840,
+          1120,
+          0
+        ],
+        [
+          900,
+          1200,
+          0
+        ],
+        [
+          960,
+          1200,
+          0
+        ]
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "input": "Tuyến sân bận",
+      "code": "S01",
+      "outcome": "5 s · Tuyến bận · khóa Nghỉ",
+      "s": {
+        "population": 12000,
+        "seconds": 5,
+        "boarded": 0,
+        "fault": {
+          "busy": true
+        },
+        "lock": 0,
+        "inside": 0,
+        "delivered": 0,
+        "paused": false,
+        "lot": 0,
+        "returnWaiting": false,
+        "clean": false,
+        "backup": false,
+        "lastData": 5,
+        "log": [
+          {
+            "time": 5,
+            "event": "S01 · 5 s · Tuyến bận · khóa Nghỉ"
+          }
+        ]
+      }
+    },
+    {
+      "input": "Kẹt cửa nguồn",
+      "code": "S02",
+      "outcome": "Vật cản · giữ Đón",
+      "s": {
+        "population": 12000,
+        "seconds": 0,
+        "boarded": 0,
+        "fault": {
+          "obstacle": true
+        },
+        "lock": 2,
+        "inside": 1,
+        "delivered": 0,
+        "paused": false,
+        "lot": 0,
+        "returnWaiting": false,
+        "clean": false,
+        "backup": false,
+        "lastData": 0,
+        "log": [
+          {
+            "time": 0,
+            "event": "S02 · Vật cản · giữ Đón"
+          },
+          {
+            "time": 0,
+            "event": "Khóa 07 · Đón"
+          },
+          {
+            "time": 0,
+            "event": "Khóa 07 · Chờ nguồn"
+          }
+        ]
+      }
+    },
+    {
+      "input": "Đứt tuyến A · K04–05",
+      "code": "S03",
+      "outcome": "B thay A",
+      "s": {
+        "population": 12000,
+        "seconds": 0,
+        "boarded": 0,
+        "fault": {
+          "edge": "A-K04-K05"
+        },
+        "lock": 0,
+        "inside": 0,
+        "delivered": 0,
+        "paused": false,
+        "lot": 0,
+        "returnWaiting": false,
+        "clean": false,
+        "backup": false,
+        "lastData": 0,
+        "log": [
+          {
+            "time": 0,
+            "event": "S03 · B thay A"
+          }
+        ]
+      }
+    },
+    {
+      "input": "Khói tại H3P",
+      "code": "S04",
+      "outcome": "Cô lập H3P · 1000 người tại khu",
+      "s": {
+        "population": 12000,
+        "seconds": 0,
+        "boarded": 0,
+        "fault": {
+          "smoke": "H3P"
+        },
+        "lock": 0,
+        "inside": 0,
+        "delivered": 0,
+        "paused": false,
+        "lot": 0,
+        "returnWaiting": false,
+        "clean": false,
+        "backup": false,
+        "lastData": 0,
+        "log": [
+          {
+            "time": 0,
+            "event": "S04 · Cô lập H3P · 1000 người tại khu"
+          }
+        ]
+      }
+    },
+    {
+      "input": "Mất nơi trú H3P-A",
+      "code": "S05",
+      "outcome": "H2P +200 · H4P +200",
+      "s": {
+        "population": 12000,
+        "seconds": 0,
+        "boarded": 0,
+        "fault": {
+          "refuge": true
+        },
+        "lock": 0,
+        "inside": 0,
+        "delivered": 0,
+        "paused": false,
+        "lot": 0,
+        "returnWaiting": false,
+        "clean": false,
+        "backup": false,
+        "lastData": 0,
+        "log": [
+          {
+            "time": 0,
+            "event": "S05 · H2P +200 · H4P +200"
+          }
+        ]
+      }
+    },
+    {
+      "input": "Cô lập A2M và nước hồi",
+      "code": "S06",
+      "outcome": "672000 m² · bù 48 m³/ngày",
+      "s": {
+        "population": 12000,
+        "seconds": 0,
+        "boarded": 0,
+        "fault": {
+          "farm": true
+        },
+        "lock": 0,
+        "inside": 0,
+        "delivered": 0,
+        "paused": false,
+        "lot": 0,
+        "returnWaiting": false,
+        "clean": false,
+        "backup": false,
+        "lastData": 0,
+        "log": [
+          {
+            "time": 0,
+            "event": "S06 · 672000 m² · bù 48 m³/ngày"
+          }
+        ]
+      }
+    },
+    {
+      "input": "Đổi sang phim",
+      "code": "S07",
+      "outcome": "Tạm ngưng · AG-01 tại A51",
+      "s": {
+        "population": 12000,
+        "seconds": 0,
+        "boarded": 0,
+        "fault": {},
+        "lock": 0,
+        "inside": 0,
+        "delivered": 0,
+        "paused": true,
+        "lot": 1,
+        "returnWaiting": false,
+        "clean": false,
+        "backup": false,
+        "lastData": 0,
+        "log": [
+          {
+            "time": 0,
+            "event": "S07 · Tạm ngưng · AG-01 tại A51"
+          },
+          {
+            "time": 0,
+            "event": "Lô AG-01 → A51"
+          }
+        ]
+      }
+    },
+    {
+      "input": "Mất cảm biến khóa",
+      "code": "S08",
+      "outcome": "Chưa rõ · gọi hỗ trợ · 1 người",
+      "s": {
+        "population": 12000,
+        "seconds": 0,
+        "boarded": 0,
+        "fault": {
+          "sensor": true
+        },
+        "lock": 3,
+        "inside": 1,
+        "delivered": 0,
+        "paused": false,
+        "lot": 0,
+        "returnWaiting": false,
+        "clean": false,
+        "backup": false,
+        "lastData": 0,
+        "log": [
+          {
+            "time": 0,
+            "event": "S08 · Chưa rõ · gọi hỗ trợ · 1 người"
+          },
+          {
+            "time": 0,
+            "event": "Khóa 07 · Cách ly"
+          },
+          {
+            "time": 0,
+            "event": "Khóa 07 · Đón"
+          },
+          {
+            "time": 0,
+            "event": "Khóa 07 · Chờ nguồn"
+          }
+        ]
+      }
+    },
+    {
+      "input": "Khách vào vùng cấm",
+      "code": "S09",
+      "outcome": "Không có quyền vào C01 · Không có quyền vào D2P",
+      "s": {
+        "population": 12000,
+        "seconds": 0,
+        "boarded": 0,
+        "fault": {},
+        "lock": 0,
+        "inside": 0,
+        "delivered": 0,
+        "paused": false,
+        "lot": 0,
+        "returnWaiting": false,
+        "clean": false,
+        "backup": false,
+        "lastData": 0,
+        "log": [
+          {
+            "time": 0,
+            "event": "S09 · Không có quyền vào C01 · Không có quyền vào D2P"
+          }
+        ]
+      }
+    },
+    {
+      "input": "Tranh chấp hàng G",
+      "code": "S10",
+      "outcome": "AG-01 tại K08 · RT-01 chờ",
+      "s": {
+        "population": 12000,
+        "seconds": 0,
+        "boarded": 0,
+        "fault": {},
+        "lock": 0,
+        "inside": 0,
+        "delivered": 0,
+        "paused": false,
+        "lot": 2,
+        "returnWaiting": true,
+        "clean": false,
+        "backup": false,
+        "lastData": 0,
+        "log": [
+          {
+            "time": 0,
+            "event": "S10 · AG-01 tại K08 · RT-01 chờ"
+          },
+          {
+            "time": 0,
+            "event": "RT-01 chờ G sạch"
+          },
+          {
+            "time": 0,
+            "event": "Lô AG-01 → K08"
+          },
+          {
+            "time": 0,
+            "event": "Lô AG-01 → A51"
+          }
+        ]
+      }
+    }
+  ]
+}

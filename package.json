@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/interior-web.js --dist",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test",
     "test:visual": "node tests/visual/run.js",
@@ -17,7 +17,10 @@
     "test:offline": "node tests/integration/offline.js",
     "film:export": "node scripts/film/export.js",
     "film:render": "node scripts/film/produce.js",
-    "check": "npm test && npm run build && npm run test:visual && npm run test:ui"
+    "check": "npm test && npm run build && npm run test:visual && npm run test:ui",
+    "interior": "node scripts/interior-web.js",
+    "audit:interior": "node scripts/interior-audit.js --check",
+    "test:interior": "node tests/integration/interior.js"
   },
   "dependencies": {
     "three": "0.183.2"

@@ -2,16 +2,16 @@
 
 [Hồ sơ I0](README.md) · [Đầu việc chưa giải quyết](REVIEW.md) · [Kiểm thử Mk.II](../TESTING.md)
 
-**Trạng thái ngày 24/12/2026.** Chỉ I0 được thực hiện. Mọi mục I1–I12 là kế hoạch. Mã I dùng cho nội thất để tránh lẫn với C0–C12 của Mk.II. Không tự chuyển giai đoạn chỉ vì đã viết tài liệu cho giai đoạn sau.
+**Trạng thái ngày 24/12/2026.** Đã có [bản chạy 2D I1–I10](IMPLEMENTATION.md) và [kết quả kiểm tra](REVIEW.md). Dấu chọn trong bảng áp dụng cho toàn bộ yêu cầu gốc của mốc. I4 chưa dựng 3D nên các phần tiếp theo được thử độc lập trên sơ đồ. Không dùng kết quả 2D thay cho nghiệm thu không gian thật. Mã I dùng cho nội thất để tránh lẫn với C0–C12 của Mk.II. Không tự chuyển giai đoạn chỉ vì đã viết tài liệu cho giai đoạn sau.
 
 ## Thứ tự và phạm vi
 
 | Mốc | Bắt đầu sau | Kết quả để người dùng đánh giá |
 |---|---|---|
 | [x] I0 | Mk.II fdf1365 | Hồ sơ thiết kế, bản đồ 2D, dữ liệu và danh sách vấn đề |
-| [ ] I1 | I0 | Bảng vị trí, tiết diện và ngân sách đã kiểm tra sâu hơn |
-| [ ] I2 | I1 | Mặt bằng 2D và tuyến có thể kiểm thử, chưa có cảnh 3D |
-| [ ] I3 | I2 và yêu cầu triển khai mới | Nền điều hướng, bản đồ và cơ chế ra vào tách khỏi Mk.II |
+| [x] I1 | I0 | Bảng vị trí, tiết diện và ngân sách đã kiểm tra sâu hơn |
+| [x] I2 | I1 | Mặt bằng 2D và tuyến có thể kiểm thử, chưa có cảnh 3D |
+| [x] I3 | I2 và yêu cầu triển khai mới | Nền điều hướng, bản đồ và cơ chế ra vào tách khỏi Mk.II |
 | [ ] I4 | I3 và đồng ý dựng thử | Mẫu 3D đầu tiên F01 → K10, có giới hạn rõ |
 | [ ] I5 | I4 | Hai tuyến người, tuyến hàng, ga và chuyển vùng |
 | [ ] I6 | I5 | H3P từ sảnh đến phòng ngủ, rồi 12 khu nhà |
@@ -21,6 +21,22 @@
 | [ ] I10 | I6–I9 | Cư dân, vận hành, sự cố và các lớp mặt cắt |
 | [ ] I11 | I10 | Mỹ thuật, phim riêng, tối ưu và xuất thử |
 | [ ] I12 | I11 | Kiểm thử tổng thể, hướng dẫn, đóng gói và nghiệm thu |
+
+### Checklist riêng cho phần 2D đã thực hiện
+
+- [x] I1 · Đối chiếu hộp, 315 lát cắt, 5 hình chiếu, 3 mức dân số và ngân sách C2. Xem [audit.json](evidence/audit.json).
+- [x] I2 · Mặt bằng, danh mục hai chiều, tuyến theo vai, thử xóa cạnh, ga, nguồn và quyền. Cầu 07 tạm dừng. Xem [scenarios.json](evidence/scenarios.json).
+- [x] I3 · Tìm kiếm, bộ lọc, đóng/mở, ẩn nút và bản HTML riêng. Tách người điều khiển khỏi phim.
+- [x] I4 · Thử logic khóa A, dừng tại cửa, S01/S02/S08 và tuyến sảnh sau khóa đi K10 hai chiều.
+- [ ] I4 · Mẫu 3D, tỷ lệ người, cáng, va chạm, ba góc tham chiếu, chi phí CPU/GPU. Chờ yêu cầu riêng.
+- [x] I5 · 13 ga, 36 đoạn hai chiều chia cho A/B/G, đoàn mẫu, tải đổi ca, S03/S10.
+- [x] I6 · 12 khu, 12.000 chỗ duy nhất, thử R04, đường đi học và S05.
+- [x] I7 · H70–73, A1–4 hai mạn và A50–51, tuyến cáng, lô sạch, hàng trả và S06.
+- [x] I8 · C01–04, tuyến robot đầu mũi, dữ liệu cuối và đổi trạm, S09.
+- [x] I9 · F01–06, các vùng máy hai mạn, đọc trạng thái 8 cụm × 3 vòi, S09.
+- [x] I10 · Lịch ca, phân bổ theo khu, kiểm tra tổng người và kiện, 10 kịch bản có nhật ký, lớp cắt độc lập.
+- [ ] I5–I10 · Kiểm tra bố trí vật lý, năng lực vận tải, hệ phụ trợ, luồng người và vùng nạp sau I4. Chi tiết ở [Q01–Q10](REVIEW.md).
+- [ ] I11–I12 · Chưa thực hiện.
 
 Không ước tính số tuần khi chưa có số người thực hiện, thiết bị đích và chi phí dựng một phòng chuẩn. Sau I4, dùng thời gian thực hiện F01 để ước tính riêng công việc làm mẫu, biến thể, kết nối và kiểm thử.
 
@@ -122,4 +138,4 @@ Không ước tính số tuần khi chưa có số người thực hiện, thi�
 3. Ghi ngày, commit đầu vào, kết quả, phương pháp, máy thử, vấn đề mới và bằng chứng vào nhật ký. Nếu một cổng chưa đạt, nêu phần chưa đạt. Chỉ đánh dấu đúng phạm vi có bằng chứng.
 4. Dừng tại giai đoạn được giao. Câu lệnh mẫu cho lần sau như sau.
 
-> Thực hiện riêng I1 trên nhánh feature/thuni-mkiii-interior theo docs/interior/ROADMAP.md. Kiểm tra giới hạn bố trí, tiết diện và ngân sách bằng dữ liệu và sơ đồ 2D. Giữ nguyên Mk.II, cập nhật kết quả, checklist và vấn đề mở. Chưa thực hiện I2 và chưa dựng 3D.
+> Tiếp tục kiểm tra các mục Q01–Q10 còn mở trên nhánh feature/thuni-mkiii-interior. Đối chiếu IMPLEMENTATION.md và REVIEW.md, giữ nguyên Mk.II và mốc kiểm thử trước đó. Chỉ xử lý phần 2D cho đến khi có yêu cầu riêng về 3D.

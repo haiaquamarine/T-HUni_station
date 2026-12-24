@@ -117,6 +117,7 @@ function start() {
   let drive = plant(.42)
   const dynamic = byId('dynamic')
   for (let i=0; i<8; i++) byId('failure').add(new Option('Tắt cụm '+(i+1), i))
+  let plantSnapshot
   function simulate(dt) {
     const target = throttle.valueAsNumber / 100
     const fault = byId('overheat').checked
@@ -126,6 +127,7 @@ function start() {
     const state = drive(dynamic.checked ? dt : 1/30, target, {
       offline, supply, fault,
     })
+    plantSnapshot={levels:state.levels.slice(),hot:state.cutoff,temperature:state.temperature}
     setDrive(state.levels)
     byId('plant').textContent = readout(state, dynamic.checked)
     dirty = true
@@ -532,7 +534,57 @@ function start() {
     status.hidden = !warning
     frame = requestAnimationFrame(tick)
   })
+  // Freeze the existing viewer in place. No reconstruction of the scene or
+  // writes to its camera, plant, film or port from the 2D application.
+  const mapButton = byId('open-interior')
+  mapButton.hidden = new URLSearchParams(location.search).get('interior')==='0'
+  let suspendedAt = null, atlas
+  const panel = document.createElement('dialog')
+  panel.id = 'interior-map'
+  panel.setAttribute('aria-label','Nội thất Mk.III')
+  document.body.append(panel)
+  panel.addEventListener('keydown',e=>e.stopPropagation())
+  const layer = document.createElement('div')
+  panel.append(layer)
+  function resumeViewer(){
+    if(panel.open||suspendedAt===null)return
+    const now=performance.now(), gap=now-suspendedAt
+    if(transition)transition.start+=gap
+    itinerary.forEach(item=>{item.trigger+=gap})
+    lastTime=now
+    film.rebase(now)
+    suspendedAt=null
+    mapButton.focus({preventScroll:true})
+  }
+  panel.addEventListener('close',resumeViewer)
+  mapButton.onclick=async()=>{
+    if(panel.open)return
+    // Native focus restoration can precede the queued close event.
+    resumeViewer()
+    suspendedAt=performance.now()
+    panel.showModal()
+    if(!atlas)layer.textContent='Đang mở bản đồ…'
+    try {
+      if(!atlas){
+        const {mount}=await import('./interior/view.js')
+        if(!panel.open || atlas)return
+        atlas=mount(layer,()=>panel.close())
+      }
+      atlas.refresh({power:throttle.valueAsNumber,...plantSnapshot,
+        offline:Number(byId('failure').value),busy:byId('blocked').checked&&clock===5,
+        film:film.active,clock})
+    } catch(error) {
+      console.error(error)
+      atlas=null
+      layer.replaceChildren()
+      const back=document.createElement('button')
+      back.textContent='Không tải được bản đồ · Quay về Mk.II'
+      back.onclick=()=>panel.close()
+      layer.append(back)
+    }
+  }
   function tick(now) {
+    if(suspendedAt!==null){frame=requestAnimationFrame(tick);return}
     film.tick(now)
     if (!film.active && running) updatePort(portClock(clock, Math.max(0,(now-lastTime)/1000), byId('blocked').checked))
     if (!film.active && dynamic.checked) simulate(Math.max(0,(now-lastTime)/1000))

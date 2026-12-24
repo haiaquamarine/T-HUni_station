@@ -109,5 +109,5 @@ export function createPlayer({viewer,host,deck,camera,controls,lighting,setDrive
       play(!playing)
     }
   })
-  return { get active(){return active}, apply, tick, exit, label, pause:()=>play(false) }
+  return { rebase(now){last=now}, get active(){return active}, apply, tick, exit, label, pause:()=>play(false) }
 }
