@@ -1,0 +1,125 @@
+# 05 · Lộ trình triển khai nội thất I0–I12
+
+[Hồ sơ I0](README.md) · [Đầu việc chưa giải quyết](REVIEW.md) · [Kiểm thử Mk.II](../TESTING.md)
+
+**Trạng thái ngày 24/12/2026.** Chỉ I0 được thực hiện. Mọi mục I1–I12 là kế hoạch. Mã I dùng cho nội thất để tránh lẫn với C0–C12 của Mk.II. Không tự chuyển giai đoạn chỉ vì đã viết tài liệu cho giai đoạn sau.
+
+## Thứ tự và phạm vi
+
+| Mốc | Bắt đầu sau | Kết quả để người dùng đánh giá |
+|---|---|---|
+| [x] I0 | Mk.II fdf1365 | Hồ sơ thiết kế, bản đồ 2D, dữ liệu và danh sách vấn đề |
+| [ ] I1 | I0 | Bảng vị trí, tiết diện và ngân sách đã kiểm tra sâu hơn |
+| [ ] I2 | I1 | Mặt bằng 2D và tuyến có thể kiểm thử, chưa có cảnh 3D |
+| [ ] I3 | I2 và yêu cầu triển khai mới | Nền điều hướng, bản đồ và cơ chế ra vào tách khỏi Mk.II |
+| [ ] I4 | I3 và đồng ý dựng thử | Mẫu 3D đầu tiên F01 → K10, có giới hạn rõ |
+| [ ] I5 | I4 | Hai tuyến người, tuyến hàng, ga và chuyển vùng |
+| [ ] I6 | I5 | H3P từ sảnh đến phòng ngủ, rồi 12 khu nhà |
+| [ ] I7 | I6 | Bệnh viện, trường, nghiên cứu, quan sát, vườn và chế biến |
+| [ ] I8 | I5 và I7 | Chỉ huy, dự phòng, đầu mũi và điều hành |
+| [ ] I9 | I8 | Hậu cần, xưởng, nguồn, két, vùng đẩy và robot |
+| [ ] I10 | I6–I9 | Cư dân, vận hành, sự cố và các lớp mặt cắt |
+| [ ] I11 | I10 | Mỹ thuật, phim riêng, tối ưu và xuất thử |
+| [ ] I12 | I11 | Kiểm thử tổng thể, hướng dẫn, đóng gói và nghiệm thu |
+
+Không ước tính số tuần khi chưa có số người thực hiện, thiết bị đích và chi phí dựng một phòng chuẩn. Sau I4, dùng thời gian thực hiện F01 để ước tính riêng công việc làm mẫu, biến thể, kết nối và kiểm thử.
+
+## A. Chốt bố trí trước khi dựng
+
+### I0 · Hồ sơ cơ sở
+
+- [x] Xác nhận commit cha, giữ mốc ngoại thất và ranh giới chỉ sửa tài liệu.
+- [x] Ghi 9 vùng, 25 loại chức năng, 66 hộp, lưới địa chỉ, các liên hệ với công trình ngoài vỏ và giả định dân số.
+- [x] Mô tả các hành trình, điều kiện khóa, khả năng tiếp cận, phong cách, cách đo và trở về ứng dụng cũ.
+- [x] Ghi [kết quả kiểm tra sơ bộ và giới hạn](REVIEW.md). Hoàn thành hồ sơ không đồng nghĩa chốt tính khả thi.
+
+### I1 · Đối chiếu hình dáng và sức chứa
+
+**Làm.** Đọc từng dòng CSV theo mét. Bổ sung chiều dày dự phòng cho trục đỡ, giáp và thiết bị gắn vỏ. Lấy mặt cắt tại mép từng khối, chỗ đổi tiết diện và hốc động cơ. Dùng hình chiếu 2D để kiểm tra khoảng trống, đánh dấu phần chưa khảo sát. Tách bảng khối lượng cấp vùng với khối lượng các phòng, tính thay đổi trọng tâm khi có dữ liệu.
+
+**Bàn giao.** Bảng trước và sau thay đổi, mặt cắt qua C01, H3P, H5P/A1P, F01 và D2P, danh sách xung đột có tọa độ, các kịch bản 9.600 / 12.000 / 15.000 người. Chốt mục tiêu cư dân hoặc ghi rõ kịch bản nào được dùng để phát triển.
+
+**Đạt khi** không còn sai đơn vị, trùng mã hay khối bị xếp chồng ngoài chủ ý. Mọi vùng dùng cho mẫu đầu đều có khoảng dự phòng đã chọn hoặc được đánh dấu tạm dừng. Không mở lỗ vỏ. Không tạo mô hình 3D.
+
+### I2 · Sơ đồ từng tầng, phòng và tuyến
+
+**Làm.** Tạo bản vẽ phẳng cho các tầng khác nhau, cho phép dùng lại tầng mẫu có bảng sai khác. Gán mã cửa, phía nguồn/đích, quyền đi, kích thước, hướng mở, miền áp suất, vị trí chờ và các trục kỹ thuật. Lập đồ thị ga, điểm chuyển hàng, miền cách ly và nơi trú. Bổ sung mặt bằng riêng cho F01-L02, K10, H3P-L03, H70-L01 và C01-L05.
+
+**Bàn giao.** Danh mục phòng và cửa có liên kết hai chiều, sơ đồ kết nối từ bệ đến F01, bài kiểm tra hai tuyến và danh sách điểm chung có thể làm cả hai đường bị khóa. Tách chiều dài đường dự kiến và đoạn đã đo.
+
+**Đạt khi** truy được người từ F01 tới R04, kiện hàng tới F03, người cần hỗ trợ tới H70, robot tới N01 mà không nhảy qua vách. Thử xóa một cạnh, một ga, một nguồn và một lớp quyền. Tuyến không hợp lệ phải báo rõ. Nếu chưa có giải pháp xuyên vỏ, chỉ cho phép phương án chuyển cảnh đã ghi nhãn. I2 vẫn là 2D.
+
+## B. Chứng minh trải nghiệm trên phạm vi nhỏ
+
+### I3 · Bản đồ và điều khiển độc lập
+
+**Làm.** Tách dữ liệu và bộ điều khiển dự kiến khỏi vòng vẽ Mk.II. Dựng giao diện bản đồ 2D theo vùng, mạn, tầng, tìm địa chỉ, vai truy cập và đường quay về. Dùng dữ liệu giả cho phòng chưa có hình. Không thay trang mặc định.
+
+**Đạt khi** mở và đóng bản đồ 10 vòng không đổi lực, thời gian sân, góc nhìn, phim hoặc số lần nhận phím. Dữ liệu thiếu có thông báo và lối quay về. Ngoại tuyến vẫn hoạt động. Có thể tắt tính năng mà không chỉnh mã mô hình cũ.
+
+### I4 · Mẫu 3D giới hạn, chỉ sau yêu cầu mới
+
+**Làm.** Chọn một nhánh F01, khoang đệm, sảnh nhận và một phần sân ga K10. Bắt đầu bằng khối đơn giản theo mét, thử tỷ lệ người và cáng, bán kính nhìn, va chạm, cửa và ánh sáng. Khóa lối nối chưa đủ cơ sở. Chưa nhân bản toàn tàu.
+
+**Đạt khi** đi từ điểm vào được ghi nhãn tới ga, quay lại, dừng ở cửa đóng, không rơi khỏi cảnh và không làm đổi cửa chính Mk.II. Kiểm tra S01, S02, S08. Lưu ba góc tham chiếu cùng chi phí CPU, GPU nếu đo được và dung lượng nạp. Nếu chưa đạt tỷ lệ, sửa mẫu trước khi mở rộng.
+
+### I5 · Xương sống vận tải
+
+**Làm.** Mở rộng K00–K12 theo mô-đun, tuyến A/B/G, biển, trục nâng, hành trình rút gọn, bộ nhớ theo vùng và điều phối chuyển hàng. Cho phép xem vị trí đoàn trên bản đồ. Thử K10 → K04, một điểm đóng và tải đổi ca.
+
+**Đạt khi** có 13 ga và 12 đoạn kề trên mỗi tuyến, phân biệt chiều đi, có đường dự phòng thực hoặc báo mất kết nối. S03 và S10 đạt. Tua nhanh không nhân đôi khách hoặc hàng. Lối vào vùng V vẫn bị giới hạn.
+
+## C. Mở rộng thành thành phố
+
+### I6 · Khu ở có thể sử dụng
+
+**Làm.** Dựng trước H3P-L01, L03, G13 và R04, kiểm chứng hai lõi. Hoàn thiện L00–09, thử khu đối diện H3M rồi mới sinh biến thể. Mỗi phòng có mã ổn định. Không tải nội thất của mọi khu đồng thời.
+
+**Đạt khi** địa chỉ tra ngược đúng tầng và mạn, 12.000 chỗ không trùng, không tính giường y tế hay trú tạm vào chỗ ở, kiểm tra S05 và hành trình học sinh. Chụp so địa chỉ R04 với mặt bằng.
+
+### I7 · Dịch vụ và hệ sinh hoạt
+
+**Làm.** Bổ sung H70–73, A1–A4 hai mạn, A50–51. Nối vận chuyển y tế, giáo dục, thực phẩm, nước và đồ trả. Tạo thử một lô từ vườn đến bếp và một hành trình cần cáng.
+
+**Đạt khi** lô có nguồn và đích, không xuyên ngăn đang cách ly, S06 đạt. Đường sạch không đi qua phòng trả thải. Hiện rõ các số liệu chưa có cơ sở, không tự suy ra tự cung tự cấp.
+
+### I8 · Chỉ huy và mũi
+
+**Làm.** Dựng C01–04, quan sát N01–02 qua robot, đầu dữ liệu lên BRG và COM. Tách phòng chỉ huy dự phòng khỏi sảnh và đường cấp chính. Phân biệt màn cảm biến với kính nhìn thật.
+
+**Đạt khi** khách chỉ tới khu cho phép, kíp trực có đường đổi ca, mất một nhánh dữ liệu hiện thời điểm nhận cuối và khả năng chuyển điều hành. S09 đạt ở CMD.
+
+### I9 · Hậu cần và các vùng máy
+
+**Làm.** Hoàn thiện F01–06, PWR, TANK, DRV. Nối F04/F05, bến hỗ trợ, các miền robot, vòng nhiệt và tuyến tháo thiết bị. Dùng số liệu Mk.II theo chiều đọc trước. Chỉ mở điều khiển hai chiều sau khi xử lý quyền sở hữu trạng thái.
+
+**Đạt khi** xem được cả hai mạn, đủ tám cụm đẩy và 24 vòi trên bản đồ liên hệ. Tắt cụm hoặc ngắt nhiệt có ghi trạng thái đúng. Không thay mô-men, giả định khối lượng hay mức Δv gốc. S09 đạt ở đuôi. Không có tuyến người trong vùng phụt.
+
+## D. Tích hợp, điện ảnh và phát hành
+
+### I10 · Sinh hoạt và sự cố
+
+**Làm.** Bổ sung lịch ca, mật độ theo vùng, hàng đợi, lượt tàu, luồng dịch vụ, sự kiện S01–S10 và lớp mặt cắt tách khỏi trạng thái vận hành. Chỉ hiện một phần cư dân gần người xem, tổng dân số tính riêng.
+
+**Đạt khi** toàn bộ [10 tình huống](SYSTEMS.md) có nhật ký đầu vào và kết quả. Cùng cấu hình và thời gian cho cùng trạng thái. Sau khi đổi vùng, tổng người, chỗ và kiện được bảo toàn. Đổi lớp xem không làm thay đổi cửa.
+
+### I11 · Hình ảnh và đầu ra
+
+**Làm.** So mẫu vật liệu dưới ba kiểu sáng, kiểm tra biển ở tầm người, hạt ảnh, độ rung và tải vùng. Dựng thử [phim nội thất 90 giây](EXPERIENCE.md) theo từng đoạn ngắn trước. Xuất riêng tài sản quan trọng và mẫu xem thử, giữ quy trình C12.
+
+**Đạt khi** ảnh so có vị trí, FOV, nguồn sáng và mốc thời gian. Có kiểm tra nhận diện trong ảnh xám, hai chiều tuyến, đầu và cuối cảnh, chữ ở kích thước nhỏ. Đo ba lượt ít nhất 30 giây trên mỗi cấu hình chốt, thêm 10 vòng đổi vùng. Không hứa FPS cho thiết bị chưa đo.
+
+### I12 · Nghiệm thu và bàn giao
+
+**Làm.** Mở trên máy sạch, kiểm thử web trực tuyến và ngoại tuyến, chuột, bàn phím, cảm ứng và chế độ giảm chuyển động. Kiểm tra lỗi thiếu vùng, mất kết nối đồ họa, tệp xuất và giấy phép. Viết hướng dẫn sử dụng dựa trên đúng chức năng đã làm.
+
+**Đạt khi** kiểm thử Mk.II nguyên vẹn, các lỗi chặn có quyết định xử lý, đầu ra mới tách tên và đường dẫn, tài liệu có bảng tính năng thực, danh sách chưa xác minh và cơ chế quay lại phiên bản ổn định. Đánh dấu từng tiêu chí theo bằng chứng, không gộp vào nhánh gốc nếu chưa có yêu cầu.
+
+## Quy ước cho lần tiếp theo
+
+1. Đọc [README](README.md), [REVIEW](REVIEW.md) và mục của giai đoạn. Kiểm tra nhánh, commit đầu vào, thay đổi đang có, giới hạn phạm vi và đầu việc chặn.
+2. Tách kết quả mới khỏi chuẩn C0 và C10. Khi có mã thực thi, dùng [quy trình kiểm thử](../TESTING.md), giữ ngưỡng cũ, thêm bài thử riêng cho chức năng mới. Kiểm tra `npm run offline` và `npm run test:offline` khi đụng đường tải tài sản. Kiểm tra C12 nếu thay bộ lắp cảnh hoặc camera.
+3. Ghi ngày, commit đầu vào, kết quả, phương pháp, máy thử, vấn đề mới và bằng chứng vào nhật ký. Nếu một cổng chưa đạt, nêu phần chưa đạt. Chỉ đánh dấu đúng phạm vi có bằng chứng.
+4. Dừng tại giai đoạn được giao. Câu lệnh mẫu cho lần sau như sau.
+
+> Thực hiện riêng I1 trên nhánh feature/thuni-mkiii-interior theo docs/interior/ROADMAP.md. Kiểm tra giới hạn bố trí, tiết diện và ngân sách bằng dữ liệu và sơ đồ 2D. Giữ nguyên Mk.II, cập nhật kết quả, checklist và vấn đề mở. Chưa thực hiện I2 và chưa dựng 3D.

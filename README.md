@@ -10,6 +10,12 @@ Tàu định cư liên sao 3D tương tác, dựng bằng Three.js. Bốn khung 
 
 ![T-HUni với mũi thuôn, vòm chỉ huy phía trước, khoang hàng bên hông và các động cơ ở đuôi](docs/reference/c10/views.webp)
 
+## Mk.III · Thiết kế nội thất
+
+**[Đọc hồ sơ nội thất I0](docs/interior/README.md)** · [Mặt bằng khu ở](docs/interior/DECK.svg) · [Bảng vị trí](docs/interior/LOCATIONS.csv) · [Lộ trình I0–I12](docs/interior/ROADMAP.md) · [Các vấn đề cần xác nhận](docs/interior/REVIEW.md)
+
+Nhánh `feature/thuni-mkiii-interior` hiện chỉ bổ sung hồ sơ thiết kế và sơ đồ 2D. Trình xem bên dưới vẫn là Mk.II. Chưa dựng nội thất 3D.
+
 ## Chạy trên máy
 
 Cần Node.js 20.19+ hoặc 22.12+ và trình duyệt hỗ trợ WebGL 2. Để chạy bản này trong một thư mục mới, dùng các lệnh sau.

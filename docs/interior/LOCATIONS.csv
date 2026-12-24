@@ -1,0 +1,67 @@
+id,zone,type,x_m,y_m,z_m,dx_m,dy_m,dz_m,pressure,label_vi
+N01,NAV,SEN,-10900,100,0,320,80,240,V,Giàn cảm biến trước
+N02,NAV,ROB,-9200,150,0,320,80,200,V,Xưởng robot và đường ống dữ liệu
+C01,CMD,BRG,-6150,1100,0,240,72,160,P,Đài chỉ huy chính dưới BRG-1
+C02,CMD,OPS,-5200,1000,-450,160,48,120,P,Điều hành dự phòng
+C03,CMD,COM,-7100,450,0,200,54,160,P,Liên lạc và dữ liệu
+C04,CMD,EVA,-7700,0,0,140,36,90,B,Điều khiển từ xa và khóa kỹ thuật mũi
+H1P,HAB,RES,-5500,650,1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H1M,HAB,RES,-5500,650,-1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H2P,HAB,RES,-4500,650,1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H2M,HAB,RES,-4500,650,-1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H3P,HAB,RES,-3500,650,1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H3M,HAB,RES,-3500,650,-1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H4P,HAB,RES,-2500,650,1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H4M,HAB,RES,-2500,650,-1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H5P,HAB,RES,-1500,650,1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H5M,HAB,RES,-1500,650,-1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H6P,HAB,RES,-500,650,1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H6M,HAB,RES,-500,650,-1200,120,60,100,P,Khu ở và dịch vụ khu phố
+H70,HAB,MED,-2400,650,0,240,48,180,P,Bệnh viện liên khu
+H71,HAB,CIV,-3400,650,0,240,60,180,P,Trung tâm học tập và văn hóa
+H72,HAB,LAB,-2940,1250,0,200,48,140,P,Nghiên cứu và đào tạo
+H73,HAB,OBS,-800,1150,0,160,36,120,P,Quan sát và thư viện ảnh
+A1P,AGR,FARM,-1500,250,2200,240,48,160,P,Nhà trồng khép kín
+A1M,AGR,FARM,-1500,250,-2200,240,48,160,P,Nhà trồng khép kín
+A2P,AGR,FARM,-500,250,2200,240,48,160,P,Nhà trồng khép kín
+A2M,AGR,FARM,-500,250,-2200,240,48,160,P,Nhà trồng khép kín
+A3P,AGR,FARM,500,250,2200,240,48,160,P,Nhà trồng khép kín
+A3M,AGR,FARM,500,250,-2200,240,48,160,P,Nhà trồng khép kín
+A4P,AGR,FARM,1500,250,2200,240,48,160,P,Nhà trồng khép kín
+A4M,AGR,FARM,1500,250,-2200,240,48,160,P,Nhà trồng khép kín
+A50,AGR,WAT,-500,250,0,160,48,120,P,Nước và thu hồi khí
+A51,AGR,FOOD,500,250,0,160,48,120,P,Chế biến và kho thực phẩm
+F01,FRT,IN,3500,-900,5400,180,48,140,B,Tiếp nhận sau sân 07
+F02,FRT,IN,3500,-900,-5400,180,48,140,B,Tiếp nhận dự phòng mạn âm
+F03,FRT,DEP,3500,-550,2400,400,72,240,P,Kho trung chuyển
+F04,FRT,FAB,3440,450,-1800,300,72,200,P,Chế tạo và bảo trì
+F05,FRT,RET,1900,-500,-1800,240,60,160,B,Hoàn trả và tái chế
+F06,FRT,EVA,3200,-720,5000,140,36,90,B,Đổi ca và bảo trì ngoài tàu
+P1P,PWR,GEN,4900,350,1500,360,120,240,V,Cụm nguồn và biến đổi
+P2P,PWR,HT,5800,700,2300,260,96,200,V,Trạm trao đổi nhiệt
+T1P,TANK,TK,6800,-300,2600,800,360,420,V,Khoang két trước
+T2P,TANK,TK,8100,-250,1900,680,320,400,V,Khoang két sau
+D1P,DRV,THR,8750,200,1200,260,96,160,V,Góp tuyến cấp các cụm đẩy
+D2P,DRV,RING,10100,0,950,420,180,220,V,Vành truyền lực và chẩn đoán
+P1M,PWR,GEN,4900,350,-1500,360,120,240,V,Cụm nguồn và biến đổi
+P2M,PWR,HT,5800,700,-2300,260,96,200,V,Trạm trao đổi nhiệt
+T1M,TANK,TK,6800,-300,-2600,800,360,420,V,Khoang két trước
+T2M,TANK,TK,8100,-250,-1900,680,320,400,V,Khoang két sau
+D1M,DRV,THR,8750,200,-1200,260,96,160,V,Góp tuyến cấp các cụm đẩy
+D2M,DRV,RING,10100,0,-950,420,180,220,V,Vành truyền lực và chẩn đoán
+P30,PWR,CTRL,4300,0,0,140,36,90,P,Điều độ năng lượng
+T30,TANK,CTRL,6100,0,0,140,36,90,P,Trực két và điểm cuối có người
+D30,DRV,ROB,8500,200,0,160,48,100,V,Trạm robot đuôi
+K00,KEEL,STA,-7600,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K01,KEEL,STA,-6150,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K02,KEEL,STA,-5500,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K03,KEEL,STA,-4500,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K04,KEEL,STA,-3500,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K05,KEEL,STA,-2500,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K06,KEEL,STA,-1500,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K07,KEEL,STA,-500,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K08,KEEL,STA,500,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K09,KEEL,STA,1500,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K10,KEEL,STA,3500,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K11,KEEL,STA,4900,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly
+K12,KEEL,STA,6100,-550,0,180,300,500,P,Ga hai tuyến và tầng hàng cách ly

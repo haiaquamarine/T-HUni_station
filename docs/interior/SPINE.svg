@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="866" viewBox="0 0 1360 866" role="img" aria-labelledby="t d"><title id="t">T-HUni • Phân khu theo trục X</title><desc id="d">Chín vùng chức năng dọc thân. Vị trí theo X tính bằng km. Mỗi hàng độc lập với cao độ.</desc>
+<rect width="1360" height="866" fill="#101d2b"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="46" y="45" font-size="17" font-weight="700" fill="#73e4c6" text-anchor="start">T-HUNI    /    MK.III      +      01    PHÂN KHU</text>
+<text x="46" y="98" font-size="36" font-weight="700" fill="#ecf6fb" text-anchor="start">Từ mũi dẫn đường đến tám cụm đẩy</text>
+<text x="46" y="135" font-size="20" font-weight="400" fill="#b0c8d7" text-anchor="start">Chiều ngang theo X (km). Các hàng tách theo chức năng, không biểu diễn độ cao hay bề dày thân.</text>
+<path d="M310 195 L310 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="310" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">-12</text>
+<path d="M390 195 L390 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="390" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">-10</text>
+<path d="M470 195 L470 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="470" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">-8</text>
+<path d="M550 195 L550 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="550" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">-6</text>
+<path d="M630 195 L630 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="630" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">-4</text>
+<path d="M710 195 L710 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="710" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">-2</text>
+<path d="M790 195 L790 737" stroke="#8198ae" stroke-width="2" fill="none"/>
+<text x="790" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">0</text>
+<path d="M870 195 L870 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="870" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">+2</text>
+<path d="M950 195 L950 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="950" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">+4</text>
+<path d="M1030 195 L1030 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="1030" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">+6</text>
+<path d="M1110 195 L1110 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="1110" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">+8</text>
+<path d="M1190 195 L1190 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="1190" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">+10</text>
+<path d="M1270 195 L1270 737" stroke="#2f4457" stroke-width="1" fill="none"/>
+<text x="1270" y="184" font-size="17" font-weight="500" fill="#b0c8d7" text-anchor="middle">+12</text>
+<text x="46" y="229" font-size="18" font-weight="700" fill="#ffaca4" text-anchor="start">NAV</text>
+<text x="127" y="229" font-size="19" font-weight="400" fill="#ecf6fb" text-anchor="start">Dẫn đường</text>
+<rect x="290.4" y="205" width="179.6" height="34" rx="5" fill="#ffaca4"/>
+<text x="380.2" y="228" font-size="16" font-weight="700" fill="#101d2b" text-anchor="middle">−12,49 đến −8</text>
+<text x="46" y="283" font-size="18" font-weight="700" fill="#8cc8ff" text-anchor="start">CMD</text>
+<text x="127" y="283" font-size="19" font-weight="400" fill="#ecf6fb" text-anchor="start">Chỉ huy</text>
+<rect x="470" y="259" width="160" height="34" rx="5" fill="#8cc8ff"/>
+<text x="550.0" y="282" font-size="16" font-weight="700" fill="#101d2b" text-anchor="middle">−8 đến −4</text>
+<text x="46" y="337" font-size="18" font-weight="700" fill="#73e4c6" text-anchor="start">HAB</text>
+<text x="127" y="337" font-size="19" font-weight="400" fill="#ecf6fb" text-anchor="start">Dân cư</text>
+<rect x="550" y="313" width="240" height="34" rx="5" fill="#73e4c6"/>
+<text x="670.0" y="336" font-size="16" font-weight="700" fill="#101d2b" text-anchor="middle">−6 đến 0</text>
+<text x="46" y="391" font-size="18" font-weight="700" fill="#73e4c6" text-anchor="start">AGR</text>
+<text x="127" y="391" font-size="19" font-weight="400" fill="#ecf6fb" text-anchor="start">Nông nghiệp</text>
+<rect x="710" y="367" width="160" height="34" rx="5" fill="#73e4c6"/>
+<text x="790.0" y="390" font-size="16" font-weight="700" fill="#101d2b" text-anchor="middle">−2 đến 2</text>
+<text x="46" y="445" font-size="18" font-weight="700" fill="#ffd284" text-anchor="start">FRT</text>
+<text x="127" y="445" font-size="19" font-weight="400" fill="#ecf6fb" text-anchor="start">Hậu cần</text>
+<rect x="830" y="421" width="200" height="34" rx="5" fill="#ffd284"/>
+<text x="930.0" y="444" font-size="16" font-weight="700" fill="#101d2b" text-anchor="middle">1 đến 6</text>
+<text x="46" y="499" font-size="18" font-weight="700" fill="#ffd284" text-anchor="start">PWR</text>
+<text x="127" y="499" font-size="19" font-weight="400" fill="#ecf6fb" text-anchor="start">Năng lượng</text>
+<rect x="910" y="475" width="160" height="34" rx="5" fill="#ffd284"/>
+<text x="990.0" y="498" font-size="16" font-weight="700" fill="#101d2b" text-anchor="middle">3 đến 7</text>
+<text x="46" y="553" font-size="18" font-weight="700" fill="#ffaca4" text-anchor="start">TANK</text>
+<text x="127" y="553" font-size="19" font-weight="400" fill="#ecf6fb" text-anchor="start">Két chứa</text>
+<rect x="990" y="529" width="160" height="34" rx="5" fill="#ffaca4"/>
+<text x="1070.0" y="552" font-size="16" font-weight="700" fill="#101d2b" text-anchor="middle">5 đến 9</text>
+<text x="46" y="607" font-size="18" font-weight="700" fill="#ffaca4" text-anchor="start">DRV</text>
+<text x="127" y="607" font-size="19" font-weight="400" fill="#ecf6fb" text-anchor="start">Lực đẩy</text>
+<rect x="1110" y="583" width="179.6" height="34" rx="5" fill="#ffaca4"/>
+<text x="1199.8" y="606" font-size="16" font-weight="700" fill="#101d2b" text-anchor="middle">8 đến 12,49</text>
+<text x="46" y="661" font-size="18" font-weight="700" fill="#8cc8ff" text-anchor="start">KEEL</text>
+<text x="127" y="661" font-size="19" font-weight="400" fill="#ecf6fb" text-anchor="start">Sống tàu</text>
+<rect x="350" y="637" width="880" height="34" rx="5" fill="#8cc8ff"/>
+<text x="790.0" y="660" font-size="16" font-weight="700" fill="#101d2b" text-anchor="middle">−11 đến 11</text>
+<text x="46" y="726" font-size="19" font-weight="700" fill="#ecf6fb" text-anchor="start">Ga hành khách</text>
+<path d="M486.0 711 L1034.0 711" stroke="#73e4c6" stroke-width="4" fill="none"/>
+<rect x="481.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="486.0" y="741" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K00</text>
+<rect x="539.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="544.0" y="760" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K01</text>
+<rect x="565.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="570.0" y="741" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K02</text>
+<rect x="605.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="610.0" y="760" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K03</text>
+<rect x="645.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="650.0" y="741" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K04</text>
+<rect x="685.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="690.0" y="760" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K05</text>
+<rect x="725.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="730.0" y="741" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K06</text>
+<rect x="765.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="770.0" y="760" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K07</text>
+<rect x="805.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="810.0" y="741" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K08</text>
+<rect x="845.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="850.0" y="760" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K09</text>
+<rect x="925.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="930.0" y="741" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K10</text>
+<rect x="981.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="986.0" y="760" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K11</text>
+<rect x="1029.0" y="706" width="10" height="10" rx="5" fill="#73e4c6"/>
+<text x="1034.0" y="741" font-size="14" font-weight="600" fill="#ecf6fb" text-anchor="middle">K12</text>
+<path d="M46 781 L1314 781" stroke="#3c5164" stroke-width="1" fill="none"/>
+<text x="46" y="818" font-size="18" font-weight="700" fill="#8cc8ff" text-anchor="start">MŨI  −X</text>
+<text x="1285" y="818" font-size="18" font-weight="700" fill="#8cc8ff" text-anchor="end">+X  ĐUÔI</text>
+<text x="680" y="818" font-size="17" font-weight="400" fill="#b0c8d7" text-anchor="middle">Dải vùng theo C2   •   13 ga đề xuất   •   Hai đầu chỉ dành cho thiết bị chuyên dụng</text>
+</g></svg>
