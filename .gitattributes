@@ -1,0 +1,2 @@
+offline/*.html -text -diff linguist-generated=true
+offline/SHA256SUMS.txt text eol=lf

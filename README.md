@@ -1,5 +1,9 @@
 # T-HUni Station · Mk.IV Space City
 
+**[Tải trọn nhánh ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-mkiv-space-city.zip)** · [Bản ngoại tuyến và cách mở](offline/README.md)
+
+Giải nén rồi mở `offline/THUni-MkIV-S16.html` bằng Chrome hoặc Edge. Không cần cài Node.js để xem bản này.
+
 **[Hướng dẫn sử dụng Mk.IV](docs/space-city/HUONG_DAN_SU_DUNG.md)** · **[Hướng dẫn S0–S16](docs/space-city/ROADMAP.md)** · [Phạm vi và bài thử 5 phút](docs/space-city/README.md) · [Đánh giá Mk.III](docs/space-city/BASELINE.md) · [Checklist và kiểm thử](docs/space-city/PROGRESS.md)
 
 Nhánh `feature/thuni-mkiv-space-city` bắt đầu từ [Mk.III I12](https://github.com/haiaquamarine/T-HUni_station/commit/e5c4028dcf4c36b8105474d1c6ab03fa9002bd0e). **Đã có nguyên mẫu S1–S16.** Chạy `npm run dev` rồi mở `/voyage.html` để đi trong thành phố, thử hành trình 1–30 năm và xem phim 18 giây. [Hướng dẫn S16](docs/space-city/S16.md) · [Kết quả và giới hạn](docs/space-city/PROGRESS.md#s16). Trang `/city.html` vẫn mở phố S12 và trang chính giữ Mk.II–III. Chưa xác nhận tự chủ hoặc hiệu năng trên thiết bị thật.
@@ -80,3 +84,15 @@ Phép tính giả định khối lượng không đổi **10¹⁴ kg**, lực đ
 - `src/shipyards.js` dựng vòm, bộ tản nhiệt, khoang hàng và sân tiếp nhận. `src/propulsion.js` chứa các giả định động lực học theo hệ SI.
 - `src/main.js` điều phối trình xem và xuất ảnh. C0 tách ánh sáng sang `src/lighting/exterior.js`, camera sang `src/cinematic/presets.js`, vật liệu sang `src/materials/steel.js` và bộ sinh số sang `src/core/random.js`. Khi khung nhìn đứng yên, ứng dụng ngừng vẽ lại cảnh 3D. GPU yếu có thể mất thêm thời gian dựng vật liệu và bóng ở lần đầu.
 - `src/maintenance.js` dựng sàn theo mét. Bản quét khuôn mặt của **Lee Perry-Smith / Infinite Realities** được thu nhỏ và lắp vào mũ vũ trụ. Mẫu và bản đồ đi kèm lấy từ [Three.js examples](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith), theo giấy phép [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Xem [ghi chú giấy phép gốc](public/assets/LeePerrySmith-LICENSE.txt).
+
+## Chọn phiên bản T-HUni
+
+Mỗi nhánh giữ mô hình riêng. Giải nén ZIP của phiên bản muốn xem, rồi vào thư mục **offline**. Bản có cả ngoại thất, nội thất và thành phố là **Mk.IV**.
+
+| Nhánh | Trải nghiệm | Mở trên GitHub |
+|---|---|---|
+| [Mk.IV · Space City](https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-mkiv-space-city) | S0–S16 · Thành phố, cư dân và hành trình 1–30 năm | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/feature/thuni-mkiv-space-city/docs/space-city/HUONG_DAN_SU_DUNG.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-mkiv-space-city.zip) |
+| [Mk.III · Interior](https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-mkiii-interior) | I0–I12 · Atlas, hành lang, phòng và hệ thống tàu | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/feature/thuni-mkiii-interior/docs/interior/RELEASE.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-mkiii-interior.zip) |
+| [Mk.II · Cinematic](https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-mkii-cinematic) | C0–C12 · Sân đỗ, ánh sáng, động cơ và phim | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/feature/thuni-mkii-cinematic/docs/HUONG_DAN_SU_DUNG.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-mkii-cinematic.zip) |
+| [Cinematic](https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-cinematic) | Ngoại thất điện ảnh, khoang tiếp nhận và lực đẩy | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/feature/thuni-cinematic/README.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-cinematic.zip) |
+| [Station gốc](https://github.com/haiaquamarine/T-HUni_station/tree/main) | Ngoại thất, sàn bảo trì và tỷ lệ người | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/main/README.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/main.zip) |
