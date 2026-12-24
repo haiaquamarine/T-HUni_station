@@ -2,11 +2,11 @@
 
 [Trang đầu](README.md) · [Hiện trạng và rủi ro](BASELINE.md) · [Hướng dẫn triển khai](ROADMAP.md)
 
-**24/12/2026 · S0 đã khóa. S1–S12 đã có nguyên mẫu và phép thử. S13–S16 chưa bắt đầu.** Điểm đầu là [e5c4028](https://github.com/haiaquamarine/T-HUni_station/commit/e5c4028dcf4c36b8105474d1c6ab03fa9002bd0e) trên `feature/thuni-mkiii-interior`. Nhánh làm việc là `feature/thuni-mkiv-space-city`. Số mốc hoàn thành đo tiến độ công việc, không dùng để ước tính khả năng sinh tồn hoặc độ chân thực.
+**24/12/2026 · S0 đã khóa. S1–S16 đã có nguyên mẫu và phép thử. Còn mở nghiệm thu thiết bị thật, nhận diện và khả năng tự chủ.** Điểm đầu là [e5c4028](https://github.com/haiaquamarine/T-HUni_station/commit/e5c4028dcf4c36b8105474d1c6ab03fa9002bd0e) trên `feature/thuni-mkiii-interior`. Nhánh làm việc là `feature/thuni-mkiv-space-city`. Số mốc hoàn thành đo tiến độ công việc, không dùng để ước tính khả năng sinh tồn hoặc độ chân thực.
 
 ## Trạng thái S0–S16
 
-Dấu chọn ghi nhận phần đã triển khai và chạy thử trong phạm vi mẫu. [Bảng nghiệm thu](#s12) tách riêng điều kiện chưa đạt. S1 vẫn mở về kết cấu, S3 vẫn mở về nhận diện độc lập.
+Dấu chọn ghi nhận phần đã triển khai và chạy thử trong phạm vi mẫu. [Bảng S1–S12](#s12) và [bảng S13–S16](#s16) tách riêng điều kiện chưa đạt. S1 vẫn mở về kết cấu, S3 vẫn mở về nhận diện độc lập.
 
 - [x] [S0 · Kiểm kê và khóa phạm vi](ROADMAP.md#s0) — giữ ứng dụng, lưu mốc kiểm thử và hướng dẫn.
 - [x] [S1 · Trọng lực và kết cấu](ROADMAP.md#s1) — đã đo phương án sáu cặp vành, chưa chốt kết cấu.
@@ -21,10 +21,10 @@ Dấu chọn ghi nhận phần đã triển khai và chạy thử trong phạm v
 - [x] [S10 · Giao thông](ROADMAP.md#s10) — đo từ cửa tới cửa và công bố phần còn chuyển nhanh.
 - [x] [S11 · Cư dân](ROADMAP.md#s11) — hồ sơ, hộ, lịch 24 giờ, lưu và khôi phục.
 - [x] [S12 · Phân phối](ROADMAP.md#s12) — nghề, ca trực, sổ giao dịch và dòng vật tư.
-- [ ] [S13 · Hệ sinh thái](ROADMAP.md#s13) — đầu vào, công suất, sai số và số dư từng mạng.
-- [ ] [S14 · Hành trình nhiều năm](ROADMAP.md#s14) — ma trận dân số × thời gian, lỗi và phục hồi.
-- [ ] [S15 · Hình ảnh](ROADMAP.md#s15) — vật liệu, hoạt cảnh, phim và nhận diện công năng.
-- [ ] [S16 · Nghiệm thu](ROADMAP.md#s16) — thiết bị thật, tối ưu, đóng gói và quay lui.
+- [x] [S13 · Hệ sinh thái](ROADMAP.md#s13) — đầu vào, công suất, sai số và số dư từng mạng.
+- [x] [S14 · Hành trình nhiều năm](ROADMAP.md#s14) — ma trận dân số × thời gian, lỗi và phục hồi.
+- [x] [S15 · Hình ảnh](ROADMAP.md#s15) — vật liệu, hoạt cảnh, phim và nhận diện công năng.
+- [x] [S16 · Nghiệm thu](ROADMAP.md#s16) — đã đo phần mềm, đóng gói và thử quay lui. Còn chờ máy thật.
 
 ## Bằng chứng S0
 
@@ -133,4 +133,39 @@ node scripts/space-city/roundtrip.js
 - Đo một lần bằng Chromium/SwiftShader. Đọc sau tải trang 2.684 ms, 68 lệnh vẽ, 228.058 tam giác và 20 người đại diện lúc đầu. Heap JS ban đầu 13.650.304 byte, lớn nhất trong các mẫu 26.355.683, cuối 11.104.043. Mười lượt đổi khu đều 10 geometry và 18 texture tại góc quảng trường. Đây là mẫu theo lượt, chưa đo đỉnh liên tục. Không dùng làm ngưỡng hiệu năng thiết bị thật.
 - Các lỗi phát hiện và sửa trong phiên gồm kính sai trục, quầy sửa cản ngưỡng, làm tròn tỷ lệ 14%, nạp lại cờ chặn lối đã tắt, và dựng thừa góc camera cũ khi đổi khu. Đã chạy lại bài liên quan. Cảnh báo dung lượng gói của Vite vẫn còn ở bản cũ.
 
-**Quay lại.** Mở `/` hoặc một trong ba HTML kế thừa. Muốn dựng lại đúng mốc trước khi có thành phố, dùng `git worktree add --detach ../thuni-s0 84e5812ec21b03a13c188629bad8778f9fc37059`. Chưa triển khai S13–S16 và chưa gộp nhánh.
+**Quay lại.** Mở `/` hoặc một trong ba HTML kế thừa. Muốn dựng lại đúng mốc trước khi có thành phố, dùng `git worktree add --detach ../thuni-s0 84e5812ec21b03a13c188629bad8778f9fc37059`. Tại thời điểm khóa S12 chưa có S13–S16. Xem phần tiếp theo để biết trạng thái mới.
+
+<a id="s16"></a>
+## Nhật ký S13–S16 · 24/12/2026
+
+Đầu vào [39abe60](https://github.com/haiaquamarine/T-HUni_station/commit/39abe609329ec7a9845e4876531609bac73a85a4), nhánh `feature/thuni-mkiv-space-city`. [Cách dùng, đơn vị, phép tính và lệnh kiểm thử](S16.md). Bốn mốc có sản phẩm thử nghiệm. Các điều kiện nghiệm thu còn thiếu được giữ mở.
+
+### Kết quả theo tiêu chí
+
+| Mốc | Bằng chứng đạt | Vấn đề còn mở, tác động và phép kiểm tiếp |
+|---|---|---|
+| S13 | [Tám sổ](../../src/city/mission.js), 12 khu, kho trung tâm, kiểm tính tay, biến thiên thu hồi, mất nguồn trồng, thiếu kíp và điện. Nước Mk.III đúng 24/48 m³ bù mỗi ngày | Q02, Q06. Chưa khép vật chất theo nguyên tố, khí thành phần, nước nông nghiệp, năng lượng sơ cấp, kho rác và năng suất. Cần bộ tham số kỹ thuật độc lập trước khi sử dụng để ước lượng tự chủ |
+| S14 | [36/36 ô](evidence/s16/matrix.csv) chạy hết lịch. 28 ô có vi phạm mô phỏng, 8 ô chưa gặp thiếu. Hạt 42, thử 7, lưu/nạp, chia 6 giờ, lịch bảo trì và giao hàng. 13 cặp trước/sau biến cố | Q01, Q05–07. Thiếu dữ liệu dân số động, di chuyển nguồn giữa khu, tình trạng trú và tác động sau thiếu hụt. Độ nhạy thời gian gián đoạn tới 18 giờ ở mẫu 150 ngày. Chưa đủ căn cứ cho kết luận dài hạn |
+| S15 | [6 cảnh](evidence/s16/film.webp), [thông số](evidence/s16/shots.json), [432 khung giải mã](evidence/s16/decode.json), 18 khung kiểm tra, [23 ảnh đối chiếu](evidence/s16/compare.json). Đóng phim trả lại camera, sổ cư dân và chặng tàu | Q08–09. Người, bước chân, phản quang và độ lặp còn đơn giản. Cần hội đồng xem che biển, kiểm tra ánh sáng và chuyển động trên máy yếu thật. Chưa nghiệm thu hình ảnh điện ảnh |
+| S16 | Cài sạch bằng lockfile trong thư mục riêng. [Bài thử chức năng](evidence/s16/browser.json), dùng chuột, phím, chạm giả lập, thiếu WebGL, ép mất ngữ cảnh, chặn lưu, dữ liệu hỏng, thử quay về S12. Sáu lượt đo và gói ngoại tuyến | Q08, Q10. Chưa có GPU đích, cảm ứng thật, VRAM, máy vật lý thứ hai và kiểm thử ghi nhiều thẻ. Giữ bản thử nội bộ. Chưa gộp nhánh hay phát hành công khai |
+
+- [x] Chạy `audit:interior`, `check` (50 bài Node tại mốc S12, chín góc C10 không sai khác, UI), `offline`, `test:offline`, `test:interior`, `test:walk` và `test:release` trên bản sao Git đầu vào. Chạy lại hai kiểm toán S0, S12 và toàn bộ bài trình duyệt, qua lại S12. Giữ nguyên mã và ngưỡng của hai đường máy Mk.II–III.
+- [x] Trên bản cài `npm ci` riêng, **58/58 bài Node đạt** gồm [8 bài mới](../../tests/mission.test.js). Kiểm toán nội thất và dựng Vite đạt. So 12 tệp web cũ và ba HTML Mk.II–III trùng từng byte. Kiểm lại S0, S12 và S16. [Kiểm toán dài hạn](../../scripts/space-city/audit-s16.js) cho cùng JSON. HTML S16 dựng từ bản cài sạch giống tệp bàn giao.
+- [x] Chạy [toàn bộ tuyến phố S12 trên S16](../../scripts/space-city/browser.js), [bài thử mới](../../scripts/space-city/acceptance.js) và quay về ba trang cũ. Thử vị trí đi bộ, đổi khu, mất nguồn, màn hình 390 px, giảm chuyển động, không thể ghi, sổ lỗi, chế độ 2D, khôi phục và tiến một khung Mk.II. Phim và phố không cần tải mô hình ngoài. Khi thiếu WebGL, bảng và sổ vẫn mở. Phim báo dùng MP4. Ba trang cũ cần có tệp bên cạnh.
+- [x] Sửa tình huống mô phỏng cấm ghi còn tồn tại sang bài thử khôi phục. Đã thử lại sau khi trả quyền ghi. Phát hiện ô chọn thu hồi còn hiển thị 90% trong kịch bản cố định 80% và đã đồng bộ hiển thị. Thử lại cả hai cỡ màn hình.
+- [ ] Nghiệm thu trên máy và cảm ứng thật, thông qua tiêu chí hình ảnh với người thử, xác nhận tham số kỹ thuật và cơ chế ghi đồng thời. Chưa đóng các vấn đề còn lại của S1–S12.
+
+### Chi phí và giới hạn đo
+
+Linux, Node 24.24.0, Three.js 0.183.2, Chromium 158, SwiftShader, 800 × 450, ngắt mạng. [Thử trước tối ưu](evidence/s16/pilot.json) với S12 đạt khoảng 0,94 FPS. Do chi phí đổ bóng, số điểm ảnh và chi phí cập nhật, S16 giữ nguyên cấu trúc phố, bỏ dựng lại nhóm cư dân khi danh sách, vị trí và cảnh không đổi. Chế độ nhẹ tắt khử răng cưa đa mẫu, giới hạn tỷ lệ pixel ở 0,72 và bản đồ bóng ở 768 thay cho 2.048. Không thay thông số tài nguyên hay mô hình người.
+
+| Chế độ | Giây/lượt | FPS | p95 thời gian khung (ms) | Tải trang (ms) | Đổi khu trung bình (ms) |
+|---|---|---|---|---|---|
+| [Tiêu chuẩn](evidence/s16/standard.json) | 30,60 / 30,66 / 30,37 | 0,49 / 0,46 / 1,02 | 4.061 / 5.186 / 2.507 | 6.547 / 5.584 / 3.393 | 3.894 / 2.791 / 3.488 |
+| [Nhẹ](evidence/s16/eco.json) | 30,52 / 30,17 / 30,21 | 1,11 / 0,96 / 0,89 | 1.894 / 3.596 / 1.857 | 4.475 / 4.460 / 3.746 | 2.853 / 2.302 / 2.964 |
+
+Mỗi lượt gồm quảng trường, chuyển tới ga 07:00 và đo riêng 10 lần đổi khu. Cảnh đầu có 20 đại diện, 68 lệnh vẽ, 228.058 tam giác. Ga có 95 lệnh vẽ, 228.112 tam giác. Các lần đổi về quảng trường giữ 10 hình học và 18 texture. Heap lớn nhất trong các mẫu đổi khu 29,54 MB tiêu chuẩn và 25,84 MB nhẹ. JSON lưu chi phí vào quảng trường, ra ga, lưu, khôi phục và trạng thái cuối giống nhau ở sáu lượt. Sổ dài hạn dùng cùng mã độc lập với bộ dựng hình. [Thời gian tiến mô phỏng](evidence/s16/timing.json) trung bình khoảng 0,046 ms/ngày toàn tàu trong phép chạy Node.
+
+**Không đạt độ mượt tương tác trên môi trường đo.** Các lượt có cạnh tranh CPU với quá trình xuất phim và kiểm thử khác nhau. Không dùng để tuyên bố mức tăng tốc hay dự báo FPS ở GPU đích. Chỉ số khung bao gồm chuyển tới ga, do vậy p95 có thể bị ảnh hưởng bởi lần chuyển cảnh. Chưa đo VRAM. Nên dùng MP4 khi xem phim trên máy yếu.
+
+**Đường lui.** Dùng HTML S12 nguyên bản trong ZIP hoặc [khôi phục từ Git](S16.md#s16--tái-lập-và-bàn-giao). Phiên S12 cũ đã được thử trên bản sao sạch. Không cần sửa nhánh cũ hoặc ghi đè tệp của người dùng.

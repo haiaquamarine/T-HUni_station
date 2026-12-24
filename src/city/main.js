@@ -11,6 +11,8 @@ import style from './style.css?inline'
 
 document.head.appendChild(document.createElement('style')).textContent=style
 const $=id=>document.getElementById(id)
+const release=$('app').dataset.release==='16'
+const mode=release&&new URLSearchParams(location.search).get('quality')==='eco'?'eco':'standard'
 const blocks=locations(csv)
 const tabs=['Bản đồ','Cư dân','Dịch vụ','Đi tàu','Hàng hóa','Tùy chọn']
 const icons=['M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15',
@@ -65,16 +67,19 @@ function label(){
     <h1>${s.blind?'Vành cư trú':p.name}</h1><small>${!view?'Bản đồ 2D':s.fault.closed===s.d?'Khu cô lập':
       s.outage?'Ánh sáng dự phòng':'Vành quay giả định  ·  1,25 vòng/phút'}</small>`
 }
+let crowdKey
 function crowd(){
   if(!view)return
   lastCrowd={...view.pos}
   const eligible=people.filter(p=>p.d===s.d&&['travelling','park','gate','queue'].includes(stats.positions.get(p.id)))
-  view.residents(eligible)
+  const key=[stage,view.pos.x,view.pos.z,...eligible.map(p=>p.id)].join(',')
+  if(!release||key!==crowdKey)view.residents(eligible)
+  crowdKey=key
 }
 function refresh(rebuild=false){
   const next=[s.d,phase(s.t),s.outage,s.blind,s.privateDoor,s.folded,s.fault.block,s.fault.service].join('|')
   stats=census(people,s.t,s.fault,s.book)
-  if(view&&(stage!==next||rebuild)){view.build(s);stage=next}
+  if(view&&(stage!==next||rebuild)){view.build(s);stage=next;crowdKey=null}
   $('district').value=s.d
   $('clock').textContent=time(s.t)
   $('phase').textContent='Ngày '+(1+Math.floor(s.t/1440))+' · '+phase(s.t)
@@ -163,7 +168,7 @@ function options(){
   ${row(button('save','Lưu'),button('load','Nạp'),button('retry','Tải lại 3D'))}
   <h3>Trình xem cũ</h3>${links}
   <p>Khi dùng ngoại tuyến, giải nén cả gói để mở các trang kèm theo.</p>
-  <small>Mk.IV · S12 · Hình học mẫu. Màn trời nhân tạo. Đây là số liệu giả định, chưa mô phỏng khả năng tự chủ dài hạn.</small>`
+  <small>Mk.IV · ${release?'S16':'S12'} · Hình học mẫu. Màn trời nhân tạo. Chưa đủ dữ liệu để xác nhận khả năng tự chủ dài hạn.</small>`
 }
 function panel(i){
   const y=i===tab?$('drawer').scrollTop:0
@@ -279,6 +284,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('a'))pause()
 })
 document.addEventListener('change',e=>{
+  if(!e.target.closest('#app'))return
   const {id,value}=e.target
   abort()
   if(id==='district'){s.d=value;s.focus='plaza';view?.jump('plaza');refresh();panel(view?-1:0);return}
@@ -348,6 +354,13 @@ try{
   const raw=sessionStorage.getItem(storage)
   if(raw){sessionStorage.removeItem(storage);({s,people}=restore(blocks,raw))}
 }catch{note('Không thể đọc bộ nhớ tạm')}
-try{view=createView(canvas);refresh();view.jump(s.focus)}catch(err){console.warn(err);view=null;refresh();fallback()}
+try{view=createView(canvas,mode);refresh();view.jump(s.focus)}catch(err){console.warn(err);view=null;refresh();fallback()}
 requestAnimationFrame(frame)
 if(location.hash==='#inspect')window.cityInspect={get view(){return view},get state(){return s},act,focus,refresh}
+
+// The release overlay owns neither the live route nor the resident clock.
+export function suspendCity(){
+  const resume=playing
+  pause();keys.clear();drag=null
+  return {n:s.n,resume(){if(resume&&!document.hidden&&!playing)act('play')}}
+}

@@ -1,0 +1,44 @@
+{
+  "browser": "158.0.8127.0",
+  "results": [
+    {
+      "mode": "pilot",
+      "load": 4084.5999999996275,
+      "plaza": 361.3000000002794,
+      "seconds": 30.696799999999815,
+      "frames": 29,
+      "fps": 0.9447238800135576,
+      "p95": 2805.5,
+      "first": {
+        "geometries": 10,
+        "textures": 18,
+        "calls": 68,
+        "triangles": 228058,
+        "visible": 20,
+        "heap": 20704121
+      },
+      "station": {
+        "ms": 1604.8999999999069,
+        "geometries": 10,
+        "textures": 25,
+        "calls": 95,
+        "triangles": 228112,
+        "visible": 20,
+        "heap": 19682837
+      },
+      "loops": [],
+      "save": 14.5,
+      "reload": 4349.100000000093,
+      "vram": null,
+      "final": {
+        "geometries": 10,
+        "textures": 25,
+        "calls": 68,
+        "triangles": 228058,
+        "visible": 20,
+        "heap": 16853025
+      },
+      "state": "{\"version\":1,\"n\":12000,\"seed\":42,\"d\":\"H3P\",\"t\":420,\"focus\":\"plaza\",\"fault\":{},\"book\":[],\"swaps\":[],\"lot\":{\"id\":\"AG-01\",\"source\":\"A2M\",\"unit\":\"kg\",\"receipts\":[],\"quality\":\"chờ\",\"stock\":{\"vườn\":100},\"log\":[],\"due\":0},\"folded\":true,\"privateDoor\":false,\"blind\":false,\"outage\":false,\"event\":false,\"gray\":false}"
+    }
+  ]
+}

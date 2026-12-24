@@ -1,0 +1,161 @@
+{
+  "browser": "158.0.8127.0",
+  "initial": {
+    "geometries": 10,
+    "textures": 18,
+    "calls": 68,
+    "triangles": 228058,
+    "visible": 20,
+    "heap": 11397752
+  },
+  "loadMs": 5944,
+  "loops": [
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 229990,
+      "visible": 20,
+      "heap": 26281685
+    },
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 229990,
+      "visible": 20,
+      "heap": 26291730
+    },
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 228046,
+      "visible": 20,
+      "heap": 10972011
+    },
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 228046,
+      "visible": 20,
+      "heap": 26224445
+    },
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 228058,
+      "visible": 20,
+      "heap": 11025758
+    },
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 228058,
+      "visible": 20,
+      "heap": 11031681
+    },
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 229162,
+      "visible": 20,
+      "heap": 26352581
+    },
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 229162,
+      "visible": 20,
+      "heap": 26069119
+    },
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 229282,
+      "visible": 20,
+      "heap": 11083682
+    },
+    {
+      "geometries": 10,
+      "textures": 18,
+      "calls": 68,
+      "triangles": 229282,
+      "visible": 20,
+      "heap": 25991902
+    }
+  ],
+  "edges": [
+    [
+      "single",
+      true
+    ],
+    [
+      "family",
+      true
+    ],
+    [
+      "nursery",
+      true
+    ],
+    [
+      "school",
+      true
+    ],
+    [
+      "market",
+      true
+    ],
+    [
+      "dining",
+      true
+    ],
+    [
+      "kitchen",
+      false
+    ],
+    [
+      "repair",
+      true
+    ],
+    [
+      "clinic",
+      true
+    ],
+    [
+      "counsel",
+      true
+    ],
+    [
+      "admin",
+      true
+    ],
+    [
+      "library",
+      true
+    ],
+    [
+      "gym",
+      true
+    ],
+    [
+      "stage",
+      true
+    ],
+    [
+      "intake",
+      true
+    ],
+    [
+      "depot",
+      false
+    ]
+  ],
+  "maxSampledHeap": 26352581
+}

@@ -2,7 +2,7 @@
 
 [Tổng quan](README.md) · [Đánh giá Mk.III](BASELINE.md) · [Tiến độ và kiểm thử](PROGRESS.md)
 
-**Đã có S0 và nguyên mẫu S1–S12.** [Cách mở và bằng chứng](S12.md) · [Tiêu chí đạt và vấn đề đang mở](PROGRESS.md#s12). Các mục dưới đây giữ yêu cầu gốc để đối chiếu. S13–S16 chưa triển khai.
+**Đã có S0 và nguyên mẫu S1–S16.** [Phố S12](S12.md) · [Hành trình và phim S16](S16.md) · [Tiêu chí đạt và vấn đề đang mở](PROGRESS.md#s16). Các mục dưới đây giữ yêu cầu gốc để đối chiếu.
 
 ## Cách dùng
 
@@ -226,4 +226,4 @@ Mốc tham chiếu hiện có là H3P, K04, ô `H3P-L03-G13-R04` và các tuyế
 
 ## Trước khi giao mốc tiếp theo
 
-Xem các mục chưa đạt trong [checklist](PROGRESS.md#s12). Khi cần, chọn riêng một vấn đề để kiểm chứng, ghi rõ thay đổi giả định và tác động đến các phép đo. Không dùng số lượng cảnh để suy ra khả năng duy trì sự sống.
+Xem các mục chưa đạt trong [checklist](PROGRESS.md#s16). Khi cần, chọn riêng một vấn đề để kiểm chứng, ghi rõ thay đổi giả định và tác động đến các phép đo. Không dùng số lượng cảnh để suy ra khả năng duy trì sự sống.

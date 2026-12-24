@@ -1,0 +1,124 @@
+{
+  "crop": {
+    "x": 0,
+    "y": 135,
+    "w": 1100,
+    "h": 390
+  },
+  "between": {
+    "day": {
+      "changed": 0,
+      "mae": 0
+    },
+    "noon": {
+      "changed": 0,
+      "mae": 0
+    },
+    "backup": {
+      "changed": 0,
+      "mae": 0
+    },
+    "gray": {
+      "changed": 0,
+      "mae": 0
+    },
+    "dawn": {
+      "changed": 0,
+      "mae": 0
+    },
+    "night": {
+      "changed": 0,
+      "mae": 0
+    },
+    "sunset": {
+      "changed": 0,
+      "mae": 0
+    },
+    "single": {
+      "changed": 0,
+      "mae": 0
+    },
+    "family": {
+      "changed": 0,
+      "mae": 0
+    },
+    "nursery": {
+      "changed": 0,
+      "mae": 0
+    },
+    "school": {
+      "changed": 0,
+      "mae": 0
+    },
+    "market": {
+      "changed": 0,
+      "mae": 0
+    },
+    "dining": {
+      "changed": 0,
+      "mae": 0
+    },
+    "kitchen": {
+      "changed": 0,
+      "mae": 0
+    },
+    "repair": {
+      "changed": 0,
+      "mae": 0
+    },
+    "clinic": {
+      "changed": 0,
+      "mae": 0
+    },
+    "counsel": {
+      "changed": 0,
+      "mae": 0
+    },
+    "admin": {
+      "changed": 0,
+      "mae": 0
+    },
+    "library": {
+      "changed": 0,
+      "mae": 0
+    },
+    "gym": {
+      "changed": 0,
+      "mae": 0
+    },
+    "stage": {
+      "changed": 0,
+      "mae": 0
+    },
+    "intake": {
+      "changed": 0,
+      "mae": 0
+    },
+    "depot": {
+      "changed": 0,
+      "mae": 0
+    }
+  },
+  "maskedPairs": {
+    "market-admin": {
+      "changed": 148442,
+      "mae": 17.270213675213675
+    },
+    "school-library": {
+      "changed": 160607,
+      "mae": 18.449097125097126
+    },
+    "kitchen-gym": {
+      "changed": 189043,
+      "mae": 19.284226884226886
+    },
+    "clinic-counsel": {
+      "changed": 334571,
+      "mae": 12.36474902874903
+    },
+    "single-family": {
+      "changed": 290546,
+      "mae": 6.631167832167832
+    }
+  }
+}

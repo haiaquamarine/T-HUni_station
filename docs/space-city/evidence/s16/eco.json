@@ -1,0 +1,425 @@
+{
+  "browser": "158.0.8127.0",
+  "results": [
+    {
+      "mode": "eco",
+      "load": 4474.700000000186,
+      "plaza": 422.29999999981374,
+      "seconds": 30.521200000000185,
+      "frames": 34,
+      "fps": 1.1139797910960183,
+      "p95": 1894.2999999998137,
+      "first": {
+        "geometries": 10,
+        "textures": 18,
+        "calls": 68,
+        "triangles": 228058,
+        "visible": 20,
+        "heap": 16560737
+      },
+      "station": {
+        "ms": 1132.7000000001863,
+        "geometries": 10,
+        "textures": 25,
+        "calls": 95,
+        "triangles": 228112,
+        "visible": 20,
+        "heap": 16866293
+      },
+      "loops": [
+        {
+          "d": "H1M",
+          "ms": 3171.2000000001863,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229990,
+          "visible": 20,
+          "heap": 10415989
+        },
+        {
+          "d": "H5P",
+          "ms": 1851.3999999999069,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229282,
+          "visible": 20,
+          "heap": 16167142
+        },
+        {
+          "d": "H6P",
+          "ms": 2805.2999999998137,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229678,
+          "visible": 20,
+          "heap": 14409132
+        },
+        {
+          "d": "H2P",
+          "ms": 3556.8000000002794,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228046,
+          "visible": 20,
+          "heap": 22103317
+        },
+        {
+          "d": "H4P",
+          "ms": 3133.7000000001863,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229162,
+          "visible": 20,
+          "heap": 13852113
+        },
+        {
+          "d": "H3M",
+          "ms": 3134,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228058,
+          "visible": 20,
+          "heap": 14347699
+        },
+        {
+          "d": "H2M",
+          "ms": 2712.7999999998137,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228046,
+          "visible": 20,
+          "heap": 14201491
+        },
+        {
+          "d": "H1P",
+          "ms": 2684.7999999998137,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229990,
+          "visible": 20,
+          "heap": 17119005
+        },
+        {
+          "d": "H5M",
+          "ms": 3069,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229282,
+          "visible": 20,
+          "heap": 17447681
+        },
+        {
+          "d": "H3P",
+          "ms": 2406.2000000001863,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228058,
+          "visible": 20,
+          "heap": 17070248
+        }
+      ],
+      "save": 16.200000000186265,
+      "reload": 3087.399999999907,
+      "vram": null,
+      "final": {
+        "geometries": 10,
+        "textures": 18,
+        "calls": 68,
+        "triangles": 228058,
+        "visible": 20,
+        "heap": 21937027
+      },
+      "state": "{\"version\":1,\"n\":12000,\"seed\":42,\"d\":\"H3P\",\"t\":420,\"focus\":\"plaza\",\"fault\":{},\"book\":[],\"swaps\":[],\"lot\":{\"id\":\"AG-01\",\"source\":\"A2M\",\"unit\":\"kg\",\"receipts\":[],\"quality\":\"chờ\",\"stock\":{\"vườn\":100},\"log\":[],\"due\":0},\"folded\":true,\"privateDoor\":false,\"blind\":false,\"outage\":false,\"event\":false,\"gray\":false}"
+    },
+    {
+      "mode": "eco",
+      "load": 4460.100000000093,
+      "plaza": 416.5,
+      "seconds": 30.172599999999626,
+      "frames": 29,
+      "fps": 0.9611369255549856,
+      "p95": 3596,
+      "first": {
+        "geometries": 10,
+        "textures": 18,
+        "calls": 68,
+        "triangles": 228058,
+        "visible": 20,
+        "heap": 16050985
+      },
+      "station": {
+        "ms": 2055,
+        "geometries": 10,
+        "textures": 25,
+        "calls": 95,
+        "triangles": 228112,
+        "visible": 20,
+        "heap": 22984233
+      },
+      "loops": [
+        {
+          "d": "H1M",
+          "ms": 3192.8000000002794,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229990,
+          "visible": 20,
+          "heap": 12865682
+        },
+        {
+          "d": "H5P",
+          "ms": 1664.6000000000931,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229282,
+          "visible": 20,
+          "heap": 18678471
+        },
+        {
+          "d": "H6P",
+          "ms": 2000.5999999996275,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229678,
+          "visible": 20,
+          "heap": 13713224
+        },
+        {
+          "d": "H2P",
+          "ms": 1832.2000000001863,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228046,
+          "visible": 20,
+          "heap": 21780557
+        },
+        {
+          "d": "H4P",
+          "ms": 1965.1000000000931,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229162,
+          "visible": 20,
+          "heap": 11775716
+        },
+        {
+          "d": "H3M",
+          "ms": 1976.8999999999069,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228058,
+          "visible": 20,
+          "heap": 20250630
+        },
+        {
+          "d": "H2M",
+          "ms": 2502.5,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228046,
+          "visible": 20,
+          "heap": 20314596
+        },
+        {
+          "d": "H1P",
+          "ms": 3593.2999999998137,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229990,
+          "visible": 20,
+          "heap": 16274826
+        },
+        {
+          "d": "H5M",
+          "ms": 2497.1999999997206,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229282,
+          "visible": 20,
+          "heap": 21882413
+        },
+        {
+          "d": "H3P",
+          "ms": 1795.6000000000931,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228058,
+          "visible": 20,
+          "heap": 24117730
+        }
+      ],
+      "save": 7.199999999720603,
+      "reload": 2614.9000000003725,
+      "vram": null,
+      "final": {
+        "geometries": 10,
+        "textures": 18,
+        "calls": 68,
+        "triangles": 228058,
+        "visible": 20,
+        "heap": 23598365
+      },
+      "state": "{\"version\":1,\"n\":12000,\"seed\":42,\"d\":\"H3P\",\"t\":420,\"focus\":\"plaza\",\"fault\":{},\"book\":[],\"swaps\":[],\"lot\":{\"id\":\"AG-01\",\"source\":\"A2M\",\"unit\":\"kg\",\"receipts\":[],\"quality\":\"chờ\",\"stock\":{\"vườn\":100},\"log\":[],\"due\":0},\"folded\":true,\"privateDoor\":false,\"blind\":false,\"outage\":false,\"event\":false,\"gray\":false}"
+    },
+    {
+      "mode": "eco",
+      "load": 3745.5,
+      "plaza": 447.20000000018626,
+      "seconds": 30.212,
+      "frames": 27,
+      "fps": 0.8936846286243877,
+      "p95": 1856.6999999997206,
+      "first": {
+        "geometries": 10,
+        "textures": 18,
+        "calls": 68,
+        "triangles": 228058,
+        "visible": 20,
+        "heap": 17438013
+      },
+      "station": {
+        "ms": 1052.1999999997206,
+        "geometries": 10,
+        "textures": 25,
+        "calls": 95,
+        "triangles": 228112,
+        "visible": 20,
+        "heap": 17408737
+      },
+      "loops": [
+        {
+          "d": "H1M",
+          "ms": 2988.5,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229990,
+          "visible": 20,
+          "heap": 14327802
+        },
+        {
+          "d": "H5P",
+          "ms": 3349.7999999998137,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229282,
+          "visible": 20,
+          "heap": 19284835
+        },
+        {
+          "d": "H6P",
+          "ms": 2605.600000000093,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229678,
+          "visible": 20,
+          "heap": 25836114
+        },
+        {
+          "d": "H2P",
+          "ms": 3228.1999999997206,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228046,
+          "visible": 20,
+          "heap": 14945770
+        },
+        {
+          "d": "H4P",
+          "ms": 3248.899999999907,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229162,
+          "visible": 20,
+          "heap": 21686332
+        },
+        {
+          "d": "H3M",
+          "ms": 2772,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228058,
+          "visible": 20,
+          "heap": 20831882
+        },
+        {
+          "d": "H2M",
+          "ms": 2525,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228046,
+          "visible": 20,
+          "heap": 22103703
+        },
+        {
+          "d": "H1P",
+          "ms": 2322.2999999998137,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229990,
+          "visible": 20,
+          "heap": 20938509
+        },
+        {
+          "d": "H5M",
+          "ms": 3175.5,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 229282,
+          "visible": 20,
+          "heap": 22074598
+        },
+        {
+          "d": "H3P",
+          "ms": 3420.899999999907,
+          "geometries": 10,
+          "textures": 18,
+          "calls": 68,
+          "triangles": 228058,
+          "visible": 20,
+          "heap": 21240205
+        }
+      ],
+      "save": 9.399999999906868,
+      "reload": 4761.399999999907,
+      "vram": null,
+      "final": {
+        "geometries": 10,
+        "textures": 18,
+        "calls": 68,
+        "triangles": 228058,
+        "visible": 20,
+        "heap": 23119485
+      },
+      "state": "{\"version\":1,\"n\":12000,\"seed\":42,\"d\":\"H3P\",\"t\":420,\"focus\":\"plaza\",\"fault\":{},\"book\":[],\"swaps\":[],\"lot\":{\"id\":\"AG-01\",\"source\":\"A2M\",\"unit\":\"kg\",\"receipts\":[],\"quality\":\"chờ\",\"stock\":{\"vườn\":100},\"log\":[],\"due\":0},\"folded\":true,\"privateDoor\":false,\"blind\":false,\"outage\":false,\"event\":false,\"gray\":false}"
+    }
+  ]
+}

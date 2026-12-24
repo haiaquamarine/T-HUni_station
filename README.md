@@ -2,7 +2,7 @@
 
 **[Hướng dẫn S0–S16](docs/space-city/ROADMAP.md)** · [Phạm vi và bài thử 5 phút](docs/space-city/README.md) · [Đánh giá Mk.III](docs/space-city/BASELINE.md) · [Checklist và kiểm thử](docs/space-city/PROGRESS.md)
 
-Nhánh `feature/thuni-mkiv-space-city` bắt đầu từ [Mk.III I12](https://github.com/haiaquamarine/T-HUni_station/commit/e5c4028dcf4c36b8105474d1c6ab03fa9002bd0e). **Đã có nguyên mẫu S1–S12.** Chạy `npm run dev` và mở `/city.html` để đi trong thành phố. Trang chính vẫn mở Mk.II–III. Xem [hướng dẫn thực hành, bản đồ, giả định và kết quả](docs/space-city/S12.md) hoặc [các tiêu chí còn mở](docs/space-city/PROGRESS.md#s12). Chưa triển khai S13–S16.
+Nhánh `feature/thuni-mkiv-space-city` bắt đầu từ [Mk.III I12](https://github.com/haiaquamarine/T-HUni_station/commit/e5c4028dcf4c36b8105474d1c6ab03fa9002bd0e). **Đã có nguyên mẫu S1–S16.** Chạy `npm run dev` rồi mở `/voyage.html` để đi trong thành phố, thử hành trình 1–30 năm và xem phim 18 giây. [Hướng dẫn S16](docs/space-city/S16.md) · [Kết quả và giới hạn](docs/space-city/PROGRESS.md#s16). Trang `/city.html` vẫn mở phố S12 và trang chính giữ Mk.II–III. Chưa xác nhận tự chủ hoặc hiệu năng trên thiết bị thật.
 
 ![Thiên Hà · Quảng trường H3P](docs/space-city/evidence/city.webp)
 

@@ -1,8 +1,10 @@
 # T-HUni Mk.IV · Space City
 
-**S1–S12 · 24/12/2026 · Nhánh `feature/thuni-mkiv-space-city`**
+**S1–S16 · 24/12/2026 · Nhánh `feature/thuni-mkiv-space-city`**
 
 Mục tiêu của Mk.IV là để người xem theo chân một cư dân qua một ngày bình thường, rồi kiểm tra thành phố sẽ thay đổi thế nào sau nhiều năm du hành. Hai câu hỏi cần hai loại bằng chứng. Một chuyến đi từ nhà đến trường phải xem được ở tầm người. Khả năng duy trì trường học, bếp ăn và nguồn nước qua nhiều năm cần số liệu theo thời gian.
+
+**[Hành trình và phim S16](S16.md)** nằm ở `/voyage.html`. Dựng HTML bằng `node scripts/space-city/build.js --s16`. [Ma trận 36 kết quả](evidence/s16/matrix.csv) gồm ba quy mô dân số, ba thời hạn và bốn kịch bản. Xem [giới hạn nghiệm thu](PROGRESS.md#s16).
 
 **Mở [hướng dẫn S1–S12](S12.md)** để đi thử từ ga tới khu ở, kiểm tra lớp học, đổi ga và theo lô AG-01. Chạy `npm run dev` và vào `/city.html`. Có thể dựng HTML ngoại tuyến bằng `node scripts/space-city/build.js`. Trang chính, atlas, phim và trình đi bộ cũ giữ nguyên.
 
@@ -25,6 +27,6 @@ Mục tiêu của Mk.IV là để người xem theo chân một cư dân qua m�
 ## Khi đọc kế hoạch
 
 - **Đã đo** có đầu vào và kết quả kiểm tra. **Đã mô tả** nghĩa là hồ sơ có ý định thiết kế. **Dự kiến** là việc thuộc giai đoạn tương lai.
-- 12.000 cư dân là quy mô thử kế thừa. Mốc 1, 10 và 30 năm là các khoảng cần đánh giá sau này. Chưa xác nhận tải dân số tối đa hoặc thời gian tự chủ.
+- 12.000 cư dân là quy mô thử kế thừa. Mốc 1, 10 và 30 năm đã được thử với tham số giả định. Chưa xác nhận tải dân số tối đa hoặc thời gian tự chủ.
 - Tên **S01–S10** trong atlas cũ chỉ mười tình huống sự cố của Mk.III. Trong hồ sơ này **S0–S16** là các giai đoạn Mk.IV. Khi ghi lỗi dùng tiền tố phiên bản, chẳng hạn `Mk.III/S01` và `Mk.IV/S1`.
-- Dừng sau S12. S13–S16 chưa triển khai. Các mục còn mở nằm trong [nhật ký](PROGRESS.md#s12).
+- Các mục còn mở được theo dõi theo [S1–S12](PROGRESS.md#s12) và [S13–S16](PROGRESS.md#s16).

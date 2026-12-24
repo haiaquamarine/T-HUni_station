@@ -152,12 +152,13 @@ export function lookout(id){
   const p=at(id)
   return {x:p.side*6.5||0,y:1.64,z:p.z,yaw:p.side?-p.side*pi/2:0,pitch:p.side?-.03:.148}
 }
-export function createView(canvas){
-  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
+export function createView(canvas,mode='standard'){
+  const eco=mode==='eco',studio=mode==='studio'
+  const renderer=new T.WebGLRenderer({canvas,antialias:!eco,powerPreference:'high-performance'})
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFShadowMap
   renderer.shadowMap.autoUpdate=false
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))
+  renderer.setPixelRatio(studio?1:eco?Math.min(devicePixelRatio,.72):Math.min(devicePixelRatio,1.5))
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(65,1,.06,186)
   const pos=lookout('plaza')
   let site,parts,crowd,light,people=[],dirty=true
@@ -165,7 +166,10 @@ export function createView(canvas){
     renderer.setSize(innerWidth,innerHeight,false)
     cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();dirty=true
   }
-  resize();window.addEventListener('resize',resize)
+  if(studio){
+    renderer.setSize(canvas.width,canvas.height,false)
+    cam.aspect=canvas.width/canvas.height;cam.updateProjectionMatrix()
+  }else{resize();window.addEventListener('resize',resize)}
   function build(options){
     light?.shadow.dispose();parts?.dispose();crowd?.dispose()
     site={b:{zone:'HAB'},bounds:[-20.7,20.7,-53,53],width:42,depth:108,ceiling:22,solids:[]}
@@ -182,7 +186,7 @@ export function createView(canvas){
     key.castShadow=true
     Object.assign(key.shadow.camera,{left:-59,right:59,top:59,bottom:-59,near:2,far:155})
     key.shadow.camera.updateProjectionMatrix()
-    key.shadow.mapSize.set(2048,2048)
+    key.shadow.mapSize.setScalar(eco?768:2048)
     key.shadow.bias=-.00018
     key.shadow.normalBias=.025
     key.shadow.radius=2
@@ -247,7 +251,12 @@ export function createView(canvas){
     if(!clear(site,q.x,q.z))return false
     Object.assign(pos,q);dirty=true;return true
   }
-  return {build,residents,draw,step,jump,pos,
+  function dispose(){
+    window.removeEventListener('resize',resize)
+    light?.shadow.dispose();parts?.dispose();crowd?.dispose();renderer.dispose()
+  }
+  return {build,residents,draw,step,jump,pos,dispose,
+    studio:studio?{scene,renderer,cam}:null,
     free:(x,z,r)=>clear(site,x,z,r),stats:()=>({...renderer.info.memory,calls:renderer.info.render.calls,
       triangles:renderer.info.render.triangles,visible:people.length})}
 }

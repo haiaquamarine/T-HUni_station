@@ -1,0 +1,3725 @@
+{
+  "spec": {
+    "version": 1,
+    "seed": 42,
+    "year": 365,
+    "tolerance": 0,
+    "water": 20000,
+    "gas": 1000,
+    "food": 1000,
+    "energy": 60000,
+    "garden": 48000,
+    "gardenWh": 57600,
+    "capacityWh": 68000000,
+    "radiatorWh": 66000000,
+    "crop": 1100000,
+    "wasteCapacity": 280000,
+    "feedPerKg": 20,
+    "wastePerKg": 250,
+    "spareDepot": 3000,
+    "recovery": 90,
+    "gasRecovery": 98,
+    "heatLimit": 12000000,
+    "wasteLimit": 5000000,
+    "initial": {
+      "water": 24000000000,
+      "gas": 240000000,
+      "food": 30000000,
+      "feed": 60000000,
+      "power": 12000000,
+      "heat": 0,
+      "waste": 0,
+      "parts": 140
+    }
+  },
+  "units": "mL, g, Wh, parts, h",
+  "serviceWater": [
+    {
+      "request": 240000000,
+      "returned": 216000000,
+      "makeup": 24000000
+    },
+    {
+      "request": 240000000,
+      "returned": 192000000,
+      "makeup": 48000000
+    }
+  ],
+  "runs": [
+    {
+      "n": 9600,
+      "day": 365,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 280781760000,
+        "gas": 2809920000,
+        "food": 360000000,
+        "feed": 711072000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2400000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 23398480000,
+        "gas": 234160000,
+        "food": 30000000,
+        "feed": 59256000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 3650,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 215817600000,
+        "gas": 2179200000,
+        "food": 360000000,
+        "feed": 632232000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2400000,
+        "parts": 1192
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2027,
+      "minStaff": 10,
+      "low": {
+        "water": 17984800000,
+        "gas": 181600000,
+        "food": 30000000,
+        "feed": 52686000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 99
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 10950,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 71452800000,
+        "gas": 777600000,
+        "food": 360000000,
+        "feed": 457032000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2400000,
+        "parts": 219
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 81,
+      "minStaff": 10,
+      "low": {
+        "water": 5954400000,
+        "gas": 64800000,
+        "food": 30000000,
+        "feed": 38086000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 18
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 365,
+      "scenario": "scarce",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 273773760000,
+        "gas": 2809920000,
+        "food": 360000000,
+        "feed": 711072000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2400000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 22814480000,
+        "gas": 234160000,
+        "food": 30000000,
+        "feed": 59256000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 3650,
+      "scenario": "scarce",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 145737600000,
+        "gas": 2179200000,
+        "food": 360000000,
+        "feed": 632232000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2400000,
+        "parts": 1192
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2027,
+      "minStaff": 10,
+      "low": {
+        "water": 12144800000,
+        "gas": 181600000,
+        "food": 30000000,
+        "feed": 52686000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 99
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 10950,
+      "scenario": "scarce",
+      "first": {
+        "day": 7386,
+        "hour": 0,
+        "district": "H1P",
+        "key": "water",
+        "missing": 2480000,
+        "before": 13520000,
+        "after": 10768000
+      },
+      "firstService": {
+        "day": 7386,
+        "hour": 0,
+        "district": "H1P",
+        "key": "water",
+        "missing": 2480000,
+        "before": 13520000,
+        "after": 10768000
+      },
+      "hours": 85560,
+      "zoneHours": {
+        "water": 1026720,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 0,
+        "gas": 777600000,
+        "food": 360000000,
+        "feed": 457032000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2400000,
+        "parts": 219
+      },
+      "missing": {
+        "water": 685764014748,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 81,
+      "minStaff": 10,
+      "low": {
+        "water": 0,
+        "gas": 64800000,
+        "food": 30000000,
+        "feed": 38086000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 18
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 365,
+      "scenario": "outage",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "hours": 7344,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 88128,
+        "feed": 0,
+        "power": 88128,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 1695,
+        "delivery": 15,
+        "missed": 2904
+      },
+      "total": {
+        "water": 264962880000,
+        "gas": 1960320000,
+        "food": 330330000,
+        "feed": 712474625,
+        "power": 0,
+        "heat": 0,
+        "waste": 2117500,
+        "parts": 1549
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 315780000,
+        "feed": 0,
+        "power": 51475507200,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2985,
+      "minStaff": 7,
+      "low": {
+        "water": 22080240000,
+        "gas": 163360000,
+        "food": 0,
+        "feed": 59278875,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 128
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30030000,
+        "feed": 60407000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 3650,
+      "scenario": "outage",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "hours": 86184,
+      "zoneHours": {
+        "water": 0,
+        "gas": 757152,
+        "food": 1034208,
+        "feed": 0,
+        "power": 1034208,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 1695,
+        "delivery": 15,
+        "missed": 2904
+      },
+      "total": {
+        "water": 29704320000,
+        "gas": 0,
+        "food": 330330000,
+        "feed": 642914750,
+        "power": 0,
+        "heat": 0,
+        "waste": 2117500,
+        "parts": 234
+      },
+      "missing": {
+        "water": 0,
+        "gas": 25212387684,
+        "food": 4027830000,
+        "feed": 0,
+        "power": 605626099200,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2985,
+      "minStaff": 7,
+      "low": {
+        "water": 2475360000,
+        "gas": 0,
+        "food": 0,
+        "feed": 52955250,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 19
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30030000,
+        "feed": 60407000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 10950,
+      "scenario": "outage",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "hours": 261384,
+      "zoneHours": {
+        "water": 1983456,
+        "gas": 2859552,
+        "food": 3136608,
+        "feed": 0,
+        "power": 3136608,
+        "heat": 0,
+        "waste": 0,
+        "parts": 64440
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 1695,
+        "delivery": 15,
+        "missed": 2904
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 1443200,
+        "feed": 494942211,
+        "power": 0,
+        "heat": 0,
+        "waste": 2223394,
+        "parts": 0
+      },
+      "missing": {
+        "water": 1325937218052,
+        "gas": 95292387684,
+        "food": 12301284900,
+        "feed": 0,
+        "power": 1882716859200,
+        "heat": 0,
+        "waste": 0,
+        "parts": 2685
+      },
+      "depot": 2985,
+      "minStaff": 7,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 39501837,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30030000,
+        "feed": 60407000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 285953,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 365,
+      "scenario": "repair",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "hours": 1440,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 17280,
+        "feed": 0,
+        "power": 17280,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": {
+        "day": 120,
+        "hour": 0
+      },
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2903,
+        "missed": 16
+      },
+      "total": {
+        "water": 277715520000,
+        "gas": 2645184000,
+        "food": 360000000,
+        "feed": 711166500,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2400000,
+        "parts": 1615
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 37800000,
+        "feed": 0,
+        "power": 9977472000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2919,
+      "minStaff": 7,
+      "low": {
+        "water": 23142960000,
+        "gas": 220432000,
+        "food": 0,
+        "feed": 59260500,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 133
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30030000,
+        "feed": 60407000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 3650,
+      "scenario": "repair",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "hours": 1440,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 17280,
+        "feed": 0,
+        "power": 17280,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": {
+        "day": 120,
+        "hour": 0
+      },
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2903,
+        "missed": 16
+      },
+      "total": {
+        "water": 212751360000,
+        "gas": 2014464000,
+        "food": 360000000,
+        "feed": 632326500,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2400000,
+        "parts": 1176
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 37800000,
+        "feed": 0,
+        "power": 9977472000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2043,
+      "minStaff": 7,
+      "low": {
+        "water": 17729280000,
+        "gas": 167872000,
+        "food": 0,
+        "feed": 52690500,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 97
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30030000,
+        "feed": 60407000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 9600,
+      "day": 10950,
+      "scenario": "repair",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 30000,
+        "before": 30000000,
+        "after": 30030000
+      },
+      "hours": 1440,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 17280,
+        "feed": 0,
+        "power": 17280,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": {
+        "day": 120,
+        "hour": 0
+      },
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2903,
+        "missed": 16
+      },
+      "total": {
+        "water": 68386560000,
+        "gas": 612864000,
+        "food": 360000000,
+        "feed": 457126500,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2400000,
+        "parts": 203
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 37800000,
+        "feed": 0,
+        "power": 9977472000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 97,
+      "minStaff": 7,
+      "low": {
+        "water": 5698880000,
+        "gas": 51072000,
+        "food": 0,
+        "feed": 38090500,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 16
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30030000,
+        "feed": 60407000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 200000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 365,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 279029760000,
+        "gas": 2792400000,
+        "food": 360000000,
+        "feed": 708840000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 23252480000,
+        "gas": 232700000,
+        "food": 30000000,
+        "feed": 59070000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 3650,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 198297600000,
+        "gas": 2004000000,
+        "food": 360000000,
+        "feed": 610290000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1192
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2027,
+      "minStaff": 10,
+      "low": {
+        "water": 16524800000,
+        "gas": 167000000,
+        "food": 30000000,
+        "feed": 50857500,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 99
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 10950,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 18892800000,
+        "gas": 252000000,
+        "food": 360000000,
+        "feed": 391290000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 219
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 81,
+      "minStaff": 10,
+      "low": {
+        "water": 1574400000,
+        "gas": 21000000,
+        "food": 30000000,
+        "feed": 32607500,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 18
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 365,
+      "scenario": "scarce",
+      "first": {
+        "day": 3,
+        "hour": 0,
+        "district": "H1P",
+        "key": "power",
+        "missing": 172800,
+        "before": 3884800,
+        "after": 0
+      },
+      "firstService": {
+        "day": 3,
+        "hour": 0,
+        "district": "H1P",
+        "key": "power",
+        "missing": 172800,
+        "before": 3884800,
+        "after": 0
+      },
+      "hours": 8712,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 104544,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 265054560000,
+        "gas": 2488200000,
+        "food": 360000000,
+        "feed": 708840000,
+        "power": 0,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 17628288000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 22087880000,
+        "gas": 207350000,
+        "food": 30000000,
+        "feed": 59070000,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 3650,
+      "scenario": "scarce",
+      "first": {
+        "day": 3,
+        "hour": 0,
+        "district": "H1P",
+        "key": "power",
+        "missing": 172800,
+        "before": 3884800,
+        "after": 0
+      },
+      "firstService": {
+        "day": 3,
+        "hour": 0,
+        "district": "H1P",
+        "key": "power",
+        "missing": 172800,
+        "before": 3884800,
+        "after": 0
+      },
+      "hours": 87552,
+      "zoneHours": {
+        "water": 0,
+        "gas": 285696,
+        "food": 0,
+        "feed": 0,
+        "power": 1050624,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 58178400000,
+        "gas": 0,
+        "food": 360000000,
+        "feed": 610290000,
+        "power": 0,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1192
+      },
+      "missing": {
+        "water": 0,
+        "gas": 11773341960,
+        "food": 0,
+        "feed": 0,
+        "power": 177578880000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2027,
+      "minStaff": 10,
+      "low": {
+        "water": 4848200000,
+        "gas": 0,
+        "food": 30000000,
+        "feed": 50857500,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 99
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 10950,
+      "scenario": "scarce",
+      "first": {
+        "day": 3,
+        "hour": 0,
+        "district": "H1P",
+        "key": "power",
+        "missing": 172800,
+        "before": 3884800,
+        "after": 0
+      },
+      "firstService": {
+        "day": 3,
+        "hour": 0,
+        "district": "H1P",
+        "key": "power",
+        "missing": 172800,
+        "before": 3884800,
+        "after": 0
+      },
+      "hours": 262752,
+      "zoneHours": {
+        "water": 1837152,
+        "gas": 2388096,
+        "food": 0,
+        "feed": 0,
+        "power": 3153024,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 360000000,
+        "feed": 391290000,
+        "power": 0,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 219
+      },
+      "missing": {
+        "water": 1533975470940,
+        "gas": 99373341960,
+        "food": 0,
+        "feed": 0,
+        "power": 533024640000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 81,
+      "minStaff": 10,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 30000000,
+        "feed": 32607500,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 18
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 365,
+      "scenario": "outage",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "hours": 7344,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 88128,
+        "feed": 0,
+        "power": 88128,
+        "heat": 0,
+        "waste": 43560,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 1695,
+        "delivery": 15,
+        "missed": 2904
+      },
+      "total": {
+        "water": 249696960000,
+        "gas": 1215840000,
+        "food": 0,
+        "feed": 713982790,
+        "power": 0,
+        "heat": 0,
+        "waste": 75682970,
+        "parts": 1549
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 1213574000,
+        "feed": 0,
+        "power": 95539507200,
+        "heat": 0,
+        "waste": 3014486420,
+        "parts": 0
+      },
+      "depot": 2985,
+      "minStaff": 7,
+      "low": {
+        "water": 20808080000,
+        "gas": 101320000,
+        "food": 0,
+        "feed": 59418667,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 128
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30072500,
+        "feed": 60377453,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 7164170,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 3650,
+      "scenario": "outage",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "hours": 86184,
+      "zoneHours": {
+        "water": 350208,
+        "gas": 881856,
+        "food": 1034208,
+        "feed": 0,
+        "power": 1034208,
+        "heat": 0,
+        "waste": 218328,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 1695,
+        "delivery": 15,
+        "missed": 2904
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 662879518,
+        "power": 0,
+        "heat": 0,
+        "waste": 1712425,
+        "parts": 234
+      },
+      "missing": {
+        "water": 292094324256,
+        "gas": 36718133628,
+        "food": 18132309500,
+        "feed": 0,
+        "power": 1122730099200,
+        "heat": 0,
+        "waste": 9853314823,
+        "parts": 0
+      },
+      "depot": 2985,
+      "minStaff": 7,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 54772915,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 19
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30072500,
+        "feed": 60377453,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 7164170,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 10950,
+      "scenario": "outage",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "hours": 261384,
+      "zoneHours": {
+        "water": 2452608,
+        "gas": 2984256,
+        "food": 3136608,
+        "feed": 0,
+        "power": 3136608,
+        "heat": 0,
+        "waste": 218328,
+        "parts": 64440
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 1695,
+        "delivery": 15,
+        "missed": 2904
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 539764615,
+        "power": 0,
+        "heat": 0,
+        "waste": 1712425,
+        "parts": 0
+      },
+      "missing": {
+        "water": 2048299124256,
+        "gas": 124318133628,
+        "food": 56495731850,
+        "feed": 0,
+        "power": 3451020859200,
+        "heat": 0,
+        "waste": 9853314823,
+        "parts": 2685
+      },
+      "depot": 2985,
+      "minStaff": 7,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 43580086,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30072500,
+        "feed": 60377453,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 7164170,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 365,
+      "scenario": "repair",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "hours": 1440,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 17280,
+        "feed": 0,
+        "power": 17280,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": {
+        "day": 120,
+        "hour": 0
+      },
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2903,
+        "missed": 16
+      },
+      "total": {
+        "water": 273312960000,
+        "gas": 2485200000,
+        "food": 354600000,
+        "feed": 709401804,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1615
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 181800000,
+        "feed": 0,
+        "power": 18617472000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2919,
+      "minStaff": 7,
+      "low": {
+        "water": 22776080000,
+        "gas": 207100000,
+        "food": 0,
+        "feed": 59104441,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 133
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30072500,
+        "feed": 60377453,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 2233214,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 3650,
+      "scenario": "repair",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "hours": 1440,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 17280,
+        "feed": 0,
+        "power": 17280,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": {
+        "day": 120,
+        "hour": 0
+      },
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2903,
+        "missed": 16
+      },
+      "total": {
+        "water": 192580800000,
+        "gas": 1696800000,
+        "food": 360000000,
+        "feed": 610743804,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1176
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 181800000,
+        "feed": 0,
+        "power": 18617472000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2043,
+      "minStaff": 7,
+      "low": {
+        "water": 16048400000,
+        "gas": 141400000,
+        "food": 0,
+        "feed": 50891941,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 97
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30072500,
+        "feed": 60377453,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 2233214,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 12000,
+      "day": 10950,
+      "scenario": "repair",
+      "first": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "firstService": {
+        "day": 60,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30072500
+      },
+      "hours": 8136,
+      "zoneHours": {
+        "water": 0,
+        "gas": 80352,
+        "food": 17280,
+        "feed": 0,
+        "power": 17280,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": {
+        "day": 120,
+        "hour": 0
+      },
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2903,
+        "missed": 16
+      },
+      "total": {
+        "water": 13176000000,
+        "gas": 41616,
+        "food": 360000000,
+        "feed": 391743804,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 203
+      },
+      "missing": {
+        "water": 0,
+        "gas": 2762166516,
+        "food": 181800000,
+        "feed": 0,
+        "power": 18617472000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 97,
+      "minStaff": 7,
+      "low": {
+        "water": 1098000000,
+        "gas": 3468,
+        "food": 0,
+        "feed": 32641941,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 16
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30072500,
+        "feed": 60377453,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 2233214,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 365,
+      "scenario": "base",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 30000000
+      },
+      "hours": 8760,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 105120,
+        "feed": 0,
+        "power": 104832,
+        "heat": 104832,
+        "waste": 40896,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 267029760000,
+        "gas": 2225550000,
+        "food": 0,
+        "feed": 710233704,
+        "power": 0,
+        "heat": 8904000000,
+        "waste": 73493328,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 748000200,
+        "feed": 0,
+        "power": 30768288000,
+        "heat": 1603056000000,
+        "waste": 1739061888,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 22252480000,
+        "gas": 185462500,
+        "food": 0,
+        "feed": 59186142,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 742000000,
+        "waste": 6455426,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 3650,
+      "scenario": "base",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 30000000
+      },
+      "hours": 87600,
+      "zoneHours": {
+        "water": 0,
+        "gas": 592128,
+        "food": 1051200,
+        "feed": 0,
+        "power": 1050912,
+        "heat": 1050912,
+        "waste": 112320,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 77892600000,
+        "gas": 0,
+        "food": 0,
+        "feed": 616928412,
+        "power": 0,
+        "heat": 87744000000,
+        "waste": 2989644,
+        "parts": 1192
+      },
+      "missing": {
+        "water": 0,
+        "gas": 30728754624,
+        "food": 10738999200,
+        "feed": 0,
+        "power": 308978880000,
+        "heat": 159913776000000,
+        "waste": 3405505824,
+        "parts": 0
+      },
+      "depot": 2027,
+      "minStaff": 10,
+      "low": {
+        "water": 6491050000,
+        "gas": 0,
+        "food": 0,
+        "feed": 51410701,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 99
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 7312000000,
+        "waste": 6455426,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 10950,
+      "scenario": "base",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 30000000
+      },
+      "hours": 262800,
+      "zoneHours": {
+        "water": 1714176,
+        "gas": 2694528,
+        "food": 3153600,
+        "feed": 0,
+        "power": 3153312,
+        "heat": 3153312,
+        "waste": 112320,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 398629212,
+        "power": 0,
+        "heat": 262944000000,
+        "waste": 2989644,
+        "parts": 219
+      },
+      "missing": {
+        "water": 1787606674620,
+        "gas": 140228754624,
+        "food": 32941219200,
+        "feed": 0,
+        "power": 927224640000,
+        "heat": 1438961376000000,
+        "waste": 3405505824,
+        "parts": 0
+      },
+      "depot": 81,
+      "minStaff": 10,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 33219101,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 18
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 21912000000,
+        "waste": 6455426,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 365,
+      "scenario": "scarce",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 29896550
+      },
+      "hours": 8760,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 105120,
+        "feed": 0,
+        "power": 105120,
+        "heat": 0,
+        "waste": 84384,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 242933760000,
+        "gas": 1404000000,
+        "food": 0,
+        "feed": 711937740,
+        "power": 0,
+        "heat": 0,
+        "waste": 76692636,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 1518223800,
+        "feed": 0,
+        "power": 83328288000,
+        "heat": 0,
+        "waste": 6277085580,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 20244480000,
+        "gas": 117000000,
+        "food": 0,
+        "feed": 59328145,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 2000000,
+        "waste": 7347058,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 3650,
+      "scenario": "scarce",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 29896550
+      },
+      "hours": 87600,
+      "zoneHours": {
+        "water": 380448,
+        "gas": 847296,
+        "food": 1051200,
+        "feed": 0,
+        "power": 1051200,
+        "heat": 0,
+        "waste": 191520,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 636240660,
+        "power": 0,
+        "heat": 0,
+        "waste": 2462100,
+        "parts": 1192
+      },
+      "missing": {
+        "water": 396506683560,
+        "gas": 44075000844,
+        "food": 18441229800,
+        "feed": 0,
+        "power": 834578880000,
+        "heat": 0,
+        "waste": 9380554356,
+        "parts": 0
+      },
+      "depot": 2027,
+      "minStaff": 10,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 53020055,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 99
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 2000000,
+        "waste": 7347058,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 10950,
+      "scenario": "scarce",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 29896550
+      },
+      "hours": 262800,
+      "zoneHours": {
+        "water": 2482848,
+        "gas": 2949696,
+        "food": 3153600,
+        "feed": 0,
+        "power": 3153600,
+        "heat": 0,
+        "waste": 191520,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2919,
+        "missed": 0
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 456485460,
+        "power": 0,
+        "heat": 0,
+        "waste": 2462100,
+        "parts": 219
+      },
+      "missing": {
+        "water": 2590711483560,
+        "gas": 153575000844,
+        "food": 56047909800,
+        "feed": 0,
+        "power": 2504024640000,
+        "heat": 0,
+        "waste": 9380554356,
+        "parts": 0
+      },
+      "depot": 81,
+      "minStaff": 10,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 38040455,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 18
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 2000000,
+        "waste": 7347058,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 365,
+      "scenario": "outage",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 30000000
+      },
+      "hours": 8760,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 105120,
+        "feed": 0,
+        "power": 104832,
+        "heat": 17568,
+        "waste": 66792,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 1695,
+        "delivery": 15,
+        "missed": 2904
+      },
+      "total": {
+        "water": 229391760000,
+        "gas": 205950000,
+        "food": 0,
+        "feed": 715087256,
+        "power": 0,
+        "heat": 0,
+        "waste": 74978618,
+        "parts": 1549
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 2730222300,
+        "feed": 0,
+        "power": 155616288000,
+        "heat": 44400000000,
+        "waste": 5391740398,
+        "parts": 0
+      },
+      "depot": 2985,
+      "minStaff": 7,
+      "low": {
+        "water": 19115980000,
+        "gas": 17162500,
+        "food": 0,
+        "feed": 59519070,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 128
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60377486,
+        "power": 12000000,
+        "heat": 130000000,
+        "waste": 7309479,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 3650,
+      "scenario": "outage",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 30000000
+      },
+      "hours": 87600,
+      "zoneHours": {
+        "water": 580608,
+        "gas": 939456,
+        "food": 1051200,
+        "feed": 0,
+        "power": 1050912,
+        "heat": 17568,
+        "waste": 277728,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 1695,
+        "delivery": 15,
+        "missed": 2904
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 675212069,
+        "power": 0,
+        "heat": 0,
+        "waste": 1370182,
+        "parts": 234
+      },
+      "missing": {
+        "water": 605562168108,
+        "gas": 48907232292,
+        "food": 34000958550,
+        "feed": 0,
+        "power": 1774106880000,
+        "heat": 44400000000,
+        "waste": 13363697380,
+        "parts": 0
+      },
+      "depot": 2985,
+      "minStaff": 7,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 55894053,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 19
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60377486,
+        "power": 12000000,
+        "heat": 130000000,
+        "waste": 7309479,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 10950,
+      "scenario": "outage",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 30000000
+      },
+      "hours": 262800,
+      "zoneHours": {
+        "water": 2683008,
+        "gas": 3041856,
+        "food": 3153600,
+        "feed": 0,
+        "power": 3153312,
+        "heat": 17568,
+        "waste": 277728,
+        "parts": 64440
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 1695,
+        "delivery": 15,
+        "missed": 2904
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 576691472,
+        "power": 0,
+        "heat": 0,
+        "waste": 1370182,
+        "parts": 0
+      },
+      "missing": {
+        "water": 2799766968108,
+        "gas": 158407232292,
+        "food": 104104641700,
+        "feed": 0,
+        "power": 5416397640000,
+        "heat": 44400000000,
+        "waste": 13363697380,
+        "parts": 2685
+      },
+      "depot": 2985,
+      "minStaff": 7,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 46937182,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60377486,
+        "power": 12000000,
+        "heat": 130000000,
+        "waste": 7309479,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 365,
+      "scenario": "repair",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 30000000
+      },
+      "hours": 8760,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 105120,
+        "feed": 0,
+        "power": 104832,
+        "heat": 86688,
+        "waste": 66792,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2903,
+        "missed": 16
+      },
+      "total": {
+        "water": 259649760000,
+        "gas": 1829550000,
+        "food": 0,
+        "feed": 711512657,
+        "power": 0,
+        "heat": 5904000000,
+        "waste": 69109742,
+        "parts": 1615
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 1136671200,
+        "feed": 0,
+        "power": 55248288000,
+        "heat": 738480000000,
+        "waste": 4139634268,
+        "parts": 0
+      },
+      "depot": 2919,
+      "minStaff": 7,
+      "low": {
+        "water": 21637480000,
+        "gas": 152462500,
+        "food": 0,
+        "feed": 59251422,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 133
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60377486,
+        "power": 12000000,
+        "heat": 492000000,
+        "waste": 7033219,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 3650,
+      "scenario": "repair",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 30000000
+      },
+      "hours": 87600,
+      "zoneHours": {
+        "water": 0,
+        "gas": 655488,
+        "food": 1051200,
+        "feed": 0,
+        "power": 1050912,
+        "heat": 1032768,
+        "waste": 139920,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2903,
+        "missed": 16
+      },
+      "total": {
+        "water": 70512600000,
+        "gas": 0,
+        "food": 0,
+        "feed": 617900888,
+        "power": 0,
+        "heat": 84744000000,
+        "waste": 2989644,
+        "parts": 1176
+      },
+      "missing": {
+        "water": 0,
+        "gas": 34028754624,
+        "food": 11127670200,
+        "feed": 0,
+        "power": 333458880000,
+        "heat": 149194200000000,
+        "waste": 6058723231,
+        "parts": 0
+      },
+      "depot": 2043,
+      "minStaff": 7,
+      "low": {
+        "water": 5876050000,
+        "gas": 0,
+        "food": 0,
+        "feed": 51485463,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 97
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60377486,
+        "power": 12000000,
+        "heat": 7062000000,
+        "waste": 7033219,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    },
+    {
+      "n": 15000,
+      "day": 10950,
+      "scenario": "repair",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "beds",
+        "missing": 250,
+        "before": 1000,
+        "after": 1000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 150000,
+        "before": 30000000,
+        "after": 30000000
+      },
+      "hours": 262800,
+      "zoneHours": {
+        "water": 1751040,
+        "gas": 2757888,
+        "food": 3153600,
+        "feed": 0,
+        "power": 3153312,
+        "heat": 3135168,
+        "waste": 139920,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 4380,
+        "repaired": 4380,
+        "delivery": 2903,
+        "missed": 16
+      },
+      "total": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 399601688,
+        "power": 0,
+        "heat": 259944000000,
+        "waste": 2989644,
+        "parts": 203
+      },
+      "missing": {
+        "water": 1826134041072,
+        "gas": 143528754624,
+        "food": 33329890200,
+        "feed": 0,
+        "power": 951704640000,
+        "heat": 1406341800000000,
+        "waste": 6058723231,
+        "parts": 0
+      },
+      "depot": 97,
+      "minStaff": 7,
+      "low": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 33293863,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 16
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60377486,
+        "power": 12000000,
+        "heat": 21662000000,
+        "waste": 7033219,
+        "parts": 141
+      },
+      "bedsMissing": 3000,
+      "status": "violation",
+      "autonomy": null
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "9600-scarce-D7386",
+      "before": 7385,
+      "after": 7386
+    },
+    {
+      "name": "9600-outage-D60",
+      "before": 59,
+      "after": 60
+    },
+    {
+      "name": "9600-repair-D60",
+      "before": 59,
+      "after": 60
+    },
+    {
+      "name": "9600-repair-D120",
+      "before": 119,
+      "after": 120
+    },
+    {
+      "name": "12000-scarce-D3",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "name": "12000-outage-D60",
+      "before": 59,
+      "after": 60
+    },
+    {
+      "name": "12000-repair-D60",
+      "before": 59,
+      "after": 60
+    },
+    {
+      "name": "12000-repair-D120",
+      "before": 119,
+      "after": 120
+    },
+    {
+      "name": "12000-repair-D10672",
+      "before": 10671,
+      "after": 10672
+    },
+    {
+      "name": "15000-base-D1",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "name": "15000-scarce-D1",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "name": "15000-outage-D1",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "name": "15000-repair-D1",
+      "before": 0,
+      "after": 1
+    }
+  ],
+  "experiments": {
+    "normal": {
+      "n": 12000,
+      "day": 365,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 146,
+        "repaired": 146,
+        "delivery": 97,
+        "missed": 0
+      },
+      "total": {
+        "water": 279029760000,
+        "gas": 2792400000,
+        "food": 360000000,
+        "feed": 708840000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 23252480000,
+        "gas": 232700000,
+        "food": 30000000,
+        "feed": 59070000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    "farm": {
+      "n": 12000,
+      "day": 365,
+      "scenario": "base",
+      "first": {
+        "day": 31,
+        "hour": 0,
+        "district": "H3P",
+        "key": "food",
+        "missing": 1000000,
+        "before": 0,
+        "after": 0
+      },
+      "firstService": {
+        "day": 31,
+        "hour": 0,
+        "district": "H3P",
+        "key": "food",
+        "missing": 1000000,
+        "before": 0,
+        "after": 0
+      },
+      "hours": 8040,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 8040,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 146,
+        "repaired": 146,
+        "delivery": 97,
+        "missed": 0
+      },
+      "total": {
+        "water": 279029760000,
+        "gas": 2792400000,
+        "food": 330000000,
+        "feed": 710295000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2750000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 335000000,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 23252480000,
+        "gas": 232700000,
+        "food": 0,
+        "feed": 59070000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60525000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    "maintenance": {
+      "n": 12000,
+      "day": 365,
+      "scenario": "base",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30230000
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "food",
+        "missing": 230000,
+        "before": 30000000,
+        "after": 30230000
+      },
+      "hours": 8760,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 105120,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 146,
+        "repaired": 146,
+        "delivery": 97,
+        "missed": 0
+      },
+      "total": {
+        "water": 279029760000,
+        "gas": 2792400000,
+        "food": 362760000,
+        "feed": 711351600,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 2310000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 1007400000,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 7,
+      "low": {
+        "water": 23252480000,
+        "gas": 232700000,
+        "food": 30000000,
+        "feed": 59279300,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30230000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 192500,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    "power": {
+      "n": 12000,
+      "day": 365,
+      "scenario": "base",
+      "first": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "power",
+        "missing": 14057600,
+        "before": 12000000,
+        "after": 0
+      },
+      "firstService": {
+        "day": 1,
+        "hour": 0,
+        "district": "H1P",
+        "key": "power",
+        "missing": 14057600,
+        "before": 12000000,
+        "after": 0
+      },
+      "hours": 8760,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 82080,
+        "feed": 0,
+        "power": 105120,
+        "heat": 0,
+        "waste": 90144,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 146,
+        "repaired": 146,
+        "delivery": 97,
+        "missed": 0
+      },
+      "total": {
+        "water": 244032960000,
+        "gas": 911400000,
+        "food": 0,
+        "feed": 713861688,
+        "power": 0,
+        "heat": 0,
+        "waste": 80126748,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 1289936400,
+        "feed": 0,
+        "power": 113988288000,
+        "heat": 0,
+        "waste": 7532279028,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 20336080000,
+        "gas": 75950000,
+        "food": 0,
+        "feed": 59488474,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 7483505,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "violation",
+      "autonomy": null
+    },
+    "water80": {
+      "n": 12000,
+      "day": 365,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 146,
+        "repaired": 146,
+        "delivery": 97,
+        "missed": 0
+      },
+      "total": {
+        "water": 270269760000,
+        "gas": 2792400000,
+        "food": 360000000,
+        "feed": 708840000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 22522480000,
+        "gas": 232700000,
+        "food": 30000000,
+        "feed": 59070000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    "water95": {
+      "n": 12000,
+      "day": 365,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 146,
+        "repaired": 146,
+        "delivery": 97,
+        "missed": 0
+      },
+      "total": {
+        "water": 283409760000,
+        "gas": 2792400000,
+        "food": 360000000,
+        "feed": 708840000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 23617480000,
+        "gas": 232700000,
+        "food": 30000000,
+        "feed": 59070000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    },
+    "alternate": {
+      "n": 12000,
+      "day": 365,
+      "scenario": "base",
+      "first": null,
+      "firstService": null,
+      "hours": 0,
+      "zoneHours": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "firstRecovery": null,
+      "events": {
+        "maintenance": 146,
+        "repaired": 146,
+        "delivery": 97,
+        "missed": 0
+      },
+      "total": {
+        "water": 279029760000,
+        "gas": 2792400000,
+        "food": 360000000,
+        "feed": 708840000,
+        "power": 144000000,
+        "heat": 0,
+        "waste": 3000000,
+        "parts": 1631
+      },
+      "missing": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 0,
+        "power": 0,
+        "heat": 0,
+        "waste": 0,
+        "parts": 0
+      },
+      "depot": 2903,
+      "minStaff": 10,
+      "low": {
+        "water": 23252480000,
+        "gas": 232700000,
+        "food": 30000000,
+        "feed": 59070000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 0,
+        "parts": 135
+      },
+      "high": {
+        "water": 24000000000,
+        "gas": 240000000,
+        "food": 30000000,
+        "feed": 60000000,
+        "power": 12000000,
+        "heat": 0,
+        "waste": 250000,
+        "parts": 141
+      },
+      "bedsMissing": 0,
+      "status": "no-observed-gap",
+      "autonomy": null
+    }
+  },
+  "sensitivity": {
+    "base": {
+      "hoursDay": 0,
+      "hoursQuarter": 0,
+      "events": {
+        "maintenance": 60,
+        "repaired": 60,
+        "delivery": 39,
+        "missed": 0
+      },
+      "deltaQuarterMinusDay": {
+        "water": 0,
+        "gas": 0,
+        "food": 0,
+        "feed": 157500,
+        "power": 0,
+        "heat": 0,
+        "waste": -2250000,
+        "parts": 0
+      }
+    },
+    "scarce": {
+      "hoursDay": 3552,
+      "hoursQuarter": 3534,
+      "events": {
+        "maintenance": 60,
+        "repaired": 60,
+        "delivery": 39,
+        "missed": 0
+      },
+      "deltaQuarterMinusDay": {
+        "water": 1800000,
+        "gas": 60000,
+        "food": 0,
+        "feed": 157500,
+        "power": 0,
+        "heat": 0,
+        "waste": -2250000,
+        "parts": 0
+      }
+    },
+    "outage": {
+      "hoursDay": 2184,
+      "hoursQuarter": 2184,
+      "events": {
+        "maintenance": 60,
+        "repaired": 60,
+        "delivery": 15,
+        "missed": 24
+      },
+      "deltaQuarterMinusDay": {
+        "water": 600000,
+        "gas": -30000,
+        "food": -1074700,
+        "feed": 143811,
+        "power": 0,
+        "heat": 0,
+        "waste": -1790151,
+        "parts": 0
+      }
+    },
+    "repair": {
+      "hoursDay": 1440,
+      "hoursQuarter": 1440,
+      "events": {
+        "maintenance": 60,
+        "repaired": 60,
+        "delivery": 23,
+        "missed": 16
+      },
+      "deltaQuarterMinusDay": {
+        "water": 600000,
+        "gas": -30000,
+        "food": -1040600,
+        "feed": 157277,
+        "power": 0,
+        "heat": 0,
+        "waste": -1978333,
+        "parts": 0
+      }
+    }
+  }
+}

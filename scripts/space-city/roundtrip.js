@@ -3,10 +3,11 @@ import {copyFile,mkdir} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
+const version=process.argv.includes('--s16')?'S16':'S12'
 const dir='artifacts/space-city/offline'
 await mkdir(dir,{recursive:true})
 for(const path of ['c12/THUni-Offline.html','interior/THUni-Interior-2D.html',
-  'interior/THUni-Interior-3D.html','space-city/THUni-MkIV-S12.html']){
+  'interior/THUni-Interior-3D.html','space-city/THUni-MkIV-'+version+'.html']){
   await copyFile('artifacts/'+path,dir+'/'+path.split('/').at(-1))
 }
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,
@@ -15,7 +16,7 @@ try{
   const p=await b.newPage({offline:true,viewport:{width:1300,height:780}})
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
-  await p.goto(pathToFileURL(dir+'/THUni-MkIV-S12.html').href+'#inspect')
+  await p.goto(pathToFileURL(dir+'/THUni-MkIV-'+version+'.html').href+'#inspect')
   await p.locator('[data-do="tab5"]').click()
   await p.locator('[data-do="save"]').click()
   const before=await p.evaluate(()=>cityInspect.state)

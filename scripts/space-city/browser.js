@@ -4,9 +4,10 @@ import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import {shops,ids} from '../../src/city/plan.js'
 
-const dir='artifacts/space-city/s12'
+const release=process.argv.includes('--s16')
+const dir='artifacts/space-city/'+(release?'s16/city':'s12')
 await mkdir(dir,{recursive:true})
-const url=pathToFileURL('artifacts/space-city/THUni-MkIV-S12.html').href+'#inspect'
+const url=pathToFileURL('artifacts/space-city/THUni-MkIV-'+(release?'S16':'S12')+'.html').href+'#inspect'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,
   args:['--enable-unsafe-swiftshader','--disable-dev-shm-usage','--enable-precise-memory-info']})
 const failures=[]

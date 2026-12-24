@@ -1,0 +1,43 @@
+#launch{position:fixed;z-index:2;top:87px;left:2.4%;display:flex;gap:6px}
+#launch button{background:#0a202ee6;color:#e3fbf8;border-radius:20px;font-size:13px}
+#launch button:first-child{color:var(--mint)}
+#voyage{color:#edf7ff;background:linear-gradient(145deg,#102936,#071620 65%);border:1px solid #467180;
+  width:min(1020px,97vw);max-width:none;border-radius:18px;padding:22px;max-height:95dvh;scrollbar-width:thin}
+#voyage::backdrop{background:#030e18bb;backdrop-filter:blur(6px)}
+#voyage h2{margin-top:4px;font-size:22px}
+#voyage button,#voyage select{padding:8px 11px}
+.v-head,.v-line,.v-actions,.v-input{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v-head,.v-line{justify-content:space-between}
+.v-input{margin:18px 0 6px;align-items:end}
+.v-input label{display:grid;gap:4px;color:#b7d6db;font-size:12px;flex:auto}
+.v-input select{font-size:14px;color:white}
+.v-actions{margin-top:12px}
+#v-note{font-size:13px;color:var(--mint);min-height:23px;margin-top:8px}
+.v-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:13px 0}
+.v-cards>div{background:#15313e;padding:12px;border-radius:9px}
+.v-cards b{display:block;margin-top:6px}
+.v-table{overflow:auto;margin:9px 0 15px}
+.v-table table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.v-table td,.v-table th{padding:7px 9px;border-bottom:1px solid var(--line)}
+.v-table th,.v-table td:nth-child(5){color:var(--mint)}
+.v-table :is(th,td):first-child{text-align:left}
+.v-foot{font-size:12px;color:#ebc888}
+#voyage summary{cursor:pointer}
+#reel{position:static;object-fit:contain;height:auto;max-height:65dvh;margin:15px auto 0;cursor:default}
+#seek{width:100%;accent-color:var(--mint);margin:14px 0 0}
+#v-time{margin-left:auto}
+@media(max-width:920px){#launch{top:60px}#launch button{font-size:12px;padding:7px 10px}}
+@media(max-width:720px){
+  #voyage{padding:13px}
+  .v-cards{grid-template-columns:1fr 1fr;gap:6px}
+  .v-cards>div{padding:8px}
+  #voyage h2{font-size:18px}
+  #voyage button,#voyage select{padding:8px;font-size:13px}
+  .v-table :is(th,td):first-child{position:sticky;left:0;background:#0e2430}
+  #launch{z-index:2}
+  body:has(#drawer:not([hidden])) #launch{display:none}
+}
+@media(max-height:480px){#reel{max-height:50dvh}}
+
+.v-events{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;color:#ffd599;font-size:12px}
+.v-events span{border-left:2px solid #d99652;padding-left:7px}
