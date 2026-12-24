@@ -2,7 +2,7 @@
 
 [Hồ sơ I0](README.md) · [Đầu việc chưa giải quyết](REVIEW.md) · [Kiểm thử Mk.II](../TESTING.md)
 
-**Trạng thái ngày 24/12/2026.** Đã có [bản chạy 2D I1–I10](IMPLEMENTATION.md) và [kết quả kiểm tra](REVIEW.md). Dấu chọn trong bảng áp dụng cho toàn bộ yêu cầu gốc của mốc. I4 chưa dựng 3D nên các phần tiếp theo được thử độc lập trên sơ đồ. Không dùng kết quả 2D thay cho nghiệm thu không gian thật. Mã I dùng cho nội thất để tránh lẫn với C0–C12 của Mk.II. Không tự chuyển giai đoạn chỉ vì đã viết tài liệu cho giai đoạn sau.
+**Ngày 24/12/2026.** Đã có [atlas 2D](IMPLEMENTATION.md) và [mẫu vận hành 3D I4–I10](WALK.md). Dấu chọn biểu thị phạm vi nguyên mẫu được kiểm tra theo các tiêu chí bên dưới. Phần thử nghiệm bổ sung và giới hạn hình học được theo dõi riêng ở [nhật ký](REVIEW.md). Chưa thực hiện I11–I12.
 
 ## Thứ tự và phạm vi
 
@@ -12,15 +12,27 @@
 | [x] I1 | I0 | Bảng vị trí, tiết diện và ngân sách đã kiểm tra sâu hơn |
 | [x] I2 | I1 | Mặt bằng 2D và tuyến có thể kiểm thử, chưa có cảnh 3D |
 | [x] I3 | I2 và yêu cầu triển khai mới | Nền điều hướng, bản đồ và cơ chế ra vào tách khỏi Mk.II |
-| [ ] I4 | I3 và đồng ý dựng thử | Mẫu 3D đầu tiên F01 → K10, có giới hạn rõ |
-| [ ] I5 | I4 | Hai tuyến người, tuyến hàng, ga và chuyển vùng |
-| [ ] I6 | I5 | H3P từ sảnh đến phòng ngủ, rồi 12 khu nhà |
-| [ ] I7 | I6 | Bệnh viện, trường, nghiên cứu, quan sát, vườn và chế biến |
-| [ ] I8 | I5 và I7 | Chỉ huy, dự phòng, đầu mũi và điều hành |
-| [ ] I9 | I8 | Hậu cần, xưởng, nguồn, két, vùng đẩy và robot |
-| [ ] I10 | I6–I9 | Cư dân, vận hành, sự cố và các lớp mặt cắt |
+| [x] I4 | I3 và đồng ý dựng thử | Mẫu 3D đầu tiên F01 → K10, có giới hạn rõ |
+| [x] I5 | I4 | Hai tuyến người, tuyến hàng, ga và chuyển vùng |
+| [x] I6 | I5 | H3P từ sảnh đến phòng ngủ, rồi 12 khu nhà |
+| [x] I7 | I6 | Bệnh viện, trường, nghiên cứu, quan sát, vườn và chế biến |
+| [x] I8 | I5 và I7 | Chỉ huy, dự phòng, đầu mũi và điều hành |
+| [x] I9 | I8 | Hậu cần, xưởng, nguồn, két, vùng đẩy và robot |
+| [x] I10 | I6–I9 | Cư dân, vận hành, sự cố và các lớp mặt cắt |
 | [ ] I11 | I10 | Mỹ thuật, phim riêng, tối ưu và xuất thử |
 | [ ] I12 | I11 | Kiểm thử tổng thể, hướng dẫn, đóng gói và nghiệm thu |
+
+### Checklist mẫu 3D I4–I10
+
+- [x] I4 · Điểm vào F01, hai cánh khóa A, phòng đệm và sảnh. Kiểm tra dừng trước cửa, giới hạn độ cao, cáng, đi K10 bằng chuyển nhanh và trở lại. [Ba góc và sân ga](WALK.md), S01/S02/S08.
+- [x] I5 · Ga theo mã K00–K12, hướng kề, A/B và G, đổi góc, hành trình từng chặng, quay lại, thời gian lược, kiểm tra ga đóng và S03/S10.
+- [x] I6 · Mẫu H3P, H3M, L00–L09, G13, ảnh R04, đường đi học hai chiều, lõi A/B và liên hệ S05. Kiểm tra vị trí đầu khi sinh theo từng tầng.
+- [x] I7 · Các mẫu trường, bệnh viện, lớp nghiên cứu, quan sát, vườn, nước, kiện sạch và hàng trả. Thử tuyến H4M → H70, AG-01 và cô lập S06.
+- [x] I8 · Điều hành, phòng dự phòng, màn cảm biến và thời điểm cuối, C04 → N02 → N01 cho robot, phân quyền S09.
+- [x] I9 · Mô-đun kho bến và máy, tủ nguồn, đường cấp/hồi, giám sát hai mạn. Đọc một chiều cụm đẩy, kiểm tra khách không vào vùng V.
+- [x] I10 · Một lượt dùng chung. Ca, người đại diện, lô hàng, hàng chờ, sự cố S01–S10 và mặt cắt không đổi cửa. Thử chuyển vùng 10 lần. [Đo trên Chromium](evidence/walk/metrics.json).
+- [ ] Chưa xác minh đoạn xuyên vỏ, toàn bộ hành lang, va chạm chi tiết, luồng đông người, ngân sách kỹ thuật hoặc GPU đích. Theo dõi Q01–Q10 và giới hạn mẫu 3D trong REVIEW.
+- [ ] I11–I12 · Chưa bắt đầu.
 
 ### Checklist riêng cho phần 2D đã thực hiện
 
@@ -28,15 +40,12 @@
 - [x] I2 · Mặt bằng, danh mục hai chiều, tuyến theo vai, thử xóa cạnh, ga, nguồn và quyền. Cầu 07 tạm dừng. Xem [scenarios.json](evidence/scenarios.json).
 - [x] I3 · Tìm kiếm, bộ lọc, đóng/mở, ẩn nút và bản HTML riêng. Tách người điều khiển khỏi phim.
 - [x] I4 · Thử logic khóa A, dừng tại cửa, S01/S02/S08 và tuyến sảnh sau khóa đi K10 hai chiều.
-- [ ] I4 · Mẫu 3D, tỷ lệ người, cáng, va chạm, ba góc tham chiếu, chi phí CPU/GPU. Chờ yêu cầu riêng.
 - [x] I5 · 13 ga, 36 đoạn hai chiều chia cho A/B/G, đoàn mẫu, tải đổi ca, S03/S10.
 - [x] I6 · 12 khu, 12.000 chỗ duy nhất, thử R04, đường đi học và S05.
 - [x] I7 · H70–73, A1–4 hai mạn và A50–51, tuyến cáng, lô sạch, hàng trả và S06.
 - [x] I8 · C01–04, tuyến robot đầu mũi, dữ liệu cuối và đổi trạm, S09.
 - [x] I9 · F01–06, các vùng máy hai mạn, đọc trạng thái 8 cụm × 3 vòi, S09.
 - [x] I10 · Lịch ca, phân bổ theo khu, kiểm tra tổng người và kiện, 10 kịch bản có nhật ký, lớp cắt độc lập.
-- [ ] I5–I10 · Kiểm tra bố trí vật lý, năng lực vận tải, hệ phụ trợ, luồng người và vùng nạp sau I4. Chi tiết ở [Q01–Q10](REVIEW.md).
-- [ ] I11–I12 · Chưa thực hiện.
 
 Không ước tính số tuần khi chưa có số người thực hiện, thiết bị đích và chi phí dựng một phòng chuẩn. Sau I4, dùng thời gian thực hiện F01 để ước tính riêng công việc làm mẫu, biến thể, kết nối và kiểm thử.
 
@@ -73,7 +82,7 @@ Không ước tính số tuần khi chưa có số người thực hiện, thi�
 
 **Đạt khi** mở và đóng bản đồ 10 vòng không đổi lực, thời gian sân, góc nhìn, phim hoặc số lần nhận phím. Dữ liệu thiếu có thông báo và lối quay về. Ngoại tuyến vẫn hoạt động. Có thể tắt tính năng mà không chỉnh mã mô hình cũ.
 
-### I4 · Mẫu 3D giới hạn, chỉ sau yêu cầu mới
+### I4 · Mẫu 3D giới hạn
 
 **Làm.** Chọn một nhánh F01, khoang đệm, sảnh nhận và một phần sân ga K10. Bắt đầu bằng khối đơn giản theo mét, thử tỷ lệ người và cáng, bán kính nhìn, va chạm, cửa và ánh sáng. Khóa lối nối chưa đủ cơ sở. Chưa nhân bản toàn tàu.
 
@@ -138,4 +147,4 @@ Không ước tính số tuần khi chưa có số người thực hiện, thi�
 3. Ghi ngày, commit đầu vào, kết quả, phương pháp, máy thử, vấn đề mới và bằng chứng vào nhật ký. Nếu một cổng chưa đạt, nêu phần chưa đạt. Chỉ đánh dấu đúng phạm vi có bằng chứng.
 4. Dừng tại giai đoạn được giao. Câu lệnh mẫu cho lần sau như sau.
 
-> Tiếp tục kiểm tra các mục Q01–Q10 còn mở trên nhánh feature/thuni-mkiii-interior. Đối chiếu IMPLEMENTATION.md và REVIEW.md, giữ nguyên Mk.II và mốc kiểm thử trước đó. Chỉ xử lý phần 2D cho đến khi có yêu cầu riêng về 3D.
+> Tiếp tục xác minh các mục còn mở của I4–I10 theo WALK.md và REVIEW.md. Giữ nguyên Mk.II và atlas 2D. Chỉ chuyển sang I11 hoặc I12 khi có yêu cầu.

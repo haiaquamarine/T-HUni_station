@@ -364,12 +364,14 @@ canvas:focus-visible { outline-offset: -4px; }
 #restore { position:absolute; right:12px; bottom:12px; opacity:.24; font-size:.8rem; }
 #restore:is(:hover,:focus) { opacity:1; }
 
-#open-interior:not([hidden]) {
+:is(#open-interior,#open-walk):not([hidden]) {
   display:flex; align-items:center; justify-content:space-between; gap:10px;
   border:1px solid #426564; border-radius:10px; background:#152d31; color:#a3eed8;
   padding:12px; font-weight:650; width:100%;
 }
-#open-interior:hover {background:#204044}
-#open-interior span {font-size:.78rem; color:#98c6bf}
+:is(#open-interior,#open-walk):hover {background:#204044}
+:is(#open-interior,#open-walk) span {font-size:.78rem; color:#98c6bf}
 #interior-map {margin:0;padding:0;border:0;max-width:none;max-height:none;width:100%;height:100dvh;background:#081321;color:white}
 #interior-map::backdrop {background:#081321}
+
+#open-walk:not([hidden]) { background:#193649; color:#cdf0ff; border-color:#3d758c }

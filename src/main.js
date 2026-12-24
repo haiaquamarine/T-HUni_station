@@ -537,7 +537,9 @@ function start() {
   // Freeze the existing viewer in place. No reconstruction of the scene or
   // writes to its camera, plant, film or port from the 2D application.
   const mapButton = byId('open-interior')
-  mapButton.hidden = new URLSearchParams(location.search).get('interior')==='0'
+  const walkButton=byId('open-walk')
+  let opener=mapButton
+  walkButton.hidden=mapButton.hidden = new URLSearchParams(location.search).get('interior')==='0'
   let suspendedAt = null, atlas
   const panel = document.createElement('dialog')
   panel.id = 'interior-map'
@@ -554,13 +556,15 @@ function start() {
     lastTime=now
     film.rebase(now)
     suspendedAt=null
-    mapButton.focus({preventScroll:true})
+    atlas?.suspend()
+    opener.focus({preventScroll:true})
   }
   panel.addEventListener('close',resumeViewer)
-  mapButton.onclick=async()=>{
+  walkButton.onclick=mapButton.onclick=async(event)=>{
     if(panel.open)return
     // Native focus restoration can precede the queued close event.
     resumeViewer()
+    opener=event.currentTarget
     suspendedAt=performance.now()
     panel.showModal()
     if(!atlas)layer.textContent='Đang mở bản đồ…'
@@ -568,11 +572,12 @@ function start() {
       if(!atlas){
         const {mount}=await import('./interior/view.js')
         if(!panel.open || atlas)return
-        atlas=mount(layer,()=>panel.close())
+        atlas=mount(layer,()=>panel.close(),()=>import('./interior/walk/viewer.js'))
       }
       atlas.refresh({power:throttle.valueAsNumber,...plantSnapshot,
         offline:Number(byId('failure').value),busy:byId('blocked').checked&&clock===5,
-        film:film.active,clock})
+        film:film.active,clock,economy:quality.value==='economy'})
+      if(opener===walkButton)atlas.explore('F01-L02-R01')
     } catch(error) {
       console.error(error)
       atlas=null

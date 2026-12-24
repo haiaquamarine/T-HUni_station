@@ -2,7 +2,7 @@
 
 [Hồ sơ I0](README.md) · [Các phòng](ATLAS.md) · [Tình huống thử](SYSTEMS.md) · [Lộ trình](ROADMAP.md)
 
-**Phạm vi đề xuất I0.** Xem [atlas đang chạy](IMPLEMENTATION.md) để tra tên nút trên bản 2D. Các tên nút dưới đây dành cho thiết kế sau này. [Hướng dẫn sử dụng Mk.II](../HUONG_DAN_SU_DUNG.md) vẫn là tài liệu đúng cho phiên bản có thể chạy hôm nay.
+**Phạm vi đề xuất I0.** Xem [các điều khiển 3D đã triển khai](WALK.md). Xem [atlas đang chạy](IMPLEMENTATION.md) để tra tên nút trên bản 2D. Các tên nút dưới đây dành cho thiết kế sau này. [Hướng dẫn sử dụng Mk.II](../HUONG_DAN_SU_DUNG.md) vẫn là tài liệu đúng cho phiên bản có thể chạy hôm nay.
 
 ## 1. Nhìn từ bên ngoài vào
 

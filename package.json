@@ -20,7 +20,8 @@
     "check": "npm test && npm run build && npm run test:visual && npm run test:ui",
     "interior": "node scripts/interior-web.js",
     "audit:interior": "node scripts/interior-audit.js --check",
-    "test:interior": "node tests/integration/interior.js"
+    "test:interior": "node tests/integration/interior.js",
+    "test:walk": "node tests/integration/walk.js"
   },
   "dependencies": {
     "three": "0.183.2"

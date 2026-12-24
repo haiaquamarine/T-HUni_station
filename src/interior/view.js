@@ -31,7 +31,7 @@ const panel=(name,body)=>`<article><h2>${name}</h2>${body}</article>`
 const stat=(title,value)=>`<div class="stat"><small>${title}</small><strong>${value}</strong></div>`
 const doorName=open=>open==null?'Chưa rõ':open?'Mở':'Đóng'
 
-export function mount(host,close) {
+export function mount(host,close,loadWalk) {
   const blocks=locations(csv)
   if(blocks.size!==66)throw Error('Thiếu địa điểm I0')
   const wrapper=document.createElement('div')
@@ -154,7 +154,7 @@ export function mount(host,close) {
       <form id="search"><input name="address" aria-label="Địa chỉ" placeholder="${home}" required><button>Tra cứu</button></form>
       ${select('role','Vai trò',roles,role)}
       ${close?btn('back','← Ngoại thất'):''}</header>
-      <nav>${pages.map((v,i)=>btn('tab:'+i,v,tab===i)).join('')}</nav>
+      <nav>${loadWalk?btn("walk","Khám phá 3D"):""}${pages.map((v,i)=>btn('tab:'+i,v,tab===i)).join('')}</nav>
       <div class="row bar"><code>T + ${num(s.seconds)} s</code>${btn('clock:900','+ 15 phút')}${btn('clock:28800','+ 8 giờ')}
       ${btn('pause',s.paused?'Tiếp tục':'Tạm ngưng',s.paused)}${btn('reset','Đặt lại lượt')}
       <span class="warn">${source.film?'Phim Mk.II · khóa thao tác vận hành':s.paused?'Đã tạm ngưng':''}</span></div>
@@ -228,6 +228,7 @@ export function mount(host,close) {
     notice=''
     const d=item.dataset
     if(d.act==='back')return close()
+    if(d.act==='walk')return explore()
     if(d.act)action(...d.act.split(':'))
     if(d.block)locate(d.block,tab)
     if(d.cluster){group=d.cluster;focus.room=null}
@@ -279,5 +280,41 @@ export function mount(host,close) {
     }
     render()
   })
-  return {refresh(data={}){source=data;render()}}
+  let walk,revision=0
+  function suspend(){
+    revision++
+    walk?.dispose()
+    walk=null
+    root.querySelector('#walk-host')?.remove()
+    root.querySelector('main').hidden=false
+  }
+  async function explore(address){
+    if(!loadWalk||walk)return
+    const job=++revision
+    const button=root.querySelector('[data-act=walk]')
+    button.textContent='Đang mở 3D…'
+    try{
+      const {openWalk}=await loadWalk()
+      if(job!==revision)return
+      const holder=document.createElement('div')
+      holder.id='walk-host'
+      root.querySelector('main').hidden=true
+      root.append(holder)
+      walk=openWalk(holder,{blocks,s,source,role,address:address||focus.room?.id||focus.p.prefix,
+        itinerary:tab===2&&!address?{from,to}:null,exit:(id,message,as)=>{
+          if(as)role=as
+          suspend()
+          if(id)locate(id)
+          notice=message||''
+          render()
+          root.querySelector('[data-act=walk]').focus()
+        }})
+    }catch(error){
+      suspend()
+      notice='Không mở được 3D. Kiểm tra WebGL 2 hoặc tiếp tục dùng bản đồ.'
+      console.warn(error)
+      render()
+    }
+  }
+  return {suspend,explore,refresh(data={}){source=data;render()}}
 }

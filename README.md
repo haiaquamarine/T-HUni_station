@@ -10,11 +10,13 @@ Tàu định cư liên sao 3D tương tác, dựng bằng Three.js. Bốn khung 
 
 ![T-HUni với mũi thuôn, vòm chỉ huy phía trước, khoang hàng bên hông và các động cơ ở đuôi](docs/reference/c10/views.webp)
 
-## Mk.III · Atlas nội thất 2D
+## Mk.III · Khám phá nội thất 3D và atlas 2D
 
 **[Đọc hồ sơ nội thất I0](docs/interior/README.md)** · [Mặt bằng khu ở](docs/interior/DECK.svg) · [Bảng vị trí](docs/interior/LOCATIONS.csv) · [Lộ trình I0–I12](docs/interior/ROADMAP.md) · [Các vấn đề cần xác nhận](docs/interior/REVIEW.md)
 
-Chọn **Nội thất 2D** trong Mk.II để mở 66 địa điểm, xem mặt bằng, tìm đường và thử 10 sự cố. [Hướng dẫn thực hành I1–I10](docs/interior/IMPLEMENTATION.md) có ví dụ tìm phòng `H3P-L03-G13-R04`. Dùng `npm run interior` để tạo bản độc lập `artifacts/interior/THUni-Interior-2D.html` không cần WebGL. Chưa dựng nội thất 3D.
+Chọn **Nội thất 2D** trong Mk.II để mở 66 địa điểm, xem mặt bằng, tìm đường và thử 10 sự cố. [Hướng dẫn thực hành I1–I10](docs/interior/IMPLEMENTATION.md) có ví dụ tìm phòng `H3P-L03-G13-R04`. Dùng `npm run interior` để tạo bản độc lập `artifacts/interior/THUni-Interior-2D.html` không cần WebGL. Bấm **Nội thất 3D** để bắt đầu tại khóa A của F01. [Thử nghiệm 3D I4–I10](docs/interior/WALK.md) mô tả tuyến mẫu, cách điều khiển và giới hạn của từng cảnh. Lệnh trên cũng tạo `artifacts/interior/THUni-Interior-3D.html` để dùng 3D cùng atlas mà không tải ngoại thất.
+
+![Khoang tiếp nhận F01](docs/interior/evidence/walk/F01.jpg)
 
 ## Chạy trên máy
 

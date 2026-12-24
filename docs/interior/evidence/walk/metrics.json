@@ -1,0 +1,243 @@
+{
+  "browser": "158.0.8127.0",
+  "bytes": 601134,
+  "scenes": {
+    "F01": {
+      "id": "F01-L02-R01",
+      "eye": [
+        0,
+        1.62,
+        6
+      ],
+      "calls": 17,
+      "triangles": 21010,
+      "textures": 15,
+      "geometries": 5,
+      "heap": 6529678
+    },
+    "lock": {
+      "id": "F01-L02-R02",
+      "eye": [
+        0,
+        1.62,
+        -4
+      ],
+      "calls": 16,
+      "triangles": 21008,
+      "textures": 14,
+      "geometries": 5,
+      "heap": 6392035
+    },
+    "lobby": {
+      "id": "F01-L02-R03",
+      "eye": [
+        0,
+        1.62,
+        -11
+      ],
+      "calls": 12,
+      "triangles": 20994,
+      "textures": 10,
+      "geometries": 5,
+      "heap": 6390531
+    },
+    "K10": {
+      "id": "K10-L02-R03",
+      "eye": [
+        0,
+        1.62,
+        11
+      ],
+      "calls": 11,
+      "triangles": 22760,
+      "textures": 9,
+      "geometries": 5,
+      "heap": 6592852
+    },
+    "R04": {
+      "id": "H3P-L03-G13-R04",
+      "eye": [
+        3.2,
+        1.55,
+        -4.85
+      ],
+      "calls": 16,
+      "triangles": 18188,
+      "textures": 15,
+      "geometries": 4,
+      "heap": 6931122
+    },
+    "G13": {
+      "id": "H3P-L03-G13-R04",
+      "eye": [
+        3.2,
+        1.55,
+        0
+      ],
+      "calls": 14,
+      "triangles": 18184,
+      "textures": 19,
+      "geometries": 4,
+      "heap": 7719426
+    },
+    "C01": {
+      "id": "C01-L05-R01",
+      "eye": [
+        0,
+        1.62,
+        7.68
+      ],
+      "calls": 9,
+      "triangles": 25116,
+      "textures": 7,
+      "geometries": 5,
+      "heap": 11654858
+    },
+    "H70": {
+      "id": "H70-L01-R01",
+      "eye": [
+        0,
+        1.62,
+        9
+      ],
+      "calls": 10,
+      "triangles": 18406,
+      "textures": 9,
+      "geometries": 4,
+      "heap": 7083943
+    },
+    "A2M": {
+      "id": "A2M-L01-R01",
+      "eye": [
+        0,
+        1.62,
+        9
+      ],
+      "calls": 13,
+      "triangles": 100630,
+      "textures": 11,
+      "geometries": 5,
+      "heap": 12998787
+    },
+    "D1P": {
+      "id": "D1P-S00-R01",
+      "eye": [
+        0,
+        1.62,
+        9
+      ],
+      "calls": 18,
+      "triangles": 57486,
+      "textures": 15,
+      "geometries": 6,
+      "heap": 7362793
+    }
+  },
+  "loads": [
+    1402,
+    1045,
+    935,
+    1027,
+    1007,
+    1299,
+    1304,
+    1154,
+    1147,
+    1395
+  ],
+  "cycle": [
+    {
+      "calls": 11,
+      "triangles": 22760,
+      "textures": 9,
+      "geometries": 5,
+      "heap": 11884019
+    },
+    {
+      "calls": 16,
+      "triangles": 18188,
+      "textures": 15,
+      "geometries": 4,
+      "heap": 7460151
+    },
+    {
+      "calls": 11,
+      "triangles": 22760,
+      "textures": 9,
+      "geometries": 5,
+      "heap": 12124498
+    },
+    {
+      "calls": 16,
+      "triangles": 18188,
+      "textures": 15,
+      "geometries": 4,
+      "heap": 7500319
+    },
+    {
+      "calls": 11,
+      "triangles": 22760,
+      "textures": 9,
+      "geometries": 5,
+      "heap": 12090530
+    },
+    {
+      "calls": 16,
+      "triangles": 18188,
+      "textures": 15,
+      "geometries": 4,
+      "heap": 7517199
+    },
+    {
+      "calls": 11,
+      "triangles": 22760,
+      "textures": 9,
+      "geometries": 5,
+      "heap": 12104446
+    },
+    {
+      "calls": 16,
+      "triangles": 18188,
+      "textures": 15,
+      "geometries": 4,
+      "heap": 7531215
+    },
+    {
+      "calls": 11,
+      "triangles": 22760,
+      "textures": 9,
+      "geometries": 5,
+      "heap": 12116422
+    },
+    {
+      "calls": 16,
+      "triangles": 18188,
+      "textures": 15,
+      "geometries": 4,
+      "heap": 7596275
+    }
+  ],
+  "startMs": 1423.7999999999302,
+  "motionMs": [
+    411,
+    490,
+    439,
+    407,
+    534,
+    429,
+    362,
+    646,
+    553,
+    433,
+    384,
+    401,
+    482,
+    381,
+    343,
+    370,
+    525,
+    470,
+    323,
+    438
+  ]
+}

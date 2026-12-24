@@ -2,7 +2,47 @@
 
 [Hồ sơ I0](README.md) · [Lộ trình](ROADMAP.md) · [Giới hạn kế thừa](../TECHNICAL_LIMITATIONS.md)
 
-## Nhật ký I1–I10 · 24/12/2026
+## Nhật ký 3D I4–I10 · 24/12/2026
+
+Đầu vào [ac88659](https://github.com/haiaquamarine/T-HUni_station/commit/ac886590fd8cce87f42481463db846f1a1749c4c), nhánh `feature/thuni-mkiii-interior`. Xem [cách dùng và ảnh tham chiếu](WALK.md), [phép đo gốc](evidence/walk/metrics.json), [kiểm thử hình học](../../tests/walk.test.js) và [thử trên trình duyệt](../../tests/integration/walk.js). Mốc này dựng mẫu theo khu, giữ atlas và trình xem ban đầu. Chưa triển khai I11–I12.
+
+### Kết quả
+
+- `npm test` đạt 36/36, gồm 20 bài Mk.II, 11 bài atlas và 5 bài 3D. Kiểm tra phần tạo vùng va chạm của 403 tầng hoặc nhịp bằng vai tương ứng. Đây là kiểm tra một điểm vào mỗi tầng. Chưa xem từng phòng bằng mắt.
+- `npm run audit:interior` khớp dữ liệu I1 và [10 tình huống](evidence/scenarios.json). Không thay đổi sổ người, lô hàng, đồ thị hoặc bộ sinh mặt bằng. Thử khóa S01/S02/S08, đóng ga, mất A, khói, cô lập A2M và phân quyền. Tình huống chạy qua cùng mô hình trạng thái, không có 10 phim diễn lại sự cố.
+- `npm run check` đạt. Chín ảnh C10 chênh 0 pixel, giữ ngưỡng cũ. Các bài thử trình xem desktop, toàn màn hình, vận hành máy, phim, cảm ứng và hành trình đạt. Sau chỉnh sửa nhãn khóa và chi tiết nội thất, đã dựng lại web, chạy riêng kiểm thử Node, kiểm tra dữ liệu, hai chế độ ngoại tuyến và luồng tích hợp. Không sửa vỏ, tài sản, camera và trình xuất phim Mk.II.
+- `npm run test:walk` đạt trên tệp ngoại tuyến. Thử F01 → K10 → sảnh, sáu chặng K10 → K04, R04 → lớp → R04, khách bị từ chối, camera robot, tín hiệu cụm 5 của Mk.II, chuyển lô, giữ người S08, thao tác chạm, mặt cắt và Esc. Đã thử luồng web 3D → atlas → tuyến → ngoại thất → atlas.
+- `npm run test:interior` và `npm run test:offline` đạt. Thử tệp atlas riêng tại 1.366 và 390 px, 10 lượt ra vào, mở lại liên tiếp và 5 cặp mức chi tiết, góc nhìn. Vite vẫn cảnh báo dung lượng gói chính trên 500 kB.
+- Phát hiện và sửa bàn chung chắn trục đi từ R04, điểm vào mặc định của F02-L02 trỏ tới khóa chưa hoạt động, biển K10 bị thanh chắn che và nhãn F01 không đổi khi vào buồng. Bài thử hiện xác nhận R01 → R02 → R03. Các góc F01, khóa, sảnh và ga được lưu trong [thư mục tham chiếu](evidence/walk/).
+
+### Số đo mẫu I4 và I10
+
+Linux x86-64, Node 24.24.0, Chromium 158.0.8127.0 với SwiftShader, không kết nối mạng. Trang độc lập 1.216 × 768 px, thêm một lượt cảm ứng 390 × 844 px. Tệp HTML độc lập có cả atlas và Three.js, 601.134 byte, thời điểm thử thấy canvas ở khoảng 1.424 ms từ lúc điều hướng. Đo trong môi trường có bài kiểm thử khác chạy đồng thời.
+
+| Góc | Mắt cục bộ X / Y / Z (m) | Lệnh vẽ | Tam giác | Texture |
+|---|---|---:|---:|---:|
+| Cửa 07 | 0 / 1,62 / 6 | 17 | 21.010 | 15 |
+| Buồng A | 0 / 1,62 / −4 | 16 | 21.008 | 14 |
+| Sảnh | 0 / 1,62 / −11 | 12 | 20.994 | 10 |
+| Ga K10 | 0 / 1,62 / 11 | 11 | 22.760 | 9 |
+| Ô R04 | 3,2 / 1,55 / −4,85 | 16 | 18.188 | 15 |
+
+Đổi K10 ↔ R04 mười lần mất 935–1.402 ms/lần tính cả thao tác Playwright và khung chờ. Khi quay lại K10, bộ đếm Three.js giữ 5 hình học và 9 texture. R04 giữ 4 và 15. Có ghi heap JavaScript trong tệp đo. Chưa đủ để loại trừ rò rỉ khi chạy dài. 20 bước xoay bằng phím, mỗi bước đợi hai nhịp trình duyệt, có p95 553 ms. Tốc độ phản hồi phần mềm khoảng 2,27 bước/giây. Không quy đổi thành FPS phần cứng. Chưa đo riêng thời gian CPU, GPU, VRAM, FPS liên tục hoặc tải trên điện thoại thật.
+
+### Vấn đề còn mở sau lần dựng 3D
+
+| Mã | Đã làm rõ | Phần cần xác minh tiếp |
+|---|---|---|
+| Q01, Q05 · I6/I10 | Mẫu cư dân theo ca, sức chứa và điểm trú vẫn dùng số liệu atlas | Chưa theo dõi từng người di tản, tải cứu hộ hoặc tình huống mất đồng thời cả tầng |
+| Q02, Q03 · I4 | Buồng 10 × 8 m. Cửa 2,4 m. Cáng 2,4 × 0,9 m thử dọc trục và quay 0–90° tại tâm. Camera có giới hạn và không đi qua cánh đóng | Chưa khảo sát cầu xuyên vỏ, nhánh B, góc nhìn xuống kho dưới, khoang nâng thực hay chu kỳ áp suất. Không suy rộng phép thử cáng ra tàu |
+| Q04 · I6 | Hai lõi được biểu thị ở hai đầu G13. Ô riêng dùng một cửa. Tầng khác được tạo theo địa chỉ | Lõi và hành lang dài là chuyển cảnh, chưa đi bộ liên tục hoặc chứng minh tính độc lập vật lý. Một số phòng dùng chung bố cục thiết bị |
+| Q06 · I7/I9 | Có giá trồng, nước, kho, xưởng, tủ nguồn, đường cấp/hồi, ray kỹ thuật và các chỉ báo máy | Chưa nối ống xuyên khu, kiểm chứng cân bằng nhiệt, khoảng tháo lắp thật, kho dự trữ hay tránh va chạm của robot. Tín hiệu đẩy chỉ đọc |
+| Q07 · I5 | Ga có biển hướng, rào và đoàn minh họa theo bước. Tuyến chuyển nhanh dùng đồ thị và báo chặng hỏng | Vị trí đoàn cục bộ không đồng bộ từng toa với biểu đồ toàn tàu. Chưa mô phỏng tăng tốc, hành khách lên xuống và tắc nghẽn thật |
+| Q08 · I4–I10 | Đã đo tải và đếm tài nguyên qua 10 lần đổi cảnh. Có bản nhẹ theo kích thước màn hình hoặc cấu hình tiết kiệm của Mk.II | Cần đo thiết bị đích. Va chạm theo tiết diện sàn, chưa tính tầm với, bám tay vịn hay mọi chi tiết nhô ra |
+| Q09 · I8 | Màn hình mô phỏng có nhãn nguồn và ảnh lưu. Không thêm lỗ nhìn thật | Chưa đối chiếu góc quan sát với từng vòm. Ký hiệu độ trễ robot chỉ là giả định |
+| Q10 · I10 | Đổi lớp không mở cửa, trở về Mk.II giữ tham số trong ca thử và không tự thay đổi sổ lượt | Chưa có lưu sau khi tải lại, điều khiển máy hai chiều, kiểm thử mọi trạng thái mất ngữ cảnh đồ họa hoặc phối hợp nhiều người |
+
+## Nhật ký I1–I10 · giai đoạn 2D trước đó · 24/12/2026
 
 Đầu vào [c9d4879](https://github.com/haiaquamarine/T-HUni_station/commit/c9d48792ac458585a360f2ca692154f6eb82a2dc), nhánh `feature/thuni-mkiii-interior`. Xem [phạm vi chạy thực tế](IMPLEMENTATION.md), [số đo I1](evidence/audit.json) và [tuyến, tải, nhật ký S01–S10](evidence/scenarios.json). Các mục dưới đây cập nhật đánh giá I0, cùng ngày và cùng mốc đầu vào. Không nghiệm thu 3D hoặc chuyển I11–I12.
 
