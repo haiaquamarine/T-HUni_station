@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-24",
+  "source": "e5c4028dcf4c36b8105474d1c6ab03fa9002bd0e",
+  "sourceTree": "de579d1d6c6d8a66b6e64419c27d5c797ae50a24",
+  "gitObjectsAtBaseline": {
+    "src": "5907116f2b2cb743d77c34b29296816db4f65812",
+    "public": "1e26f7db409c87c835d8e75fcf2b223a03923bde",
+    "index.html": "e57c59f5521efbb3756fe218acd01ffd93498471",
+    "package-lock.json": "10d1d44a1e02ab7236d5d43b9d4700db717738cb",
+    "package.json": "853271a48b5319f92a47fa906b0f4dce8c0cd78c",
+    "docs/reference": "b31ec5df3de66648ad7438bb2701bb2c96426c42",
+    "docs/interior": "c8cbf2299b28a96943e62cfb54797d584992c03c",
+    "tests": "da9364b3fae2effd7e057d8b38ab8a9c7f9e3aed",
+    "scripts/interior": "8cd750298a428f4ddf41df7e9dec225b04ab7b53",
+    "scripts/film": "68f4fe570de38c0f4211cbd0e1b518b02949608d"
+  },
+  "node": "v24.24.0",
+  "platform": "Linux x86_64",
+  "dependencies": {
+    "playwright-core": "1.58.2",
+    "pngjs": "7.0.0",
+    "three": "0.183.2",
+    "vite": "7.3.1"
+  },
+  "inheritedNpmRunPassed": [
+    "audit:interior",
+    "check",
+    "offline",
+    "test:offline",
+    "test:interior",
+    "test:walk",
+    "test:release"
+  ],
+  "nodeTests": {
+    "source": {
+      "tests": 38,
+      "pass": 38,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "candidate": {
+      "tests": 38,
+      "pass": 38,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "visual": {
+    "browser": "158.0.8127.0",
+    "results": {
+      "overview": {
+        "different": 0,
+        "ratio": 0,
+        "mae": 0,
+        "pass": true
+      },
+      "top": {
+        "different": 0,
+        "ratio": 0,
+        "mae": 0,
+        "pass": true
+      },
+      "side": {
+        "different": 0,
+        "ratio": 0,
+        "mae": 0,
+        "pass": true
+      },
+      "bow": {
+        "different": 0,
+        "ratio": 0,
+        "mae": 0,
+        "pass": true
+      },
+      "stern": {
+        "different": 0,
+        "ratio": 0,
+        "mae": 0,
+        "pass": true
+      },
+      "flank": {
+        "different": 0,
+        "ratio": 0,
+        "mae": 0,
+        "pass": true
+      },
+      "underside": {
+        "different": 0,
+        "ratio": 0,
+        "mae": 0,
+        "pass": true
+      },
+      "deck": {
+        "different": 0,
+        "ratio": 0,
+        "mae": 0,
+        "pass": true
+      },
+      "face": {
+        "different": 0,
+        "ratio": 0,
+        "mae": 0,
+        "pass": true
+      }
+    }
+  },
+  "release": {
+    "browser": "158.0.8127.0",
+    "licenses": true,
+    "offlineTouch": {
+      "reduced": true,
+      "png": [
+        390,
+        430
+      ],
+      "contextRecovery": true,
+      "timingMs": {
+        "idle": 14,
+        "closed": 166,
+        "train": 546
+      }
+    },
+    "webMouse": {
+      "reduced": false,
+      "png": [
+        784,
+        528
+      ],
+      "contextRecovery": true,
+      "timingMs": {
+        "idle": 27,
+        "closed": 600,
+        "train": 913
+      }
+    },
+    "returnMs": 14,
+    "moduleFallback": true
+  },
+  "htmlSha256": {
+    "artifacts/c12/THUni-Offline.html": "0e50bc930ec2d29e4c4cb742f30efaeefa5319a72f9d39c380a4be0effa75383",
+    "artifacts/interior/THUni-Interior-2D.html": "79e39a09df03051b817f10fcd62801b8dfd84b33207e0555b615d73b4a4b490b",
+    "artifacts/interior/THUni-Interior-3D.html": "4428311bafca6259865ba7e818eed470aa1a5478fbbeb5e1005f723ef35a52a0"
+  },
+  "webFilesComparedByteIdentical": 12,
+  "existingI11Clip": {
+    "width": 960,
+    "height": 540,
+    "avg_frame_rate": "24/1",
+    "duration": "90.000000",
+    "nb_frames": "2160"
+  }
+}

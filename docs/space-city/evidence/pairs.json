@@ -1,0 +1,42 @@
+{
+  "browser": "158.0.8127.0",
+  "light": "service",
+  "comparisons": [
+    {
+      "rooms": [
+        "H3P-L01-R06",
+        "H3P-L01-R03"
+      ],
+      "width": 784,
+      "height": 528,
+      "changed": 280
+    },
+    {
+      "rooms": [
+        "H3P-L06-R01",
+        "H3P-L06-R07"
+      ],
+      "width": 784,
+      "height": 528,
+      "changed": 2557
+    },
+    {
+      "rooms": [
+        "H3P-L07-R01",
+        "H3P-L07-R03"
+      ],
+      "width": 784,
+      "height": 528,
+      "changed": 346
+    },
+    {
+      "rooms": [
+        "H3P-L08-R01",
+        "H3P-L08-R08"
+      ],
+      "width": 784,
+      "height": 528,
+      "changed": 0
+    }
+  ]
+}

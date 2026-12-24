@@ -1,4 +1,10 @@
-# T-HUni Station · Mk.II Cinematic
+# T-HUni Station · Mk.IV Space City
+
+**[Hướng dẫn S0–S16](docs/space-city/ROADMAP.md)** · [Phạm vi và bài thử 5 phút](docs/space-city/README.md) · [Đánh giá Mk.III](docs/space-city/BASELINE.md) · [Checklist và kiểm thử](docs/space-city/PROGRESS.md)
+
+Nhánh `feature/thuni-mkiv-space-city` bắt đầu từ [Mk.III I12](https://github.com/haiaquamarine/T-HUni_station/commit/e5c4028dcf4c36b8105474d1c6ab03fa9002bd0e). **Đang ở S0.** Ứng dụng vẫn mở ngoại thất Mk.II và nội thất Mk.III. Hướng dẫn Mk.IV mô tả cách phát triển thành phố cho hành trình nhiều năm. Chưa thực hiện S1 hay thêm cảnh thành phố.
+
+## Mk.II · Cinematic
 
 **[Hướng dẫn sử dụng T-HUni Mk.II Cinematic](docs/HUONG_DAN_SU_DUNG.md)** · 13 bài thực hành từ điều khiển tàu, vận hành sân đỗ và thử sự cố động cơ đến chụp ảnh 4K và xuất phim bằng Blender.
 
@@ -25,7 +31,7 @@ Chọn **Nội thất 2D** trong Mk.II để mở 66 địa điểm, xem mặt b
 Cần Node.js 20.19+ hoặc 22.12+ và trình duyệt hỗ trợ WebGL 2. Để chạy bản này trong một thư mục mới, dùng các lệnh sau.
 
 ```sh
-git clone --branch feature/thuni-mkiii-interior https://github.com/haiaquamarine/T-HUni_station.git
+git clone --branch feature/thuni-mkiv-space-city https://github.com/haiaquamarine/T-HUni_station.git
 cd T-HUni_station
 npm ci
 npm run dev

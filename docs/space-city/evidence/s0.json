@@ -1,0 +1,216 @@
+{
+  "counts": {
+    "blocks": 66,
+    "levels": 403,
+    "rooms": 13749,
+    "doors": 17000,
+    "districts": 12,
+    "beds": 12000,
+    "stations": 13
+  },
+  "budgets": [
+    {
+      "population": 9600,
+      "beds": 12000,
+      "free": 2400,
+      "water": 192,
+      "recovery": 0.9,
+      "loss": 19.2,
+      "crops": 768000,
+      "civilPower": null
+    },
+    {
+      "population": 12000,
+      "beds": 12000,
+      "free": 0,
+      "water": 240,
+      "recovery": 0.9,
+      "loss": 24,
+      "crops": 768000,
+      "civilPower": null
+    },
+    {
+      "population": 15000,
+      "beds": 12000,
+      "free": -3000,
+      "water": 300,
+      "recovery": 0.9,
+      "loss": 30,
+      "crops": 768000,
+      "civilPower": null
+    }
+  ],
+  "routes": {
+    "role": "resident",
+    "from": "L03-G13-R04",
+    "local": {
+      "market": "L01-R06",
+      "school": "L06-R01",
+      "dining": "L07-R02",
+      "sport": "L07-R03",
+      "clinic": "L08-R01",
+      "refuge": "L09-R01"
+    },
+    "shared": {
+      "hospital": "H70-L01-R01",
+      "library": "H71-L05-R01",
+      "sky": "H73-L03-R01",
+      "garden": "A1P-L01-R01"
+    },
+    "coverage": [
+      {
+        "district": "H1P",
+        "station": "K02",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H1M",
+        "station": "K02",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H2P",
+        "station": "K03",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H2M",
+        "station": "K03",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H3P",
+        "station": "K04",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H3M",
+        "station": "K04",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H4P",
+        "station": "K05",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H4M",
+        "station": "K05",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H5P",
+        "station": "K06",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H5M",
+        "station": "K06",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H6P",
+        "station": "K07",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      },
+      {
+        "district": "H6M",
+        "station": "K07",
+        "beds": 1000,
+        "directions": 20,
+        "localViaB": 6,
+        "blockedAtRoom": 10
+      }
+    ],
+    "totals": {
+      "directions": 240,
+      "localViaB": 72,
+      "blockedAtRoom": 120
+    }
+  },
+  "furnishingsH3P": {
+    "sampled": 38,
+    "distinct": 4,
+    "groups": [
+      [
+        "H3P-L01-R01 · Sảnh A",
+        "H3P-L01-R02 · Hỗ trợ",
+        "H3P-L01-R03 · Thư tín",
+        "H3P-L01-R04 · Họp A",
+        "H3P-L01-R05 · Sảnh B",
+        "H3P-L01-R06 · Chợ",
+        "H3P-L01-R07 · Giao nhận",
+        "H3P-L01-R08 · Họp B"
+      ],
+      [
+        "H3P-L06-R01 · Lớp 1",
+        "H3P-L06-R02 · Lớp 2",
+        "H3P-L06-R03 · Lớp 3",
+        "H3P-L06-R04 · Lớp 4",
+        "H3P-L06-R05 · Lớp 5",
+        "H3P-L06-R06 · Lớp 6",
+        "H3P-L06-R07 · Nhà trẻ A",
+        "H3P-L06-R08 · Nhà trẻ B",
+        "H3P-L06-R09 · Thư viện",
+        "H3P-L06-R10 · Thực hành A",
+        "H3P-L06-R11 · Thực hành B",
+        "H3P-L06-R12 · Chờ đón"
+      ],
+      [
+        "H3P-L07-R01 · Bếp A",
+        "H3P-L07-R02 · Ăn A",
+        "H3P-L07-R03 · Thể thao",
+        "H3P-L07-R04 · Đa năng A",
+        "H3P-L07-R05 · Bếp B",
+        "H3P-L07-R06 · Ăn B",
+        "H3P-L07-R07 · Trả khay",
+        "H3P-L07-R08 · Đa năng B"
+      ],
+      [
+        "H3P-L08-R01 · Khám A",
+        "H3P-L08-R02 · Khám B",
+        "H3P-L08-R03 · Theo dõi 1",
+        "H3P-L08-R04 · Theo dõi 2",
+        "H3P-L08-R05 · Theo dõi 3",
+        "H3P-L08-R06 · Theo dõi 4",
+        "H3P-L08-R07 · Cách ly",
+        "H3P-L08-R08 · Tư vấn",
+        "H3P-L08-R09 · Cáng",
+        "H3P-L08-R10 · Trực"
+      ]
+    ]
+  }
+}
