@@ -1,4 +1,12 @@
-# T-HUni Station · Mk.II Cinematic
+# T-HUni Station · Mk.III Interior
+
+**[Tải trọn nhánh ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-mkiii-interior.zip)** · [Bản ngoại tuyến và cách mở](offline/README.md)
+
+Giải nén rồi mở `offline/THUni-MkIII-I12.html` bằng Chrome hoặc Edge. Không cần cài Node.js để xem bản này. [Đến thành phố Mk.IV](https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-mkiv-space-city/offline).
+
+[Hướng dẫn nội thất I12](docs/interior/RELEASE.md) · [Atlas 2D](docs/interior/IMPLEMENTATION.md) · [Khám phá 3D](docs/interior/WALK.md) · [Lộ trình I0–I12](docs/interior/ROADMAP.md)
+
+## Mk.II · Cinematic
 
 **[Hướng dẫn sử dụng T-HUni Mk.II Cinematic](docs/HUONG_DAN_SU_DUNG.md)** · 13 bài thực hành từ điều khiển tàu, vận hành sân đỗ và thử sự cố động cơ đến chụp ảnh 4K và xuất phim bằng Blender.
 
@@ -72,3 +80,15 @@ Phép tính giả định khối lượng không đổi **10¹⁴ kg**, lực đ
 - `src/shipyards.js` dựng vòm, bộ tản nhiệt, khoang hàng và sân tiếp nhận. `src/propulsion.js` chứa các giả định động lực học theo hệ SI.
 - `src/main.js` điều phối trình xem và xuất ảnh. C0 tách ánh sáng sang `src/lighting/exterior.js`, camera sang `src/cinematic/presets.js`, vật liệu sang `src/materials/steel.js` và bộ sinh số sang `src/core/random.js`. Khi khung nhìn đứng yên, ứng dụng ngừng vẽ lại cảnh 3D. GPU yếu có thể mất thêm thời gian dựng vật liệu và bóng ở lần đầu.
 - `src/maintenance.js` dựng sàn theo mét. Bản quét khuôn mặt của **Lee Perry-Smith / Infinite Realities** được thu nhỏ và lắp vào mũ vũ trụ. Mẫu và bản đồ đi kèm lấy từ [Three.js examples](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith), theo giấy phép [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Xem [ghi chú giấy phép gốc](public/assets/LeePerrySmith-LICENSE.txt).
+
+## Chọn phiên bản T-HUni
+
+Mỗi nhánh giữ mô hình riêng. Giải nén ZIP của phiên bản muốn xem, rồi vào thư mục **offline**. Bản có cả ngoại thất, nội thất và thành phố là **Mk.IV**.
+
+| Nhánh | Trải nghiệm | Mở trên GitHub |
+|---|---|---|
+| [Mk.IV · Space City](https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-mkiv-space-city) | S0–S16 · Thành phố, cư dân và hành trình 1–30 năm | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/feature/thuni-mkiv-space-city/docs/space-city/HUONG_DAN_SU_DUNG.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-mkiv-space-city.zip) |
+| [Mk.III · Interior](https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-mkiii-interior) | I0–I12 · Atlas, hành lang, phòng và hệ thống tàu | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/feature/thuni-mkiii-interior/docs/interior/RELEASE.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-mkiii-interior.zip) |
+| [Mk.II · Cinematic](https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-mkii-cinematic) | C0–C12 · Sân đỗ, ánh sáng, động cơ và phim | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/feature/thuni-mkii-cinematic/docs/HUONG_DAN_SU_DUNG.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-mkii-cinematic.zip) |
+| [Cinematic](https://github.com/haiaquamarine/T-HUni_station/tree/feature/thuni-cinematic) | Ngoại thất điện ảnh, khoang tiếp nhận và lực đẩy | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/feature/thuni-cinematic/README.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/feature/thuni-cinematic.zip) |
+| [Station gốc](https://github.com/haiaquamarine/T-HUni_station/tree/main) | Ngoại thất, sàn bảo trì và tỷ lệ người | [Tài liệu](https://github.com/haiaquamarine/T-HUni_station/blob/main/README.md) · [Tải ZIP](https://github.com/haiaquamarine/T-HUni_station/archive/refs/heads/main.zip) |
