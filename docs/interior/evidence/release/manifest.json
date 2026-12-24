@@ -1,0 +1,158 @@
+[
+  {
+    "name": "F01",
+    "index": 324,
+    "address": "F01-L02-R01",
+    "eye": [
+      0.18598618092207284,
+      1.62,
+      6.434155977323972
+    ],
+    "aim": [
+      0,
+      2.4968311954647944,
+      0
+    ],
+    "fov": 58,
+    "seconds": 0,
+    "looks": [
+      "F01-service.jpg",
+      "F01-cinema.jpg",
+      "F01-night.jpg",
+      "F01-gray.jpg"
+    ],
+    "instances": 865,
+    "colors": 865,
+    "bytes": 310128
+  },
+  {
+    "name": "K10",
+    "index": 710,
+    "address": "K10-L02",
+    "eye": [
+      0.44399543307189404,
+      1.62,
+      9.047254354040183
+    ],
+    "aim": [
+      0,
+      3.0407120752403776,
+      3
+    ],
+    "fov": 50,
+    "seconds": 0,
+    "looks": [
+      "K10-service.jpg",
+      "K10-cinema.jpg",
+      "K10-night.jpg",
+      "K10-gray.jpg"
+    ],
+    "instances": 813,
+    "colors": 813,
+    "bytes": 255848
+  },
+  {
+    "name": "K04",
+    "index": 900,
+    "address": "K04-L02",
+    "eye": [
+      -0.10392698644117226,
+      1.62,
+      8.103926986441172
+    ],
+    "aim": [
+      0,
+      3.056616428050736,
+      3
+    ],
+    "fov": 54,
+    "seconds": 0,
+    "looks": [
+      "K04-service.jpg",
+      "K04-cinema.jpg",
+      "K04-night.jpg",
+      "K04-gray.jpg"
+    ],
+    "instances": 813,
+    "colors": 813,
+    "bytes": 257308
+  },
+  {
+    "name": "R04",
+    "index": 1103,
+    "address": "H3P-L03-G13-R04",
+    "eye": [
+      3.2,
+      1.55,
+      0.45
+    ],
+    "aim": [
+      3.2,
+      1.96,
+      -2
+    ],
+    "fov": 64,
+    "seconds": 0,
+    "looks": [
+      "R04-service.jpg",
+      "R04-cinema.jpg",
+      "R04-night.jpg",
+      "R04-gray.jpg"
+    ],
+    "instances": 568,
+    "colors": 568,
+    "bytes": 383432
+  },
+  {
+    "name": "A1P",
+    "index": 1476,
+    "address": "A1P-L01",
+    "eye": [
+      0.48975078748564116,
+      1.6702411567251594,
+      6.179059540466961
+    ],
+    "aim": [
+      2.5929421120469454,
+      1.9003376194152233,
+      1.2899517686549682
+    ],
+    "fov": 53,
+    "seconds": 0,
+    "looks": [
+      "A1P-service.jpg",
+      "A1P-cinema.jpg",
+      "A1P-night.jpg",
+      "A1P-gray.jpg"
+    ],
+    "instances": 2462,
+    "colors": 2462,
+    "bytes": 363032
+  },
+  {
+    "name": "C01",
+    "index": 1716,
+    "address": "C01-L05-R01",
+    "eye": [
+      -1.4369762035683378,
+      2.0364820182146377,
+      6.758054034997165
+    ],
+    "aim": [
+      0,
+      1.5540568974997762,
+      0.7567364464301701
+    ],
+    "fov": 52,
+    "seconds": 28799,
+    "looks": [
+      "C01-service.jpg",
+      "C01-cinema.jpg",
+      "C01-night.jpg",
+      "C01-gray.jpg"
+    ],
+    "instances": 706,
+    "colors": 706,
+    "bytes": 292556
+  }
+]

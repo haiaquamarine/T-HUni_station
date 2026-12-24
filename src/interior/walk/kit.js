@@ -77,6 +77,12 @@ export function kit(scene,site,low=false) {
   const lamp=(c,...args)=>part('box',light,c,...args)
   const ring=(c,...args)=>part('ring',light,c,...args)
   const shine=(c,x,y,z,w,h,rx=0,ry=0)=>part('plane',glow,c,x,y,z,w,h,1,rx,ry)
+  function glass(...args){
+    const mat=new T.MeshStandardMaterial({transparent:true,opacity:.125,depthWrite:false,
+      color:0x8bdfff,roughness:.18,side:T.DoubleSide})
+    owned.add(mat)
+    part('plane',mat,0xffffff,...args)
+  }
   function solid(x,z,w,d){
     addSolid(site,x,z,w,d)
     part('plane',ao,0xffffff,x,.016,z,w*1.85,d*1.75,1,-Math.PI/2)
@@ -123,5 +129,5 @@ export function kit(scene,site,low=false) {
     groups.clear()
   }
   function dispose(){for(const item of owned)item.dispose();owned.clear();scene.clear()}
-  return {tone,box,soft,pipe,orb,leaf,lamp,ring,shine,sign,screen,solid,floor,finish,dispose}
+  return {tone,glass,box,soft,pipe,orb,leaf,lamp,ring,shine,sign,screen,solid,floor,finish,dispose}
 }

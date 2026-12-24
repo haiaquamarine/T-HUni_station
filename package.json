@@ -21,7 +21,12 @@
     "interior": "node scripts/interior-web.js",
     "audit:interior": "node scripts/interior-audit.js --check",
     "test:interior": "node tests/integration/interior.js",
-    "test:walk": "node tests/integration/walk.js"
+    "test:walk": "node tests/integration/walk.js",
+    "interior:proof": "node scripts/interior/render.js --preview",
+    "interior:film": "node scripts/interior/render.js",
+    "interior:assets": "node scripts/interior/assets.js",
+    "benchmark:interior": "node tests/performance/interior.js",
+    "test:release": "node tests/integration/release.js"
   },
   "dependencies": {
     "three": "0.183.2"

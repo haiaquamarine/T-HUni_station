@@ -2,7 +2,7 @@
 
 [Atlas 2D](IMPLEMENTATION.md) · [Tiến độ](ROADMAP.md) · [Vấn đề mở](REVIEW.md) · [Số đo trình duyệt](evidence/walk/metrics.json)
 
-Ngày 24/12/2026, nhánh `feature/thuni-mkiii-interior`, đầu vào [ac88659](https://github.com/haiaquamarine/T-HUni_station/commit/ac886590fd8cce87f42481463db846f1a1749c4c). Phiên bản này dùng các cảnh 3D theo mô-đun để thử bố trí, di chuyển và luồng vận hành. I11 và I12 vẫn để mở.
+Ngày 24/12/2026, nhánh `feature/thuni-mkiii-interior`, đầu vào [ac88659](https://github.com/haiaquamarine/T-HUni_station/commit/ac886590fd8cce87f42481463db846f1a1749c4c). Phiên bản này dùng các cảnh 3D theo mô-đun để thử bố trí, di chuyển và luồng vận hành. Xem [bản bàn giao I11–I12](RELEASE.md) để dùng ánh sáng, ảnh xám, PNG và phim thử.
 
 ![Điểm tiếp nhận F01](evidence/walk/F01.jpg)
 

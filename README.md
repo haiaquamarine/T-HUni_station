@@ -16,6 +16,8 @@ Tàu định cư liên sao 3D tương tác, dựng bằng Three.js. Bốn khung 
 
 Chọn **Nội thất 2D** trong Mk.II để mở 66 địa điểm, xem mặt bằng, tìm đường và thử 10 sự cố. [Hướng dẫn thực hành I1–I10](docs/interior/IMPLEMENTATION.md) có ví dụ tìm phòng `H3P-L03-G13-R04`. Dùng `npm run interior` để tạo bản độc lập `artifacts/interior/THUni-Interior-2D.html` không cần WebGL. Bấm **Nội thất 3D** để bắt đầu tại khóa A của F01. [Thử nghiệm 3D I4–I10](docs/interior/WALK.md) mô tả tuyến mẫu, cách điều khiển và giới hạn của từng cảnh. Lệnh trên cũng tạo `artifacts/interior/THUni-Interior-3D.html` để dùng 3D cùng atlas mà không tải ngoại thất.
 
+**[I11–I12 · Hình ảnh, phim thử và bản ngoại tuyến](docs/interior/RELEASE.md)**. So ba kiểu sáng, bật ảnh xám, xuất PNG hoặc tạo sáu mô hình GLB. Phim nội thất dài 90 giây có đường máy riêng. Xem [ảnh so](docs/interior/evidence/release/lighting.webp) và [biên bản kiểm thử](docs/interior/REVIEW.md) trước khi đánh giá hiệu năng.
+
 ![Khoang tiếp nhận F01](docs/interior/evidence/walk/F01.jpg)
 
 ## Chạy trên máy

@@ -1,0 +1,32 @@
+{
+  "browser": "158.0.8127.0",
+  "licenses": true,
+  "offlineTouch": {
+    "reduced": true,
+    "png": [
+      390,
+      430
+    ],
+    "contextRecovery": true,
+    "timingMs": {
+      "idle": 24,
+      "closed": 721,
+      "train": 1473
+    }
+  },
+  "webMouse": {
+    "reduced": false,
+    "png": [
+      784,
+      528
+    ],
+    "contextRecovery": true,
+    "timingMs": {
+      "idle": 28,
+      "closed": 1189,
+      "train": 1437
+    }
+  },
+  "returnMs": 74,
+  "moduleFallback": true
+}

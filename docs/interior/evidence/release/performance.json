@@ -1,0 +1,511 @@
+{
+  "browser": "158.0.8127.0",
+  "source": "offline",
+  "deviceScaleFactor": 1,
+  "profiles": [
+    {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1100,
+        650
+      ],
+      "pixels": [
+        784,
+        528
+      ],
+      "loadMs": 3072,
+      "runs": [
+        {
+          "place": "F01-L02-R01",
+          "ms": 30068,
+          "frames": 100,
+          "fps": 3.33,
+          "p95ms": 594.5,
+          "calls": 10,
+          "triangles": 19844,
+          "textures": 15,
+          "geometries": 5,
+          "heapBytes": 5938913
+        },
+        {
+          "place": "K10-L02",
+          "ms": 30110,
+          "frames": 80,
+          "fps": 2.66,
+          "p95ms": 599.7,
+          "calls": 11,
+          "triangles": 21610,
+          "textures": 11,
+          "geometries": 5,
+          "heapBytes": 8015330
+        },
+        {
+          "place": "A1P-L01",
+          "ms": 30572,
+          "frames": 49,
+          "fps": 1.6,
+          "p95ms": 1399.9,
+          "calls": 14,
+          "triangles": 101268,
+          "textures": 12,
+          "geometries": 5,
+          "heapBytes": 6971423
+        }
+      ],
+      "cycles": [
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1342,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 8111237
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1518,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 9495280
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1409,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 10257228
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1515,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 10029953
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1401,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 7097719
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 2020,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 10232321
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1512,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 6560117
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1753,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 6870097
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1097,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 10028294
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1550,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 10473527
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1667,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 9806139
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1652,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 10439651
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1651,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 10094378
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1929,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 7236239
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1355,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 6694029
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1767,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 11179377
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1480,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 7851676
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1631,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 10203394
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1367,
+            "calls": 11,
+            "triangles": 22760,
+            "textures": 9,
+            "geometries": 5,
+            "heapBytes": 14934285
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1644,
+            "calls": 17,
+            "triangles": 21010,
+            "textures": 15,
+            "geometries": 5,
+            "heapBytes": 11447153
+          }
+        ]
+      ]
+    },
+    {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels": [
+        390,
+        430
+      ],
+      "loadMs": 2129,
+      "runs": [
+        {
+          "place": "F01-L02-R01",
+          "ms": 30066,
+          "frames": 168,
+          "fps": 5.59,
+          "p95ms": 436.1,
+          "calls": 17,
+          "triangles": 11202,
+          "textures": 13,
+          "geometries": 5,
+          "heapBytes": 5923335
+        },
+        {
+          "place": "K10-L02",
+          "ms": 30018,
+          "frames": 193,
+          "fps": 6.43,
+          "p95ms": 281,
+          "calls": 11,
+          "triangles": 10426,
+          "textures": 9,
+          "geometries": 5,
+          "heapBytes": 6191032
+        },
+        {
+          "place": "A1P-L01",
+          "ms": 30123,
+          "frames": 82,
+          "fps": 2.72,
+          "p95ms": 920.8,
+          "calls": 12,
+          "triangles": 91082,
+          "textures": 10,
+          "geometries": 5,
+          "heapBytes": 7306336
+        }
+      ],
+      "cycles": [
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1086,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 7728592
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1433,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 7921872
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 943,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 6718982
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1333,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 8272643
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 984,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 8663832
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1048,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 9345488
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 967,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 9906844
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1534,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 10425244
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1370,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 6706400
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1516,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 9883362
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1013,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 10132296
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1183,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 10392948
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1492,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 10381904
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1454,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 6643816
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1204,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 10595620
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1716,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 9658207
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1983,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 14068057
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1900,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 10382953
+          }
+        ],
+        [
+          {
+            "id": "K10-L02",
+            "ms": 1371,
+            "calls": 11,
+            "triangles": 10744,
+            "textures": 7,
+            "geometries": 5,
+            "heapBytes": 6586187
+          },
+          {
+            "id": "F01-L02-R01",
+            "ms": 1493,
+            "calls": 17,
+            "triangles": 11202,
+            "textures": 13,
+            "geometries": 5,
+            "heapBytes": 6416656
+          }
+        ]
+      ]
+    }
+  ]
+}

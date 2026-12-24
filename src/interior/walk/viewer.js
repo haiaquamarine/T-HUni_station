@@ -8,7 +8,7 @@ const points=[
   [landing,'07 · Cửa tiếp nhận'],[lobby,'07 · Sảnh sau khóa'],['K10-L02','K10 · Ga chuyển tuyến'],
   ['K04-L02','K04 · Ga dân cư'],['H3P-L01','H3P · Sảnh khu ở'],[home,'G13 · Ô ngủ 04'],
   ['H3P-L06','H3P · Lớp học'],['H3P-L09','H3P · Trú tạm'],['H70-L01','H70 · Cấp cứu'],
-  ['H73-L04','H73 · Quan sát'],['A2M-L01','A2M · Vườn kín'],['A51-L05','A51 · Đóng gói'],
+  ['H73-L04','H73 · Quan sát'],['A1P-L01','A1P · Vách quan sát'],['A2M-L01','A2M · Vườn kín'],['A51-L05','A51 · Đóng gói'],
   ['C01-L05-R01','C01 · Chỉ huy'],['C02-L04','C02 · Dự phòng'],['F03-L00','F03 · Kho hàng'],
   ['F04-L02','F04 · Xưởng máy'],['F05-L02','F05 · Hàng trả'],['P1P-S00','P1P · Nguồn'],
   ['T1M-S01','T1M · Két'],['D1P-S00','D1P · Đẩy +Z'],['D1M-S00','D1M · Đẩy −Z'],['N01-S00','N01 · Đầu dò']
@@ -39,6 +39,9 @@ export function openWalk(holder,{blocks,s,source,role,address,itinerary,exit}){
         <small>Chọn điểm để khảo sát riêng. Dùng tuyến để kiểm tra đường đi.</small>
         <div id="operations"></div>
         <div id="guide"></div>
+        <h2>Hình ảnh</h2>
+        <select id="lighting" aria-label="Ánh sáng"><option value="service">Vận hành</option><option value="cinema">Điện ảnh</option><option value="night">Ca đêm</option></select>
+        <div class="actions"><button id="gray" aria-pressed="false">Ảnh xám</button><button id="photo">Lưu PNG</button></div>
         <div id="readout"></div>
         <div class="actions">${key('tick','+ 60 s')}${key('shift','+ 15 phút')}</div>
         <small>Kéo để nhìn · WASD để di chuyển · Q/E lên xuống · phím mũi tên để xoay. Nhấn vào khung nhìn trước khi dùng phím.</small>
@@ -171,8 +174,10 @@ export function openWalk(holder,{blocks,s,source,role,address,itinerary,exit}){
     stepTrip(0)
   }
 
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  const sensitivity=()=>motion.matches ? .55 : 1
   function tick(now){
-    const dt=last?Math.min(.08,(now-last)/1000):.036
+    const dt=(last?Math.min(.08,(now-last)/1000):.036)*sensitivity()
     last=now
     const axis=(a,b)=>Number(held.has(a))-Number(held.has(b))
     const x=axis('KeyD','KeyA'),y=axis('KeyE','KeyQ'),z=axis('KeyS','KeyW')
@@ -204,7 +209,7 @@ export function openWalk(holder,{blocks,s,source,role,address,itinerary,exit}){
   }
   canvas.onpointermove=e=>{
     if(!drag||!view.site)return
-    view.turn((e.clientX-drag[0])*.005,(e.clientY-drag[1])*.005)
+    view.turn((e.clientX-drag[0])*.005*sensitivity(),(e.clientY-drag[1])*.005*sensitivity())
     drag=[e.clientX,e.clientY]
   }
   canvas.onlostpointercapture=()=>{drag=null}
@@ -242,10 +247,23 @@ export function openWalk(holder,{blocks,s,source,role,address,itinerary,exit}){
     identify()
     note('Đã qua cửa. Xác nhận bước tiếp theo.')
   }
+  const grade=()=>{if(view.site)view.lighting($('lighting').value,$('gray').ariaPressed==='true')}
+  $('lighting').onchange=grade
   root.addEventListener('click',e=>{
     const id=e.target.id
     if(id==='atlas')return exit(view.site&&currentRoom().id,'',active)
     if(!view.site)return
+    if(id==='gray'){
+      $('gray').ariaPressed=String($('gray').ariaPressed!=='true')
+      grade()
+    }
+    if(id==='photo'){
+      stop()
+      const a=document.createElement('a')
+      a.download='THUni-III-'+view.site.id+'-'+$('lighting').value+($('gray').ariaPressed==='true'?'-gray':'')+'.png'
+      a.href=view.snapshot()
+      a.click()
+    }
     if(id==='stop')stop()
     if(id==='center'){stop();view.recenter();update()}
     if(id==='cut'){stop();view.cut();update()}

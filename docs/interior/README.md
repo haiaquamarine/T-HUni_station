@@ -1,10 +1,12 @@
 # T-HUni Mk.III · Thiết kế nội thất tàu định cư
 
-**Hồ sơ I0, atlas I1–I10 và mẫu 3D I4–I10 · 24/12/2026**
+**Hồ sơ I0, atlas I1–I10, 3D I4–I10 và bản thử I11–I12 · 24/12/2026**
 
 Nhánh `feature/thuni-mkiii-interior` kế thừa [Mk.II tại fdf1365](https://github.com/haiaquamarine/T-HUni_station/commit/fdf1365dabff1d0c019504b3fe42549f02813351). I0 chỉ gồm tài liệu, bảng tọa độ và sơ đồ phẳng. Từ mốc I1–I10, mở **Nội thất 2D** trong [trình xem Mk.II](../HUONG_DAN_SU_DUNG.md) hoặc tạo bản riêng bằng `npm run interior`. Đọc [hướng dẫn thực hành](IMPLEMENTATION.md) để phân biệt chức năng đã chạy với đề xuất thiết kế.
 
 **Bản dựng 3D** mở từ **Nội thất 3D** trong Mk.II hoặc **Khám phá 3D** trong atlas tích hợp. Xem [cách thử tuyến 07 → K10 → K04 → R04](WALK.md), [số đo](evidence/walk/metrics.json) và [giới hạn](REVIEW.md).
+
+**[Hướng dẫn I11–I12](RELEASE.md)** có cách chọn tệp, so đèn và chụp PNG, xem 90 giây phim, nhập GLB, chạy lại kiểm thử và quay về phiên bản trước.
 
 ## Bức tranh tổng thể
 
@@ -45,4 +47,4 @@ Một người vừa xuống con thoi tại Sân 07 sẽ thấy cửa khoang ch�
 
 Giữ [phân vùng, khối lượng và tải C2](../ENGINEERING.md), [mốc hình học C0](../DESIGN_SPEC.md), [hệ thống C1–C10](../MKII.md), [LOD và quy trình C11–C12](../PRODUCTION.md). Bản 2D giữ trọng tâm, nguồn cấp cho động cơ, vỏ, màu đèn, đường máy, các bài kiểm thử cũ và ảnh chuẩn. Mã tích hợp chỉ mở bản đồ, đọc thông số, tạm dừng và tiếp tục trình xem.
 
-**Phạm vi tiếp theo** còn phụ thuộc [các vấn đề mở](REVIEW.md). I4–I10 đã có mẫu 3D theo từng khu vực. I11–I12 chưa triển khai.
+**Phạm vi tiếp theo** còn phụ thuộc [các vấn đề mở](REVIEW.md). I4–I10 đã có mẫu 3D theo từng khu vực. [I11–I12](RELEASE.md) đã có bản thử, còn chờ nghiệm thu trên phần cứng đích.

@@ -2,9 +2,55 @@
 
 [Hồ sơ I0](README.md) · [Lộ trình](ROADMAP.md) · [Giới hạn kế thừa](../TECHNICAL_LIMITATIONS.md)
 
+## Nhật ký I11–I12 · 24/12/2026
+
+Đầu vào [3487430](https://github.com/haiaquamarine/T-HUni_station/commit/3487430a5070c59661fddf42cd0cf2891aa8efa0), nhánh `feature/thuni-mkiii-interior`. Phạm vi nghiệm thu là bản thử trên Chromium 158.0.8127.0, Linux, Node 24.24.0, Three.js 0.183.2. [Hướng dẫn và bảng tính năng](RELEASE.md) · [Checklist theo bằng chứng](ROADMAP.md). Chưa gộp vào nhánh gốc.
+
+### I11 · So hình và kết xuất
+
+- Đã đối chiếu [ba kiểu sáng và ảnh xám](evidence/release/lighting.webp) ở [sáu vị trí](evidence/release/manifest.json). Tại F01 thấy mã 07, chữ DỪNG và phân cách hai cánh. Ga K10, K04 có hướng ±X và ký hiệu tuyến. G13 đọc được R04. A1P thấy hàng cây sau vách kính. C01 có bàn, vị trí trực và màn hình. Đã chỉnh hướng ngắm ở ngưỡng khóa và ô ngủ, đưa biển ca C01 ra khỏi mặt bàn.
+- [PNG xám 390 × 430](evidence/release/phone.webp) còn đọc được mã chính và DỪNG. Dòng phụ của biển ở xa và chữ nhỏ trên màn cảm biến khó đọc. Cần tới gần hoặc tra mã trong atlas. Chưa nhập mô hình người chi tiết, chưa có cảnh nhìn xuyên xuống tầng hàng F01 hoặc mọi lối nối thực.
+- Mỗi góc điện ảnh chụp lại hai lần tại cùng vị trí cho cùng dữ liệu JPEG trước khi thêm hạt. Thử 2.160 mốc thời gian, kiểm tra đường máy bên trong bằng vùng trống bán kính theo trục 0,25 m, bước dưới 0,16 m trong một đoạn, cấm qua cánh kín. Đây là phép thử cho camera, nhân vật đi bộ dùng bán kính 0,34 m. Kiểm tra tuyến hành khách cả hai chiều. Không suy ra mọi va chạm trong tàu đều đã được kiểm tra.
+- [Khung biên của 16 đoạn](evidence/release/cuts.webp) bao gồm con thoi gốc trong sân dựng cục bộ, hai sơ đồ và toàn cảnh cố định C10. Máy quay dùng vai kíp trực và thời gian riêng. Các vị trí xa nối bằng cắt cảnh. Mũi tàu ở bên trái cảnh kết. Hạt nhẹ được thêm khi mã hóa. [Kiểm tra giải mã](evidence/release/decoded.json) so 32 khung biên và một khung kề trong đoạn cách ly. Chênh lệch tuyệt đối trung bình hai khung giữ yên là 0,1083/255 ở mẫu xám 240 × 135. Chưa đánh giá trên màn chiếu lớn.
+- Sáu GLB cục bộ qua kiểm tra đầu tệp, kích thước, ảnh nhúng, số đối tượng và màu khi nhập lại bằng GLTFLoader. Kiểm tra này không bảo đảm mọi trình nhập glTF đọc đúng màu từng bản sao. Dữ liệu nội thất, ký hiệu và hình học được tạo từ mã dự án. Tên tệp, đường camera và nơi xuất tách khỏi C12.
+
+### I11 · Hiệu năng
+
+[Nhật ký từng vòng](evidence/release/performance.json). WebGL 2 ANGLE Vulkan SwiftShader, DPR 1, trình duyệt ngoại tuyến. CPU dùng chung với việc dựng phim và kiểm thử khác. Mỗi cấu hình có ba lượt xoay bằng phím, mỗi lượt nhìn một vùng trong ít nhất 30 giây. FPS tính từ số khoảng thời gian giữa các lần gọi lại khung hình. p95 là thời gian mà 95% khoảng đo không vượt quá. Lệnh vẽ, tam giác, texture và heap JS lấy ở khung cuối nên phụ thuộc hướng nhìn. Không so trực tiếp với GPU rời.
+
+| Cửa sổ / canvas | Vùng | Giây | FPS | p95 ms | Lệnh vẽ | Tam giác | Texture | Heap JS MB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1100 × 650 / 784 × 528 | F01 | 30,068 | 3,33 | 594,5 | 10 | 19.844 | 15 | 5,94 |
+| Như trên | K10 | 30,110 | 2,66 | 599,7 | 11 | 21.610 | 11 | 8,02 |
+| Như trên | A1P | 30,572 | 1,60 | 1399,9 | 14 | 101.268 | 12 | 6,97 |
+| 390 × 844 / 390 × 430 | F01 | 30,066 | 5,59 | 436,1 | 17 | 11.202 | 13 | 5,92 |
+| Như trên | K10 | 30,018 | 6,43 | 281,0 | 11 | 10.426 | 9 | 6,19 |
+| Như trên | A1P | 30,123 | 2,72 | 920,8 | 12 | 91.082 | 10 | 7,31 |
+
+- Tải đầu đến lúc tìm thấy canvas lần lượt 3.072 và 2.129 ms. Sau đó mỗi cấu hình thử thêm 10 vòng K10 → F01. Trung vị mở K10 và F01 trên cửa sổ rộng lần lượt 1.405 và 1.648 ms. Trên cửa sổ hẹp là 1.145 và 1.473,5 ms.
+- Cùng hướng khởi tạo, mỗi lần trở lại K10 và F01 ghi 5 bộ hình học. Texture lần lượt 9 và 15 trên cửa sổ rộng, 7 và 13 trên cửa sổ hẹp, không tăng qua 10 vòng. Heap JS ở K10 trên cửa sổ rộng tăng từ 8,11 lên 14,93 MB từ vòng đầu tới cuối. Không ép thu gom rác. Cần chạy lâu hơn và đo VRAM trước khi kết luận về rò bộ nhớ.
+- [Lượt thử riêng](evidence/release/release.json) ghi thời gian chờ hai khung khi đứng yên, định tâm trước cửa đóng và đổi bước đoàn tàu. Web rộng lần lượt 28, 1.189, 1.437 ms. HTML hẹp ngoại tuyến lần lượt 24, 721, 1.473 ms. Esc từ bản đồ sau khi thiếu mô-đun tới lúc trả tiêu điểm cho Mk.II mất 74 ms. Đây là các mẫu đơn. Cảnh tĩnh chỉ vẽ lại theo sự kiện.
+- A1P có nhiều lá, là cảnh chậm nhất. Dùng mức Tiết kiệm hoặc atlas 2D khi cần. Chưa có cơ sở chốt cấu hình đích hoặc tuyên bố 24 FPS tương tác. Tốc độ phim là tốc độ phát sau kết xuất.
+
+### I12 · Kiểm thử và quyết định bàn giao
+
+| Kiểm tra | Kết quả |
+|---|---|
+| `npm test`, `npm run audit:interior` | 38/38 đạt, giữ 36 bài cũ, thêm đường máy và kiểm tra kính cùng tuyến ngược. Dữ liệu I1 và 10 tình huống S01–S10 khớp |
+| `npm run check` | Bản dựng web, [9 góc C10](evidence/release/mkii.json) lệch 0 pixel, điều khiển desktop và hành trình cảm ứng. Không thay ngưỡng, phim nền, camera hoặc ảnh chuẩn |
+| `npm run offline`, `test:offline`, `test:interior`, `test:walk` | Năm tổ hợp LOD và góc, atlas 1.366/390 px, 10 lượt mở lại, khóa, tuyến, S08, quyền, camera robot, hàng hóa, phím Esc, đọc trạng thái và trả điều khiển cho Mk.II |
+| `npm run test:release` | Dựng Vite trong thư mục sạch, phục vụ HTTP cục bộ và mở HTML độc lập khi ngắt mạng. Thử kéo chuột, W, giữ nút bằng cảm ứng mô phỏng, giảm chuyển động, đổi đèn, PNG xám 784 × 528 và 390 × 430. Địa chỉ sai giữ vị trí, mất WebGL quay lại atlas và mở lại được. Chặn tải mô-đun 3D vẫn dùng được atlas và trở về Mk.II |
+| `interior:proof`, `interior:assets`, `interior:film` và kiểm tra gói | 48 ảnh khảo sát, 24 ảnh so, 6 GLB và [MP4](evidence/release/video.json) 960 × 540, 24 fps, 90 giây, 2.160 khung giải mã. ZIP kèm hướng dẫn, tài sản, thông báo MIT của Three.js và ghi công Lee Perry-Smith CC BY 3.0 cho Mk.II. Đọc lại ZIP và kiểm tra tệp |
+
+Đợt hồi quy tích hợp bắt đầu trước khi chỉnh vị trí biển ca. Sau chỉnh sửa đã dựng lại web và HTML, kiểm tra 38 bài Node, kiểm thử bàn giao, xuất lại GLB và đoạn C01. Không thay hành vi mô phỏng. Vite còn cảnh báo gói chính trên 500 kB.
+
+**Quyết định** cho phép bàn giao bản thử. Chưa duyệt phát hành rộng. `npm ci --offline` gặp `ENOTCACHED` ở Vite 7.3.1. Thư mục sạch được dựng lại từ nguồn với bộ phụ thuộc đã có, bỏ cache Vite và chạy `npm ls --all`. Chưa xác minh tải phụ thuộc mới từ registry, máy sạch vật lý, mạng triển khai thật, Safari/Firefox, GPU đích hoặc cảm ứng thật. Cần cài mới từ lockfile, đo lại trên máy độc lập và đọc thử biển trước khi đóng các mục này.
+
+**Các vấn đề tiếp tục theo dõi**. Q01–Q07 vẫn mở về công suất, kết cấu, đường xuyên vỏ, thoát hiểm, sinh tồn và vận tải. Q08 đã có số đo phần mềm, còn thiếu thử dài hạn trên GPU và độ rung ở chi tiết sát mắt. Q09 dùng màn cảm biến mô phỏng và cảnh cắt riêng, chưa xác nhận hướng nhìn từ cửa sổ. Q10 đạt các ca chuyển ngữ cảnh đã thử, chưa kiểm tra đồng thời mất thiết bị và thay đổi trạng thái trong mọi bước của phim. Khi gặp lỗi chặn, dùng [cách quay về I10](RELEASE.md#khi-gặp-sự-cố).
+
 ## Nhật ký 3D I4–I10 · 24/12/2026
 
-Đầu vào [ac88659](https://github.com/haiaquamarine/T-HUni_station/commit/ac886590fd8cce87f42481463db846f1a1749c4c), nhánh `feature/thuni-mkiii-interior`. Xem [cách dùng và ảnh tham chiếu](WALK.md), [phép đo gốc](evidence/walk/metrics.json), [kiểm thử hình học](../../tests/walk.test.js) và [thử trên trình duyệt](../../tests/integration/walk.js). Mốc này dựng mẫu theo khu, giữ atlas và trình xem ban đầu. Chưa triển khai I11–I12.
+Đầu vào [ac88659](https://github.com/haiaquamarine/T-HUni_station/commit/ac886590fd8cce87f42481463db846f1a1749c4c), nhánh `feature/thuni-mkiii-interior`. Xem [cách dùng và ảnh tham chiếu](WALK.md), [phép đo gốc](evidence/walk/metrics.json), [kiểm thử hình học](../../tests/walk.test.js) và [thử trên trình duyệt](../../tests/integration/walk.js). Mốc này dựng mẫu theo khu, giữ atlas và trình xem ban đầu. Tại mốc I4–I10 chưa triển khai I11–I12.
 
 ### Kết quả
 

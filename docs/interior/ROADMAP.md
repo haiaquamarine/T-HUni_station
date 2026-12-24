@@ -2,7 +2,7 @@
 
 [Hồ sơ I0](README.md) · [Đầu việc chưa giải quyết](REVIEW.md) · [Kiểm thử Mk.II](../TESTING.md)
 
-**Ngày 24/12/2026.** Đã có [atlas 2D](IMPLEMENTATION.md) và [mẫu vận hành 3D I4–I10](WALK.md). Dấu chọn biểu thị phạm vi nguyên mẫu được kiểm tra theo các tiêu chí bên dưới. Phần thử nghiệm bổ sung và giới hạn hình học được theo dõi riêng ở [nhật ký](REVIEW.md). Chưa thực hiện I11–I12.
+**Ngày 24/12/2026.** Đã có [atlas 2D](IMPLEMENTATION.md) và [mẫu vận hành 3D I4–I10](WALK.md). Dấu chọn biểu thị phạm vi nguyên mẫu được kiểm tra theo các tiêu chí bên dưới. Phần thử nghiệm bổ sung và giới hạn hình học được theo dõi riêng ở [nhật ký](REVIEW.md). Có [bản thử I11–I12](RELEASE.md). Các mục còn mở chưa được tính là đạt trên thiết bị đích.
 
 ## Thứ tự và phạm vi
 
@@ -19,8 +19,8 @@
 | [x] I8 | I5 và I7 | Chỉ huy, dự phòng, đầu mũi và điều hành |
 | [x] I9 | I8 | Hậu cần, xưởng, nguồn, két, vùng đẩy và robot |
 | [x] I10 | I6–I9 | Cư dân, vận hành, sự cố và các lớp mặt cắt |
-| [ ] I11 | I10 | Mỹ thuật, phim riêng, tối ưu và xuất thử |
-| [ ] I12 | I11 | Kiểm thử tổng thể, hướng dẫn, đóng gói và nghiệm thu |
+| [x] I11 | I10 | Ba kiểu sáng, phim thử 90 giây, sáu GLB, số đo trên SwiftShader |
+| [x] I12 | I11 | Kiểm thử và [bàn giao bản thử](RELEASE.md). Cổng phát hành rộng vẫn mở |
 
 ### Checklist mẫu 3D I4–I10
 
@@ -32,7 +32,16 @@
 - [x] I9 · Mô-đun kho bến và máy, tủ nguồn, đường cấp/hồi, giám sát hai mạn. Đọc một chiều cụm đẩy, kiểm tra khách không vào vùng V.
 - [x] I10 · Một lượt dùng chung. Ca, người đại diện, lô hàng, hàng chờ, sự cố S01–S10 và mặt cắt không đổi cửa. Thử chuyển vùng 10 lần. [Đo trên Chromium](evidence/walk/metrics.json).
 - [ ] Chưa xác minh đoạn xuyên vỏ, toàn bộ hành lang, va chạm chi tiết, luồng đông người, ngân sách kỹ thuật hoặc GPU đích. Theo dõi Q01–Q10 và giới hạn mẫu 3D trong REVIEW.
-- [ ] I11–I12 · Chưa bắt đầu.
+
+### Checklist hình ảnh và bàn giao
+
+- [x] I11 · [Sáu góc đối chiếu](evidence/release/lighting.webp) dưới ba kiểu sáng và ảnh xám. [Mốc đặt máy](evidence/release/manifest.json), [mẫu 390 px](evidence/release/phone.webp), biển hướng ±X và kiểm thử hai chiều K10 ↔ K04.
+- [x] I11 · Phim riêng 24 fps, 2.160 khung. Kiểm tra đường máy theo từng khung, [đầu và cuối 16 đoạn](evidence/release/cuts.webp), mức đổi sáng ở cảnh đứng yên và [tệp giải mã](evidence/release/decoded.json). Sáu GLB được nhập lại, có ảnh xem riêng.
+- [x] I11 · [Đo ba lượt từ 30 giây và mười vòng K10 → F01 trên mỗi cấu hình](evidence/release/performance.json). Máy ảo dùng CPU chung. Chưa suy ra mục tiêu FPS cho GPU.
+- [x] I12 · Web cục bộ, tệp mở khi ngắt mạng, chuột, phím, cảm ứng mô phỏng, giảm chuyển động, mã lỗi, chặn tải 3D, mất WebGL và mở lại. [Kết quả](evidence/release/release.json).
+- [x] I12 · [Hồi quy Mk.II](evidence/release/mkii.json), atlas 2D, tuyến 3D và khôi phục điều khiển. Hướng dẫn, đường dẫn xuất riêng, ghi công, kiểm tra ZIP và cách quay lui.
+- [ ] I12 · Cài mới chỉ từ lockfile trên máy sạch có mạng. Thư mục dựng sạch dùng lại các gói đã cài do cache ngoại tuyến thiếu Vite.
+- [ ] I12 · Điện thoại và GPU thật, độ dễ đọc dòng phụ, kiểm tra bộ nhớ dài hạn, thẩm định mỹ thuật và các câu hỏi kỹ thuật trong [REVIEW](REVIEW.md). Chưa phát hành đại trà hoặc gộp nhánh.
 
 ### Checklist riêng cho phần 2D đã thực hiện
 
@@ -147,4 +156,4 @@ Không ước tính số tuần khi chưa có số người thực hiện, thi�
 3. Ghi ngày, commit đầu vào, kết quả, phương pháp, máy thử, vấn đề mới và bằng chứng vào nhật ký. Nếu một cổng chưa đạt, nêu phần chưa đạt. Chỉ đánh dấu đúng phạm vi có bằng chứng.
 4. Dừng tại giai đoạn được giao. Câu lệnh mẫu cho lần sau như sau.
 
-> Tiếp tục xác minh các mục còn mở của I4–I10 theo WALK.md và REVIEW.md. Giữ nguyên Mk.II và atlas 2D. Chỉ chuyển sang I11 hoặc I12 khi có yêu cầu.
+> Tiếp tục xác minh các mục còn mở trong REVIEW.md và RELEASE.md trên thiết bị đích. Giữ nguyên chuẩn Mk.II, atlas 2D và nội thất 3D. Không tự gộp nhánh.

@@ -44,3 +44,4 @@ footer{border-top:1px solid var(--line);background:#0f2231}footer b{color:var(--
  #pad{left:8px;bottom:8px;grid-template-columns:repeat(3,38px)}#pad button{height:38px;min-height:38px}
  footer{grid-row:3;font-size:12px}aside{border:none;overflow:visible}
 }
+#gray[aria-pressed=true]{background:var(--mint);color:#0c2831}

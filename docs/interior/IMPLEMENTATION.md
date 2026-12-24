@@ -2,7 +2,7 @@
 
 [Hồ sơ thiết kế](README.md) · [Checklist](ROADMAP.md) · [Vấn đề mở](REVIEW.md) · [Số đo](evidence/audit.json) · [Các lượt thử](evidence/scenarios.json)
 
-**Bản 2D ngày 24/12/2026** trên `feature/thuni-mkiii-interior`, đầu vào [c9d4879](https://github.com/haiaquamarine/T-HUni_station/commit/c9d48792ac458585a360f2ca692154f6eb82a2dc). Phạm vi là bản đồ, dữ liệu và mô phỏng theo bước của I1–I10. Mốc sau bổ sung [chế độ 3D I4–I10](WALK.md) dùng chung trạng thái và dữ liệu. Tệp chỉ có atlas 2D vẫn chạy độc lập. I11–I12 chưa bắt đầu.
+**Bản 2D ngày 24/12/2026** trên `feature/thuni-mkiii-interior`, đầu vào [c9d4879](https://github.com/haiaquamarine/T-HUni_station/commit/c9d48792ac458585a360f2ca692154f6eb82a2dc). Phạm vi là bản đồ, dữ liệu và mô phỏng theo bước của I1–I10. Mốc sau bổ sung [chế độ 3D I4–I10](WALK.md) dùng chung trạng thái và dữ liệu. Tệp chỉ có atlas 2D vẫn chạy độc lập. Xem tiếp [hình ảnh và gói I11–I12](RELEASE.md).
 
 ## Mở và dùng thử
 

@@ -143,6 +143,11 @@ function control(k,site,s){
     const half=bridge?3:2.085
     soft(edge,0,.53,z,half*2-.4,.92,bridge?2.78:2.06)
     soft(ink,0,1.07,z,half*2,.21,bridge?3:2.29)
+    if(bridge){
+      const shift=Math.floor(s.seconds/28800)%3
+      for(const dir of [-1,1])person(k,dir*2.22,-.78,(dir>0)===Boolean(shift%2)?amber:ice)
+      k.sign('C01    /    CA 0'+(shift+1),'BÀN ĐIỀU HÀNH',0,.62,2.91,2.15,.57)
+    }
     for(const r of [.58,1.25,2.12])ring(ice,0,1.19,z,r,r*.76,.16,-Math.PI/2)
     for(let i=-6;i<=6;i++)lamp(green,i*.245,1.205,z,.09,.03,.09)
     for(const dir of [-1,1])pipe(amber,dir*(half+.06),1.14,z,.059,bridge?3:2.5,.059,Math.PI/2)
@@ -171,6 +176,14 @@ function ward(k,site){
 
 function greenhouse(k,site,s){
   const {box,soft,lamp,orb,pipe,solid,sign}=k
+  if(site.b.id==='A1P'){
+    k.glass(2.22,1.86,-.8,20.6,3.7,1,0,-Math.PI/2)
+    for(let i=0;i<=4;i++)box(edge,2.22,1.86,9.55-i*5.18,.09,3.72,.09)
+    for(const y of [.16,1.03,3.56])box(panel,2.22,y,-.8,.1,.064,20.72)
+    for(let i=0;i<64;i++)lamp(ice,2.21,1.15,9.4-i*.32,.014,.023,.18)
+    sign('A1P   /   02','QUAN SÁT',2.16,2.32,4.78,1.4,.43,green,-Math.PI/2)
+    solid(2.22,-.8,.1,20.72)
+  }
   for(const dir of [-1,1])for(let row=0;row<4;row++){
     const x=dir*3.4,z=7-row*5.2
     for(const j of [-1,1])for(const t of [-1,1])

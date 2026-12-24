@@ -5,6 +5,7 @@ import {locations,levels} from '../src/interior/layout.js'
 import {initial,demonstrate,traffic} from '../src/interior/world.js'
 import {landing,lobby,home,location,move,clear,confirmLock,gates,journey,addSolid} from '../src/interior/walk/spatial.js'
 import {dock,station,shell} from '../src/interior/walk/structure.js'
+import {sample,track,fps} from '../src/interior/film/track.js'
 import {furnish} from '../src/interior/walk/details.js'
 
 const blocks=locations(readFileSync('docs/interior/LOCATIONS.csv','utf8'))
@@ -107,4 +108,45 @@ test('I7–I10 · data isolation, robot access and model origin for all sectors'
     assert.ok(location(blocks,code==='S04'?home:'A2M-L01','crew',demo.s).error)
   }
   assert.deepEqual(s,before)
+})
+
+test('I11 · every camera sample clears the sector, locks and handrails',()=>{
+  assert.equal(fps,24)
+  assert.equal(track.at(-1).end,2160)
+  assert.throws(()=>sample(2160),RangeError)
+  assert.throws(()=>sample(-1),RangeError)
+  let site,previous,last
+  for(let i=0;i<2160;i++){
+    const {cut,eye,aim}=sample(i)
+    if(!eye||cut.id==='07')continue
+    if(cut!==previous){
+      site=sector(cut.id,{...initial(),lock:cut.lock,inside:cut.lock>=2?1:0,seconds:cut.seconds})
+      previous=cut;last=null
+    }
+    const [x,y,z]=eye
+    assert.ok(clear(site,x,z,.25),cut.id+' '+i)
+    assert.ok(y>1&&y<site.ceiling-.25)
+    assert.ok(Math.hypot(...aim.map((v,j)=>v-eye[j]))>1)
+    if(last)assert.ok(Math.hypot(...last.map((v,j)=>v-eye[j]))<.16,'jump '+i)
+    if(site.lock){
+      const {outer,inner}=gates({...initial(),lock:cut.lock})
+      assert.ok(!(outer&&inner))
+      assert.ok(Math.abs(z)>.25||outer)
+      assert.ok(Math.abs(z+8)>.25||inner)
+    }
+    last=eye
+  }
+})
+
+test('I11 · camera dolly stays on the public side of the A1P glass, both rail directions work',()=>{
+  const garden=sector('A1P-L01')
+  const pos={x:0,y:1.62,z:5}
+  move(garden,pos,4,0,0)
+  assert.ok(pos.x>1.7&&pos.x<1.9)
+  for(const [a,b] of [['K10','K04'],['K04','K10']]){
+    const j=journey(blocks,a+'-L02',b+'-L02','resident',initial())
+    assert.equal(j.error,undefined)
+    assert.equal(j.waypoints.length,7)
+    assert.ok(j.waypoints[0].startsWith(a)&&j.waypoints.at(-1).startsWith(b))
+  }
 })
