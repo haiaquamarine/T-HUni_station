@@ -1,5 +1,7 @@
 # T-HUni Mk.IV · Space City
 
+**[Hướng dẫn sử dụng toàn bộ Mk.IV](HUONG_DAN_SU_DUNG.md)** · Mở S16, tham quan phố trong 5 phút, thử đi tàu, giao hàng và đọc sổ 30 năm.
+
 **S1–S16 · 24/12/2026 · Nhánh `feature/thuni-mkiv-space-city`**
 
 Mục tiêu của Mk.IV là để người xem theo chân một cư dân qua một ngày bình thường, rồi kiểm tra thành phố sẽ thay đổi thế nào sau nhiều năm du hành. Hai câu hỏi cần hai loại bằng chứng. Một chuyến đi từ nhà đến trường phải xem được ở tầm người. Khả năng duy trì trường học, bếp ăn và nguồn nước qua nhiều năm cần số liệu theo thời gian.
