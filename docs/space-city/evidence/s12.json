@@ -1,0 +1,3102 @@
+{
+  "version": 1,
+  "seed": 42,
+  "structure": {
+    "ring": {
+      "radius": 320,
+      "outer": 328,
+      "width": 120,
+      "rpm": 1.25,
+      "massKg": 200000000,
+      "rampSec": 7200
+    },
+    "shipKg": 100000000000000,
+    "zones": [
+      {
+        "id": "H1P",
+        "marginM": 957,
+        "conflicts": []
+      },
+      {
+        "id": "H1M",
+        "marginM": 957,
+        "conflicts": []
+      },
+      {
+        "id": "H2P",
+        "marginM": 1201,
+        "conflicts": []
+      },
+      {
+        "id": "H2M",
+        "marginM": 1201,
+        "conflicts": []
+      },
+      {
+        "id": "H3P",
+        "marginM": 1368,
+        "conflicts": []
+      },
+      {
+        "id": "H3M",
+        "marginM": 1368,
+        "conflicts": []
+      },
+      {
+        "id": "H4P",
+        "marginM": 1510,
+        "conflicts": []
+      },
+      {
+        "id": "H4M",
+        "marginM": 1510,
+        "conflicts": []
+      },
+      {
+        "id": "H5P",
+        "marginM": 1616,
+        "conflicts": []
+      },
+      {
+        "id": "H5M",
+        "marginM": 1616,
+        "conflicts": []
+      },
+      {
+        "id": "H6P",
+        "marginM": 1679,
+        "conflicts": []
+      },
+      {
+        "id": "H6M",
+        "marginM": 1679,
+        "conflicts": []
+      }
+    ],
+    "states": [
+      {
+        "state": "nominal",
+        "deckP": 5.4831135562,
+        "deckM": 5.4831135562,
+        "headP": 5.4488440964,
+        "coriolisP": 0.2617993878,
+        "radialN": 1096622711.2,
+        "pairJ": 350919267590,
+        "pairAngularMomentum": 0,
+        "torqueNmEach": 0,
+        "tangential": 0
+      },
+      {
+        "state": "spin-up",
+        "deckP": 1.370778389,
+        "deckM": 1.370778389,
+        "headP": 1.3622110241,
+        "coriolisP": 0.1308996939,
+        "radialN": 274155677.81,
+        "pairJ": 87729816899,
+        "pairAngularMomentum": 0,
+        "torqueNmEach": 372336907.09,
+        "tangential": 0.0058177641733
+      },
+      {
+        "state": "imbalance",
+        "deckP": 5.4831135562,
+        "deckM": 1.370778389,
+        "headP": 5.4488440964,
+        "coriolisP": 0.2617993878,
+        "radialN": 1096622711.2,
+        "pairJ": 219324542250,
+        "pairAngularMomentum": 1340412865500,
+        "torqueNmEach": 0,
+        "tangential": 0
+      },
+      {
+        "state": "coast",
+        "deckP": 5.4831135562,
+        "deckM": 5.4831135562,
+        "headP": 5.4488440964,
+        "coriolisP": 0.2617993878,
+        "radialN": 1096622711.2,
+        "pairJ": 350919267590,
+        "pairAngularMomentum": 0,
+        "torqueNmEach": 0,
+        "tangential": 0
+      },
+      {
+        "state": "stop",
+        "deckP": 0,
+        "deckM": 0,
+        "headP": 0,
+        "coriolisP": 0,
+        "radialN": 0,
+        "pairJ": 0,
+        "pairAngularMomentum": 0,
+        "torqueNmEach": 0,
+        "tangential": 0
+      }
+    ]
+  },
+  "districts": [
+    {
+      "id": "H1P",
+      "name": "Tín hiệu",
+      "color": 7457535,
+      "focus": "Liên lạc",
+      "station": "K02",
+      "direction": 1
+    },
+    {
+      "id": "H1M",
+      "name": "Tín hiệu",
+      "color": 7457535,
+      "focus": "Liên lạc",
+      "station": "K02",
+      "direction": -1
+    },
+    {
+      "id": "H2P",
+      "name": "Đồng Tâm",
+      "color": 16750940,
+      "focus": "Chế tạo",
+      "station": "K03",
+      "direction": 1
+    },
+    {
+      "id": "H2M",
+      "name": "Đồng Tâm",
+      "color": 16750940,
+      "focus": "Chế tạo",
+      "station": "K03",
+      "direction": -1
+    },
+    {
+      "id": "H3P",
+      "name": "Thiên Hà",
+      "color": 5367505,
+      "focus": "Học tập",
+      "station": "K04",
+      "direction": 1
+    },
+    {
+      "id": "H3M",
+      "name": "Thiên Hà",
+      "color": 5367505,
+      "focus": "Học tập",
+      "station": "K04",
+      "direction": -1
+    },
+    {
+      "id": "H4P",
+      "name": "An Nhiên",
+      "color": 13937663,
+      "focus": "Phục hồi",
+      "station": "K05",
+      "direction": 1
+    },
+    {
+      "id": "H4M",
+      "name": "An Nhiên",
+      "color": 13937663,
+      "focus": "Phục hồi",
+      "station": "K05",
+      "direction": -1
+    },
+    {
+      "id": "H5P",
+      "name": "Mầm Xanh",
+      "color": 12576885,
+      "focus": "Ẩm thực",
+      "station": "K06",
+      "direction": 1
+    },
+    {
+      "id": "H5M",
+      "name": "Mầm Xanh",
+      "color": 12576885,
+      "focus": "Ẩm thực",
+      "station": "K06",
+      "direction": -1
+    },
+    {
+      "id": "H6P",
+      "name": "Hải Đăng",
+      "color": 16764264,
+      "focus": "Điều phối",
+      "station": "K07",
+      "direction": 1
+    },
+    {
+      "id": "H6M",
+      "name": "Hải Đăng",
+      "color": 16764264,
+      "focus": "Điều phối",
+      "station": "K07",
+      "direction": -1
+    }
+  ],
+  "districtExample": {
+    "gross": 241274,
+    "reserved": 96510,
+    "remaining": 85126,
+    "pools": [
+      {
+        "id": "single",
+        "name": "Căn cá nhân",
+        "level": "02",
+        "net": 12000,
+        "cap": 400,
+        "open": 0,
+        "close": 1440,
+        "slot": 1440,
+        "unit": "giường",
+        "side": -1,
+        "z": 42,
+        "address": "H3P/V/single",
+        "legacy": "H3P-L02",
+        "gross": 15000,
+        "daily": 400,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/single"
+      },
+      {
+        "id": "family",
+        "name": "Căn gia đình",
+        "level": "03",
+        "net": 21000,
+        "cap": 600,
+        "open": 0,
+        "close": 1440,
+        "slot": 1440,
+        "unit": "giường",
+        "side": 1,
+        "z": 42,
+        "address": "H3P/V/family",
+        "legacy": "H3P-L03",
+        "gross": 26250,
+        "daily": 600,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/family"
+      },
+      {
+        "id": "nursery",
+        "name": "Nhà trẻ",
+        "level": "06",
+        "net": 520,
+        "cap": 32,
+        "open": 420,
+        "close": 1020,
+        "slot": 600,
+        "unit": "chỗ",
+        "side": -1,
+        "z": 30,
+        "address": "H3P/V/nursery",
+        "legacy": "H3P-L06",
+        "gross": 650,
+        "daily": 32,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/nursery"
+      },
+      {
+        "id": "school",
+        "name": "Học viện",
+        "level": "06",
+        "net": 1500,
+        "cap": 144,
+        "open": 420,
+        "close": 1020,
+        "slot": 600,
+        "unit": "ghế",
+        "side": 1,
+        "z": 30,
+        "address": "H3P/V/school",
+        "legacy": "H3P-L06",
+        "gross": 1875,
+        "daily": 144,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/school"
+      },
+      {
+        "id": "market",
+        "name": "Chợ quỹ đạo",
+        "level": "01",
+        "net": 880,
+        "cap": 32,
+        "open": 360,
+        "close": 1320,
+        "slot": 15,
+        "unit": "lượt",
+        "side": -1,
+        "z": 18,
+        "address": "H3P/V/market",
+        "legacy": "H3P-L01",
+        "gross": 1100,
+        "daily": 2048,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/market"
+      },
+      {
+        "id": "dining",
+        "name": "Nhà ăn",
+        "level": "07",
+        "net": 1300,
+        "cap": 250,
+        "open": 360,
+        "close": 1320,
+        "slot": 30,
+        "unit": "ghế",
+        "side": 1,
+        "z": 18,
+        "address": "H3P/V/dining",
+        "legacy": "H3P-L07",
+        "gross": 1625,
+        "daily": 8000,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/dining"
+      },
+      {
+        "id": "kitchen",
+        "name": "Bếp trung tâm",
+        "level": "07",
+        "net": 640,
+        "cap": 250,
+        "open": 300,
+        "close": 1320,
+        "slot": 30,
+        "unit": "suất",
+        "side": -1,
+        "z": 6,
+        "address": "H3P/V/kitchen",
+        "legacy": "H3P-L07",
+        "gross": 800,
+        "daily": 8500,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/kitchen"
+      },
+      {
+        "id": "repair",
+        "name": "Xưởng sửa",
+        "level": "01",
+        "net": 380,
+        "cap": 6,
+        "open": 480,
+        "close": 1080,
+        "slot": 60,
+        "unit": "bàn",
+        "side": 1,
+        "z": 6,
+        "address": "H3P/V/repair",
+        "legacy": "H3P-L01",
+        "gross": 475,
+        "daily": 60,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/repair"
+      },
+      {
+        "id": "clinic",
+        "name": "Phòng khám",
+        "level": "08",
+        "net": 360,
+        "cap": 4,
+        "open": 360,
+        "close": 1320,
+        "slot": 30,
+        "unit": "theo dõi",
+        "side": -1,
+        "z": -6,
+        "address": "H3P/V/clinic",
+        "legacy": "H3P-L08",
+        "gross": 450,
+        "daily": 128,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/clinic"
+      },
+      {
+        "id": "counsel",
+        "name": "Tư vấn",
+        "level": "08",
+        "net": 160,
+        "cap": 2,
+        "open": 480,
+        "close": 1080,
+        "slot": 30,
+        "unit": "phòng",
+        "side": 1,
+        "z": -6,
+        "address": "H3P/V/counsel",
+        "legacy": "H3P-L08",
+        "gross": 200,
+        "daily": 40,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/counsel"
+      },
+      {
+        "id": "admin",
+        "name": "Hành chính",
+        "level": "01",
+        "net": 240,
+        "cap": 8,
+        "open": 480,
+        "close": 1020,
+        "slot": 15,
+        "unit": "quầy",
+        "side": -1,
+        "z": -18,
+        "address": "H3P/V/admin",
+        "legacy": "H3P-L01",
+        "gross": 300,
+        "daily": 288,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/admin"
+      },
+      {
+        "id": "library",
+        "name": "Thư viện",
+        "level": "06",
+        "net": 610,
+        "cap": 64,
+        "open": 420,
+        "close": 1320,
+        "slot": 60,
+        "unit": "ghế",
+        "side": 1,
+        "z": -18,
+        "address": "H3P/V/library",
+        "legacy": "H3P-L06",
+        "gross": 763,
+        "daily": 960,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/library"
+      },
+      {
+        "id": "gym",
+        "name": "Nhà thể thao",
+        "level": "07",
+        "net": 1020,
+        "cap": 48,
+        "open": 300,
+        "close": 1380,
+        "slot": 60,
+        "unit": "chỗ",
+        "side": -1,
+        "z": -30,
+        "address": "H3P/V/gym",
+        "legacy": "H3P-L07",
+        "gross": 1275,
+        "daily": 864,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/gym"
+      },
+      {
+        "id": "stage",
+        "name": "Nhà hát",
+        "level": "07",
+        "net": 900,
+        "cap": 120,
+        "open": 540,
+        "close": 1320,
+        "slot": 90,
+        "unit": "ghế",
+        "side": 1,
+        "z": -30,
+        "address": "H3P/V/stage",
+        "legacy": "H3P-L07",
+        "gross": 1125,
+        "daily": 960,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/stage"
+      },
+      {
+        "id": "intake",
+        "name": "Tiếp nhận y tế",
+        "level": "08",
+        "net": 200,
+        "cap": 8,
+        "open": 0,
+        "close": 1440,
+        "slot": 15,
+        "unit": "lượt",
+        "side": -1,
+        "z": -42,
+        "address": "H3P/V/intake",
+        "legacy": "H3P-L08",
+        "gross": 250,
+        "daily": 768,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/intake"
+      },
+      {
+        "id": "depot",
+        "name": "Kho giao nhận",
+        "level": "00",
+        "net": 1200,
+        "cap": 10,
+        "open": 0,
+        "close": 1440,
+        "slot": 30,
+        "unit": "kiện",
+        "side": 1,
+        "z": -42,
+        "address": "H3P/V/depot",
+        "legacy": "H3P-L00",
+        "gross": 1500,
+        "daily": 480,
+        "people": "K04/AB",
+        "goods": "H3P-L00/G",
+        "maintenance": "H3P/T/depot"
+      }
+    ]
+  },
+  "shared": [
+    [
+      "H70",
+      "04",
+      "Điều trị",
+      40,
+      2400,
+      1440
+    ],
+    [
+      "H71",
+      "04",
+      "Giảng đường",
+      300,
+      1800,
+      120
+    ],
+    [
+      "H73",
+      "02",
+      "Thư viện ảnh",
+      120,
+      1200,
+      60
+    ]
+  ],
+  "doors": [
+    {
+      "id": "single",
+      "x": -9,
+      "z": 42,
+      "staffOnly": false
+    },
+    {
+      "id": "family",
+      "x": 9,
+      "z": 42,
+      "staffOnly": false
+    },
+    {
+      "id": "nursery",
+      "x": -9,
+      "z": 30,
+      "staffOnly": false
+    },
+    {
+      "id": "school",
+      "x": 9,
+      "z": 30,
+      "staffOnly": false
+    },
+    {
+      "id": "market",
+      "x": -9,
+      "z": 18,
+      "staffOnly": false
+    },
+    {
+      "id": "dining",
+      "x": 9,
+      "z": 18,
+      "staffOnly": false
+    },
+    {
+      "id": "kitchen",
+      "x": -9,
+      "z": 6,
+      "staffOnly": true
+    },
+    {
+      "id": "repair",
+      "x": 9,
+      "z": 6,
+      "staffOnly": false
+    },
+    {
+      "id": "clinic",
+      "x": -9,
+      "z": -6,
+      "staffOnly": false
+    },
+    {
+      "id": "counsel",
+      "x": 9,
+      "z": -6,
+      "staffOnly": false
+    },
+    {
+      "id": "admin",
+      "x": -9,
+      "z": -18,
+      "staffOnly": false
+    },
+    {
+      "id": "library",
+      "x": 9,
+      "z": -18,
+      "staffOnly": false
+    },
+    {
+      "id": "gym",
+      "x": -9,
+      "z": -30,
+      "staffOnly": false
+    },
+    {
+      "id": "stage",
+      "x": 9,
+      "z": -30,
+      "staffOnly": false
+    },
+    {
+      "id": "intake",
+      "x": -9,
+      "z": -42,
+      "staffOnly": false
+    },
+    {
+      "id": "depot",
+      "x": 9,
+      "z": -42,
+      "staffOnly": true
+    }
+  ],
+  "schools": [
+    {
+      "d": "H1P",
+      "local": {
+        "provider": "H1P",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H1M",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H1M",
+      "local": {
+        "provider": "H1M",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H1P",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H2P",
+      "local": {
+        "provider": "H2P",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H2M",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H2M",
+      "local": {
+        "provider": "H2M",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H2P",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H3P",
+      "local": {
+        "provider": "H3P",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H3M",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H3M",
+      "local": {
+        "provider": "H3M",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H3P",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H4P",
+      "local": {
+        "provider": "H4P",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H4M",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H4M",
+      "local": {
+        "provider": "H4M",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H4P",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H5P",
+      "local": {
+        "provider": "H5P",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H5M",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H5M",
+      "local": {
+        "provider": "H5M",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H5P",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H6P",
+      "local": {
+        "provider": "H6P",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H6M",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    },
+    {
+      "d": "H6M",
+      "local": {
+        "provider": "H6M",
+        "seconds": 164,
+        "changes": 0,
+        "spare": 4
+      },
+      "relocated": {
+        "provider": "H6P",
+        "seconds": 1064,
+        "changes": 1,
+        "spare": 4
+      }
+    }
+  ],
+  "interDistrict": [
+    [
+      "H1P",
+      1271,
+      1091,
+      1719
+    ],
+    [
+      "H1M",
+      1451,
+      1271,
+      1899
+    ],
+    [
+      "H2P",
+      1091,
+      911,
+      1539
+    ],
+    [
+      "H2M",
+      1271,
+      1091,
+      1719
+    ],
+    [
+      "H3P",
+      911,
+      671,
+      1359
+    ],
+    [
+      "H3M",
+      1091,
+      971,
+      1539
+    ],
+    [
+      "H4P",
+      671,
+      911,
+      1179
+    ],
+    [
+      "H4M",
+      971,
+      1091,
+      1359
+    ],
+    [
+      "H5P",
+      911,
+      1091,
+      999
+    ],
+    [
+      "H5M",
+      1091,
+      1271,
+      1179
+    ],
+    [
+      "H6P",
+      1091,
+      1271,
+      759
+    ],
+    [
+      "H6M",
+      1271,
+      1451,
+      1059
+    ]
+  ],
+  "runs": [
+    {
+      "demand": {
+        "n": 9600,
+        "housed": 9600,
+        "waiting": 0,
+        "local": 800,
+        "missingPerDistrict": {
+          "beds": 0,
+          "school": 0,
+          "nursery": 0,
+          "lunch": 0
+        }
+      },
+      "day": [
+        {
+          "hour": 0,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 1,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 2,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 3,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 4,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 5,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 6,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "travelling"
+          ],
+          "total": 9600,
+          "travelling": 864,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 7,
+          "family": [
+            "school",
+            "gate",
+            "family",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 8,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 9,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 10,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 11,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 12,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 13,
+          "family": [
+            "school",
+            "work-school",
+            "dining",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 14,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 15,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 16,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 17,
+          "family": [
+            "travelling",
+            "travelling",
+            "work-intake",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 3264,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 18,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 19,
+          "family": [
+            "family",
+            "travelling",
+            "travelling",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 7104,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 20,
+          "family": [
+            "family",
+            "family",
+            "park",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 2220
+        },
+        {
+          "hour": 21,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "single"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 22,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 23,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 9600,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        }
+      ],
+      "closedAt7": {
+        "nursery": 264,
+        "gate": 1496,
+        "family": 2288,
+        "single": 3520,
+        "school": 1232,
+        "refuge": 800
+      }
+    },
+    {
+      "demand": {
+        "n": 12000,
+        "housed": 12000,
+        "waiting": 0,
+        "local": 1000,
+        "missingPerDistrict": {
+          "beds": 0,
+          "school": 0,
+          "nursery": 0,
+          "lunch": 0
+        }
+      },
+      "day": [
+        {
+          "hour": 0,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 1,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 2,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 3,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 4,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 5,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 6,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "travelling"
+          ],
+          "total": 12000,
+          "travelling": 1080,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 7,
+          "family": [
+            "school",
+            "gate",
+            "family",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 8,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 9,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 10,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 11,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 12,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 13,
+          "family": [
+            "school",
+            "work-school",
+            "dining",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 14,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 15,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 16,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 17,
+          "family": [
+            "travelling",
+            "travelling",
+            "work-intake",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 4080,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 18,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 19,
+          "family": [
+            "family",
+            "travelling",
+            "travelling",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 8880,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 20,
+          "family": [
+            "family",
+            "family",
+            "park",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 3216
+        },
+        {
+          "hour": 21,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "single"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 22,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        },
+        {
+          "hour": 23,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 12000,
+          "travelling": 0,
+          "unplaced": 0,
+          "queue": 0
+        }
+      ],
+      "closedAt7": {
+        "nursery": 330,
+        "gate": 1870,
+        "family": 2860,
+        "single": 4400,
+        "school": 1540,
+        "refuge": 1000
+      }
+    },
+    {
+      "demand": {
+        "n": 15000,
+        "housed": 12000,
+        "waiting": 3000,
+        "local": 1250,
+        "missingPerDistrict": {
+          "beds": 250,
+          "school": 31,
+          "nursery": 6,
+          "lunch": 250
+        }
+      },
+      "day": [
+        {
+          "hour": 0,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 1,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 2,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 3,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 4,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 5,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 6,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "travelling"
+          ],
+          "total": 15000,
+          "travelling": 1080,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 7,
+          "family": [
+            "school",
+            "gate",
+            "family",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 8,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 9,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 10,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 11,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 12,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 13,
+          "family": [
+            "school",
+            "work-school",
+            "dining",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 14,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 15,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 16,
+          "family": [
+            "school",
+            "work-school",
+            "work-intake",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 17,
+          "family": [
+            "travelling",
+            "travelling",
+            "work-intake",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 4080,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 18,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 19,
+          "family": [
+            "family",
+            "travelling",
+            "travelling",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 8880,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 20,
+          "family": [
+            "family",
+            "family",
+            "park",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 3216
+        },
+        {
+          "hour": 21,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "single"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 22,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        },
+        {
+          "hour": 23,
+          "family": [
+            "family",
+            "family",
+            "family",
+            "work-depot"
+          ],
+          "total": 15000,
+          "travelling": 0,
+          "unplaced": 3000,
+          "queue": 0
+        }
+      ],
+      "closedAt7": {
+        "nursery": 330,
+        "gate": 1870,
+        "family": 2860,
+        "single": 4400,
+        "school": 1540,
+        "unplaced": 3000,
+        "refuge": 1000
+      }
+    }
+  ],
+  "hall": [
+    {
+      "hour": "17:59",
+      "in": 0,
+      "out": 0,
+      "inside": 0
+    },
+    {
+      "hour": "18:00",
+      "in": 120,
+      "out": 0,
+      "inside": 120
+    },
+    {
+      "hour": "18:20",
+      "in": 120,
+      "out": 1,
+      "inside": 119
+    },
+    {
+      "hour": "19:30",
+      "in": 120,
+      "out": 120,
+      "inside": 0
+    }
+  ],
+  "waiting": [
+    121,
+    122,
+    123,
+    124,
+    125
+  ],
+  "aid": {
+    "legs": [
+      {
+        "from": "H4M",
+        "to": "K05",
+        "track": "B",
+        "kind": "Trục nâng",
+        "m": 2170
+      },
+      {
+        "from": "K05",
+        "to": "H70",
+        "track": "A",
+        "kind": "Trục nâng",
+        "m": 1430
+      }
+    ],
+    "metres": 3600,
+    "out": [
+      "H4M-L00"
+    ],
+    "into": [
+      "H70-L00"
+    ],
+    "rail": 0,
+    "railSeconds": 0
+  },
+  "interruption": {
+    "error": "Mất kết nối",
+    "legs": [],
+    "metres": null
+  },
+  "sample": {
+    "trip": [
+      {
+        "kind": "Bộ",
+        "from": "H3P-L03-G13-R04",
+        "to": "H3P-L03-A",
+        "track": "A",
+        "m": 84,
+        "start": 25200,
+        "end": 25268,
+        "frame": "atlas",
+        "continuous": false,
+        "onBoard": 0
+      },
+      {
+        "kind": "Nối",
+        "from": "H3P-L03-A",
+        "to": "H3P",
+        "track": "A",
+        "m": 0,
+        "start": 25268,
+        "end": 25313,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 0
+      },
+      {
+        "kind": "Chờ",
+        "from": "H3P",
+        "to": "H3P",
+        "track": "A",
+        "m": 0,
+        "start": 25313,
+        "end": 25320,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 0
+      },
+      {
+        "kind": "Cửa",
+        "from": "H3P",
+        "to": "H3P",
+        "track": "A",
+        "m": 0,
+        "start": 25320,
+        "end": 25340,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 0
+      },
+      {
+        "kind": "Thang",
+        "from": "H3P",
+        "to": "K04",
+        "track": "A",
+        "m": 2170,
+        "start": 25340,
+        "end": 25612,
+        "capacity": 12,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 12
+      },
+      {
+        "kind": "Chờ",
+        "from": "K04",
+        "to": "K04",
+        "track": "A",
+        "m": 0,
+        "start": 25612,
+        "end": 25740,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 0
+      },
+      {
+        "kind": "Cửa",
+        "from": "K04",
+        "to": "K04",
+        "track": "A",
+        "m": 0,
+        "start": 25740,
+        "end": 25760,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 0
+      },
+      {
+        "kind": "Tàu",
+        "from": "K04",
+        "to": "K05",
+        "track": "A",
+        "m": 1000,
+        "start": 25760,
+        "end": 25810,
+        "capacity": 60,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 12
+      },
+      {
+        "kind": "Đổi",
+        "from": "K05",
+        "to": "K05",
+        "track": "B",
+        "m": 360,
+        "start": 25810,
+        "end": 26098,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 0
+      },
+      {
+        "kind": "Chờ",
+        "from": "K05",
+        "to": "K05",
+        "track": "B",
+        "m": 0,
+        "start": 26098,
+        "end": 26100,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 0
+      },
+      {
+        "kind": "Cửa",
+        "from": "K05",
+        "to": "K05",
+        "track": "B",
+        "m": 0,
+        "start": 26100,
+        "end": 26120,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 0
+      },
+      {
+        "kind": "Thang",
+        "from": "K05",
+        "to": "H4M",
+        "track": "B",
+        "m": 2170,
+        "start": 26120,
+        "end": 26392,
+        "capacity": 12,
+        "frame": "ship",
+        "continuous": false,
+        "onBoard": 12
+      },
+      {
+        "kind": "Bộ",
+        "from": "H4M",
+        "to": "H4M/V",
+        "track": "B",
+        "m": 65,
+        "start": 26392,
+        "end": 26444,
+        "frame": "atlas",
+        "continuous": false,
+        "onBoard": 0
+      }
+    ],
+    "queue": 3,
+    "arrival": {
+      "arrived": true,
+      "progress": 1,
+      "onBoard": 0,
+      "off": 12,
+      "queue": 3
+    }
+  },
+  "local": {
+    "from": "H3P",
+    "to": "H3P",
+    "segments": [
+      {
+        "kind": "Bộ",
+        "from": "H3P-L03-G13-R04",
+        "to": "H3P-L03-A",
+        "track": "A",
+        "m": 84,
+        "start": 25200,
+        "end": 25268,
+        "frame": "atlas",
+        "continuous": false
+      },
+      {
+        "kind": "Cửa",
+        "from": "H3P-L03-A",
+        "to": "H3P-L03-A",
+        "track": "A",
+        "m": 0,
+        "start": 25268,
+        "end": 25288,
+        "frame": "ship",
+        "continuous": false
+      },
+      {
+        "kind": "Thang",
+        "from": "H3P-L03-A",
+        "to": "H3P-L06-A",
+        "track": "A",
+        "m": 18,
+        "start": 25288,
+        "end": 25312,
+        "capacity": 12,
+        "frame": "ship",
+        "continuous": false
+      },
+      {
+        "kind": "Bộ",
+        "from": "H3P-L06-A",
+        "to": "H3P-L06-R01/V",
+        "track": "A",
+        "m": 65,
+        "start": 25312,
+        "end": 25364,
+        "frame": "atlas",
+        "continuous": false
+      }
+    ],
+    "seconds": 164,
+    "waiting": 20,
+    "transfer": 0,
+    "moving": 144
+  },
+  "lot": {
+    "id": "AG-01",
+    "source": "A2M",
+    "unit": "kg",
+    "receipts": [],
+    "quality": "đạt",
+    "stock": {
+      "vườn": 0,
+      "giữ": 0,
+      "G1": 0,
+      "kiểm": 0,
+      "sạch": 0,
+      "loại": 4,
+      "G2": 0,
+      "kho": 0,
+      "bếp": 0,
+      "dùng": 84,
+      "trả": 0,
+      "G3": 0,
+      "thu": 12
+    },
+    "log": [
+      {
+        "key": "tx0",
+        "t": 540,
+        "worker": "H3P-0029",
+        "from": "vườn",
+        "to": "giữ",
+        "kg": 100,
+        "label": "Giữ lô",
+        "site": "A2M",
+        "dest": "A2M",
+        "via": [],
+        "quality": "chờ"
+      },
+      {
+        "key": "tx1",
+        "t": 540,
+        "worker": "H3P-0029",
+        "from": "giữ",
+        "to": "G1",
+        "kg": 100,
+        "label": "Xuất từ A2M",
+        "site": "A2M",
+        "dest": "A51",
+        "via": [
+          "A2M",
+          "K07",
+          "K08",
+          "A51"
+        ],
+        "quality": "chờ"
+      },
+      {
+        "key": "tx2",
+        "t": 551,
+        "worker": "H3P-0029",
+        "from": "G1",
+        "to": "kiểm",
+        "kg": 100,
+        "label": "Nhận tại A51",
+        "site": "A51",
+        "dest": "A51",
+        "via": [],
+        "quality": "chờ"
+      },
+      {
+        "key": "tx3",
+        "t": 551,
+        "worker": "H3P-0029",
+        "from": "kiểm",
+        "to": "sạch",
+        "kg": 96,
+        "label": "Sơ chế",
+        "site": "A51",
+        "dest": "A51",
+        "via": [],
+        "quality": "đạt"
+      },
+      {
+        "key": "tx4",
+        "t": 551,
+        "worker": "H3P-0029",
+        "from": "kiểm",
+        "to": "loại",
+        "kg": 4,
+        "label": "Tách hao hụt",
+        "site": "A51",
+        "dest": "A51",
+        "via": [],
+        "quality": "đạt"
+      },
+      {
+        "key": "tx5",
+        "t": 551,
+        "worker": "H3P-0029",
+        "from": "sạch",
+        "to": "G2",
+        "kg": 96,
+        "label": "Xuất sạch",
+        "site": "A51",
+        "dest": "H3P",
+        "via": [
+          "A51",
+          "K08",
+          "K07",
+          "K06",
+          "K05",
+          "K04",
+          "H3P"
+        ],
+        "quality": "đạt"
+      },
+      {
+        "key": "tx6",
+        "t": 566,
+        "worker": "H3P-0029",
+        "from": "G2",
+        "to": "kho",
+        "kg": 96,
+        "label": "Nhận tại L00",
+        "site": "H3P",
+        "dest": "H3P",
+        "via": [],
+        "quality": "đạt"
+      },
+      {
+        "key": "tx7",
+        "t": 566,
+        "worker": "H3P-0029",
+        "from": "kho",
+        "to": "bếp",
+        "kg": 96,
+        "label": "Cấp bếp",
+        "site": "H3P",
+        "dest": "H3P",
+        "via": [],
+        "quality": "đạt"
+      },
+      {
+        "key": "tx8",
+        "t": 566,
+        "worker": "H3P-0029",
+        "from": "bếp",
+        "to": "dùng",
+        "kg": 84,
+        "label": "Phục vụ",
+        "site": "H3P",
+        "dest": "H3P",
+        "via": [],
+        "quality": "đạt"
+      },
+      {
+        "key": "tx9",
+        "t": 566,
+        "worker": "H3P-0029",
+        "from": "bếp",
+        "to": "trả",
+        "kg": 12,
+        "label": "Tách hàng trả",
+        "site": "H3P",
+        "dest": "H3P",
+        "via": [],
+        "quality": "đạt"
+      },
+      {
+        "key": "tx10",
+        "t": 566,
+        "worker": "H3P-0029",
+        "from": "trả",
+        "to": "G3",
+        "kg": 12,
+        "label": "Chuyển trả",
+        "site": "H3P",
+        "dest": "F04",
+        "via": [
+          "H3P",
+          "K04",
+          "K05",
+          "K06",
+          "K07",
+          "K08",
+          "K09",
+          "K10",
+          "F04"
+        ],
+        "quality": "đạt"
+      },
+      {
+        "key": "tx11",
+        "t": 589,
+        "worker": "H3P-0029",
+        "from": "G3",
+        "to": "thu",
+        "kg": 12,
+        "label": "Thu hồi tại F04",
+        "site": "F04",
+        "dest": "F04",
+        "via": [],
+        "quality": "đạt"
+      }
+    ],
+    "due": 589
+  },
+  "day": [
+    {
+      "d": "H1P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H1M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H2P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H2M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H3P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H3M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H4P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H4M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H5P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H5M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H6P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H6M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    }
+  ],
+  "event": [
+    {
+      "d": "H1P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H1M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H2P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H2M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H3P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 180,
+          "served": 50,
+          "waiting": 130
+        }
+      ],
+      "initial": 1050,
+      "remaining": 0,
+      "short": 130
+    },
+    {
+      "d": "H3M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H4P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H4M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H5P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H5M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H6P",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    },
+    {
+      "d": "H6M",
+      "staff": 10,
+      "lines": [
+        {
+          "type": "ưu tiên",
+          "requested": 100,
+          "served": 100,
+          "waiting": 0
+        },
+        {
+          "type": "thường",
+          "requested": 900,
+          "served": 900,
+          "waiting": 0
+        },
+        {
+          "type": "sự kiện",
+          "requested": 0,
+          "served": 0,
+          "waiting": 0
+        }
+      ],
+      "initial": 1050,
+      "remaining": 50,
+      "short": 0
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 
 **[Hướng dẫn S0–S16](docs/space-city/ROADMAP.md)** · [Phạm vi và bài thử 5 phút](docs/space-city/README.md) · [Đánh giá Mk.III](docs/space-city/BASELINE.md) · [Checklist và kiểm thử](docs/space-city/PROGRESS.md)
 
-Nhánh `feature/thuni-mkiv-space-city` bắt đầu từ [Mk.III I12](https://github.com/haiaquamarine/T-HUni_station/commit/e5c4028dcf4c36b8105474d1c6ab03fa9002bd0e). **Đang ở S0.** Ứng dụng vẫn mở ngoại thất Mk.II và nội thất Mk.III. Hướng dẫn Mk.IV mô tả cách phát triển thành phố cho hành trình nhiều năm. Chưa thực hiện S1 hay thêm cảnh thành phố.
+Nhánh `feature/thuni-mkiv-space-city` bắt đầu từ [Mk.III I12](https://github.com/haiaquamarine/T-HUni_station/commit/e5c4028dcf4c36b8105474d1c6ab03fa9002bd0e). **Đã có nguyên mẫu S1–S12.** Chạy `npm run dev` và mở `/city.html` để đi trong thành phố. Trang chính vẫn mở Mk.II–III. Xem [hướng dẫn thực hành, bản đồ, giả định và kết quả](docs/space-city/S12.md) hoặc [các tiêu chí còn mở](docs/space-city/PROGRESS.md#s12). Chưa triển khai S13–S16.
+
+![Thiên Hà · Quảng trường H3P](docs/space-city/evidence/city.webp)
 
 ## Mk.II · Cinematic
 

@@ -2,7 +2,7 @@
 
 [Tổng quan](README.md) · [Đánh giá Mk.III](BASELINE.md) · [Tiến độ và kiểm thử](PROGRESS.md)
 
-**Chỉ S0 đã thực hiện.** Các mục S1–S16 là hướng dẫn cho lần triển khai sau. Ví dụ, ca thử và tiêu chí nghiệm thu bên dưới đều là đề xuất. Chưa chạy thí nghiệm trọng lực hay thiết kế cấu trúc cư trú mới.
+**Đã có S0 và nguyên mẫu S1–S12.** [Cách mở và bằng chứng](S12.md) · [Tiêu chí đạt và vấn đề đang mở](PROGRESS.md#s12). Các mục dưới đây giữ yêu cầu gốc để đối chiếu. S13–S16 chưa triển khai.
 
 ## Cách dùng
 
@@ -224,6 +224,6 @@ Mốc tham chiếu hiện có là H3P, K04, ô `H3P-L03-G13-R04` và các tuyế
 
 **Bàn giao và điều kiện đạt.** Bảng bằng chứng S0–S16 liệt kê rõ các thiết bị đã thử, mức bảo toàn chức năng cũ, mặt còn thiếu và quyết định xử lý lỗi chặn. Thử khôi phục phiên bản ổn định trước khi phát hành. Không tự gộp nhánh hay phát hành công khai.
 
-## Mẫu giao việc cho lần sau
+## Trước khi giao mốc tiếp theo
 
-> Trên nhánh `feature/thuni-mkiv-space-city`, thực hiện riêng S1 theo `docs/space-city/ROADMAP.md`. Đọc BASELINE.md, kiểm tra commit đầu vào và các mục mở trong PROGRESS.md. Giữ nguyên Mk.II và Mk.III, ghi giả định, phương án, phép kiểm, kết quả và giới hạn. Cập nhật checklist, dừng trước S2.
+Xem các mục chưa đạt trong [checklist](PROGRESS.md#s12). Khi cần, chọn riêng một vấn đề để kiểm chứng, ghi rõ thay đổi giả định và tác động đến các phép đo. Không dùng số lượng cảnh để suy ra khả năng duy trì sự sống.
